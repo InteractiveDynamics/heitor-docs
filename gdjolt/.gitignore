@@ -17,3 +17,9 @@ godot-api/
 
 # Projeto Godot de demo
 demo/.godot/
+
+# Godot: texturas que o importador extrai dos .glb e os .import (regeneráveis).
+# Versionados só os .glb e o LICENSE.txt do modelo.
+demo/buggy/*
+!demo/buggy/*.glb
+!demo/buggy/LICENSE.txt
