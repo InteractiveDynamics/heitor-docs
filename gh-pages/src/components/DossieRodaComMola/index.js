@@ -276,6 +276,15 @@ export default function DossieRodaComMola() {
           </table>
         </div>
 
+        <div className="callout amber" style={{marginTop: 14}}>
+          <b>Correção · 15/dez:</b> no degrau de 0,50 m, o "não" do rocker e do
+          bogie (penetração 0,000) é a <b>caixa do chassi</b> batendo na face. O
+          fundo dela fica a 0,45 m do chão, e a roda para 30 cm antes do
+          degrau. Detalhes na nota da entrada do{' '}
+          <a href={bogieHref}>bogie</a>. A caixa do carro fica a 0,67 m e não é
+          afetada.
+        </div>
+
         <Video id={VIDEOS.geral20} title="Raio, cilindro e roda com mola, degrau de 0,20 m">
           Raio, cilindro e roda com mola no degrau de 0,20 m
         </Video>

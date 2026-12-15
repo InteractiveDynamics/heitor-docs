@@ -87,6 +87,12 @@ export default function DossieRockerBogie() {
           está registrada abaixo.
         </div>
 
+        <div className="callout amber" style={{marginTop: 14}}>
+          <b>Correção · 15/dez:</b> o limite de cima (0,45–0,50 m) estava
+          contaminado. A partir de 0,45 m, quem para no degrau é a caixa do
+          chassi, não o mecanismo. Os detalhes estão na seção da varredura.
+        </div>
+
         <div className="hero-meta">
           <span>
             a montagem que esta entrada estende ·{' '}
@@ -367,6 +373,24 @@ export default function DossieRockerBogie() {
           face, e nesse tempo o chassi balança até <b>15°</b> antes de a roda
           dianteira achar o topo. Passa, mas é o limite: em 0,50 m ele não
           passa.
+        </div>
+
+        <div className="callout amber" style={{marginTop: 14}}>
+          <b>Correção · 15/dez: o "não sobe" de 0,50 m é a caixa do chassi.</b>{' '}
+          No degrau de 0,50 m, o rocker e o bogie param com o chassi em{' '}
+          <b>z = 4,00 m</b>, que é a face (6,0) menos a meia caixa (2,0). O
+          centro do chassi fica a 0,65 m do chão, então o fundo da caixa fica a{' '}
+          <b>0,45 m</b>, abaixo do degrau. A frente da roda dianteira para em
+          5,7 m, <b>30 cm antes da face</b>, e nunca chega a encostar. O
+          mecanismo nem foi testado nessa altura. Em 0,45 m o fundo da caixa
+          fica na altura da quina e passa raspando por ela (o chassi avança até
+          z ≈ 4,24), então esse degrau também mistura caixa e mecanismo. O que
+          continua valendo: o bogie sobe 0,35 e 0,40 m, que o rocker não sobe,
+          e a caixa não toca o degrau até 0,40 m. O que <b>não</b> vale: o teto
+          "entre 1,5 e 1,67 vezes o raio". O teto real do bogie fica
+          desconhecido até o chassi ser mais alto ou mais curto que a roda.
+          Telemetria: <code>vehicle_probe --rig=bogie --step-height=0.50
+          --steps=720 --substeps=4</code>.
         </div>
 
         <p style={{marginTop: 22}}>
