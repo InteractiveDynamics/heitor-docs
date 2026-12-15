@@ -151,3 +151,24 @@ cd demo && godot --path . --fixed-fps 60 testadores.tscn -- --step=0.20 --cam=3 
 
 A compressão máxima da seção 03 (batente a partir de 0,40 m) saiu de uma cópia
 temporária do banco que imprime a telemetria em todo passo, não a cada 30.
+
+## Um buggy de verdade (`DossieBuggy` → `docs/multicorpo/buggy.mdx`)
+
+Sem HTML de origem: escrito direto no componente. Modelo "Buggy_2" by Rzyas
+(CC-BY-4.0), preparado por `gdjolt/tools/prep_buggy.py` no Blender (rodas separadas,
+escala × 0,5) em `gdjolt/demo/buggy/`. Tabelas, de `gdjolt/`:
+
+```bash
+./build/tools/vehicle_probe --sweep --substeps=4
+./build/tools/vehicle_probe --sweep --substeps=8
+./build/tools/vehicle_probe --sweep --substeps=4 --friction=0.7
+./build/tools/vehicle_probe --sweep --substeps=8 --friction=0.7
+~/Downloads/Godot_v4.7-stable_linux.x86_64 --headless --path demo --script verify_buggy.gd
+```
+
+Vídeos (`DnyAb5_VQ9Q` geral 0,20 m · `YqZ-MB2eRaI` lateral 0,30 m), de `gdjolt/demo`:
+
+```bash
+godot --path . --fixed-fps 60 buggy.tscn -- --step=0.20 --cam=0 --secs=11 --record=<dir>
+godot --path . --fixed-fps 60 buggy.tscn -- --step=0.30 --cam=2 --secs=11 --record=<dir>
+```
