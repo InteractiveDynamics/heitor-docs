@@ -91,6 +91,7 @@ export default function DossieRockerBogie() {
           <b>Correção · 15/dez:</b> o limite de cima (0,45–0,50 m) estava
           contaminado. A partir de 0,45 m, quem para no degrau é a caixa do
           chassi, não o mecanismo. Os detalhes estão na seção da varredura.
+          Com a caixa levantada, o teto real do bogie deu <b>0,50 m</b>.
         </div>
 
         <div className="hero-meta">
@@ -391,6 +392,37 @@ export default function DossieRockerBogie() {
           desconhecido até o chassi ser mais alto ou mais curto que a roda.
           Telemetria: <code>vehicle_probe --rig=bogie --step-height=0.50
           --steps=720 --substeps=4</code>.
+        </div>
+
+        <div className="callout cyan" style={{marginTop: 14}}>
+          <b>Atualização · 15/dez: o teto real, com a caixa fora do caminho.</b>{' '}
+          Subi só a caixa do colisor do chassi em 0,50 m (o fundo dela vai de
+          0,45 a 0,95 m). O centro de massa e os pivôs ficaram no mesmo lugar.
+          No degrau de 0,20 m o resultado não muda (rocker 0,12° contra 0,10°).
+          Varredura até 0,90 m, 12 s de manobra:
+          <ul style={{marginTop: 8}}>
+            <li>
+              <b>Bogie:</b> sobe 0,45 e 0,50 m com 4 e com 8 sub-passos. Em
+              0,55 m ele só sobe com 8. Com 4, fica 24 s brigando na face e não
+              passa. Em 0,60 m não sobe com nenhum dos dois. <b>Teto: 0,50 m,
+              ou 1,67 vezes o raio da roda</b>, e entre 0,50 e 0,60 m depende do
+              solver.
+            </li>
+            <li>
+              <b>Rocker:</b> continua parando em 0,35 m, também com 24 s de
+              manobra. Então o limite dele sempre foi do mecanismo.
+            </li>
+            <li>
+              Sem a caixa raspando, o bogie sobe 0,45 m com o chassi a ~2°
+              (1,92° / 1,55°), e não mais a 15°. O balanço de 15° descrito
+              abaixo era da caixa batendo na quina.
+            </li>
+          </ul>
+          O "entre 1,5 e 1,67 vezes o raio" acertou o número de cima, mas pelo
+          motivo errado. A caixa levantada é só um teste, e a montagem
+          publicada continua com a caixa baixa. Comando:{' '}
+          <code>vehicle_probe --sweep --box-lift=0.5 --sweep-max=90
+          --substeps=4</code> (e 8).
         </div>
 
         <p style={{marginTop: 22}}>

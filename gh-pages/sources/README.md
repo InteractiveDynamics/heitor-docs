@@ -183,3 +183,26 @@ caixa do chassi), de `gdjolt/`:
 ./build/tools/vehicle_probe --rig=bogie --step-height=0.50 --steps=720 --substeps=4
 ./build/tools/vehicle_probe --rig=bogie --step-height=0.45 --steps=720 --substeps=4
 ```
+
+Teste de controle da inclinação do buggy (`DossieBuggy`, fim da seção 03), de
+`gdjolt/`. Cada linha com `--substeps=4` e de novo com `--substeps=8`:
+
+```bash
+# só a caixa do colisor muda (comprimento,largura totais)
+./build/tools/vehicle_probe --rig=carro --quiet --car-box=3.38,1.38
+./build/tools/vehicle_probe --rig=buggy --quiet --car-box=4.0,1.8
+# uma medida de roda por vez, caixa fixa no carro-caixa
+./build/tools/vehicle_probe --rig=carro --quiet --car-box=4.0,1.8 --car-radius=0.347
+./build/tools/vehicle_probe --rig=carro --quiet --car-box=4.0,1.8 --car-axle=1.086
+./build/tools/vehicle_probe --rig=carro --quiet --car-box=4.0,1.8 --car-track=0.709
+```
+
+Teto real do bogie (`DossieRockerBogie`, atualização de 15/dez): a caixa do
+chassi sobe 0,5 m e o centro de massa fica no lugar.
+
+```bash
+./build/tools/vehicle_probe --sweep --box-lift=0.5 --sweep-max=90 --substeps=4
+./build/tools/vehicle_probe --sweep --box-lift=0.5 --sweep-max=90 --substeps=8
+./build/tools/vehicle_probe --rig=bogie --step-height=0.55 --steps=1440 --substeps=4 --box-lift=0.5
+./build/tools/vehicle_probe --rig=rocker --step-height=0.35 --steps=1440 --substeps=4 --box-lift=0.5
+```

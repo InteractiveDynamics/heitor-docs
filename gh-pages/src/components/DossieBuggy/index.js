@@ -77,6 +77,29 @@ const TESTERS = [
   ['0,50', '0,022', '1,33', '0,022', '1,26'],
 ];
 
+// Degrau de 0,20 m, atrito 1: o carro-caixa trocando UMA coisa de cada vez
+// pela do buggy. Caixa do colisor fixa em 4,0 × 1,8 m nas linhas de medida.
+// `vehicle_probe --rig=carro --car-box=4.0,1.8 [--car-radius=0.347]
+// [--car-axle=1.086] [--car-track=0.709] --quiet`, 4 e 8 sub-passos.
+// [o que mudou, incl. s4, incl. s8]
+const SEPARA = [
+  ['nada (carro-caixa)', '5,76', '5,80'],
+  ['só o raio (0,30 → 0,347 m)', '5,73', '5,76'],
+  ['só a bitola (1,80 → 1,418 m)', '5,76', '5,80'],
+  ['só o entre-eixos (2,80 → 2,172 m)', '8,15', '8,21'],
+  ['as três medidas', '8,10', '8,15'],
+  ['buggy de verdade (caixa 3,56 × 1,418 m)', '7,97', '8,01'],
+];
+
+// Mesmo degrau, só a caixa do colisor muda (--car-box=C,L), 4 / 8 sub-passos.
+// [caixa, carro s4, carro s8, buggy s4, buggy s8]
+const CAIXA = [
+  ['a própria (carro 4,0 × 1,8 · buggy 3,56 × 1,418)', '5,76', '5,80', '7,97', '8,01'],
+  ['do tamanho do modelo (3,38 × 1,38)', '5,60', '5,62', '7,90', '7,94'],
+  ['a do carro-caixa (4,0 × 1,8)', '5,76', '5,80', '8,10', '8,15'],
+  ['a do buggy (3,56 × 1,418)', '5,66', '5,68', '7,97', '8,01'],
+];
+
 function Sobe({v}) {
   return <td>{v === 'sobe' ? <b className="yes">sobe</b> : <b className="no">não</b>}</td>;
 }
@@ -416,6 +439,74 @@ export default function DossieBuggy() {
           um pouco menor. Para comparar, o raio do lumped deixa a roda entrar
           20 cm e pular a 12 m/s no degrau de 0,20 m.
         </p>
+
+        <h3>De onde vem a inclinação extra (teste de controle, 15/dez)</h3>
+        <p>
+          Na primeira versão desta entrada, a minha hipótese era que metade da
+          inclinação extra vinha da caixa do colisor. Para testar, troquei só a
+          caixa, com as rodas no lugar, no degrau de 0,20 m (graus, 4 / 8
+          sub-passos):
+        </p>
+        <div className="tbl-wrap">
+          <table className="ctab">
+            <thead>
+              <tr>
+                <th>Caixa do colisor</th>
+                <th>carro-caixa</th>
+                <th>buggy</th>
+              </tr>
+            </thead>
+            <tbody>
+              {CAIXA.map(([c, c4, c8, b4, b8]) => (
+                <tr key={c}>
+                  <td>{c}</td>
+                  <td className="mono">
+                    {c4} / {c8}
+                  </td>
+                  <td className="mono">
+                    {b4} / {b8}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <b>A hipótese caiu.</b> Trocar a caixa muda a inclinação em menos de
+          0,2°, e a diferença entre os dois carros é de 2,2°. Então troquei
+          as medidas das rodas do carro-caixa pelas do buggy, uma por vez, com a
+          caixa fixa em 4,0 × 1,8 m:
+        </p>
+        <div className="tbl-wrap">
+          <table className="ctab">
+            <thead>
+              <tr>
+                <th>O que mudou no carro-caixa</th>
+                <th>incl. máx (4 / 8 sub-passos)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SEPARA.map(([o, s4, s8]) => (
+                <tr key={o}>
+                  <td>{o}</td>
+                  <td className="mono">
+                    {s4} / {s8}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <b>Toda a inclinação extra vem do entre-eixos.</b> Só com o
+          entre-eixos do buggy, o carro-caixa já inclina 8,15°, um pouco mais
+          que o próprio buggy. O raio e a bitola mudam no máximo 0,04°. A sobra
+          acima da coluna "geometria" também cresce com o entre-eixos mais
+          curto, então ela é dinâmica (o chassi balançando na mola), não um
+          efeito da caixa. <b>Hipótese, não testada:</b> com a mesma mola, o
+          entre-eixos menor deixa a arfagem mais mole, e o chassi gira mais
+          antes de a mola segurar.
+        </p>
       </section>
 
       {/* 04 · ressalvas */}
@@ -438,7 +529,9 @@ export default function DossieBuggy() {
             a folga e a altura do carro-caixa e não vem do modelo. A mesma mola
             em Hz isola o movimento vertical (mesmo afundamento de 11,0 cm),
             mas não garante a mesma arfagem. O teste de controle é rodar com
-            outra caixa.
+            outra caixa. <b>Atualização · 15/dez:</b> testei e a hipótese
+            caiu. A caixa muda menos de 0,2°, e toda a diferença vem do
+            entre-eixos (fim da seção 03).
           </li>
           <li>
             <b>Tempo de travessia: não compare direto.</b> O "passou" usa
