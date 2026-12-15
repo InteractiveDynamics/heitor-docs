@@ -67,6 +67,16 @@ const ATRITO = [
   ['0,40', 'não', 'não'],
 ];
 
+// `vehicle_probe --testers --substeps=8` (o pulo só converge com 8), roda
+// dianteira: [degrau, carro pen., carro pulo, buggy pen., buggy pulo].
+const TESTERS = [
+  ['0,10', '0,010', '1,05', '0,010', '0,73'],
+  ['0,20', '0,016', '1,17', '0,014', '1,14'],
+  ['0,30', '0,022', '1,05', '0,021', '0,99'],
+  ['0,40', '0,022', '1,22', '0,022', '1,19'],
+  ['0,50', '0,022', '1,33', '0,022', '1,26'],
+];
+
 function Sobe({v}) {
   return <td>{v === 'sobe' ? <b className="yes">sobe</b> : <b className="no">não</b>}</td>;
 }
@@ -371,6 +381,40 @@ export default function DossieBuggy() {
           É o mesmo padrão da <a href={molaHref}>entrada anterior</a>: com atrito
           baixo, o limite fica perto do raio da roda. A roda do buggy é 4,7 cm
           maior e ele leva mais um degrau.
+        </p>
+
+        <h3>A roda continua colidindo como roda (atrito 1, 8 sub-passos)</h3>
+        <div className="tbl-wrap">
+          <table className="ctab">
+            <thead>
+              <tr>
+                <th>Degrau</th>
+                <th>carro-caixa · penetração · pulo</th>
+                <th>buggy · penetração · pulo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TESTERS.map(([h, cp, cv, bp, bv]) => (
+                <tr key={h}>
+                  <td className="mono">{h} m</td>
+                  <td className="mono">
+                    {cp} m · {cv} m/s
+                  </td>
+                  <td className="mono">
+                    {bp} m · {bv} m/s
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          As medidas da <a href={molaHref}>entrada anterior</a>, na roda
+          dianteira: quanto ela invade o degrau, de perfil, e a maior
+          velocidade vertical dela. A roda maior não muda a colisão: a
+          penetração fica entre 1 e 2 cm nos dois, e o pulo do buggy é igual ou
+          um pouco menor. Para comparar, o raio do lumped deixa a roda entrar
+          20 cm e pular a 12 m/s no degrau de 0,20 m.
         </p>
       </section>
 

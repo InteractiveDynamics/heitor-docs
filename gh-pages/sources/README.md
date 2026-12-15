@@ -163,6 +163,7 @@ escala × 0,5) em `gdjolt/demo/buggy/`. Tabelas, de `gdjolt/`:
 ./build/tools/vehicle_probe --sweep --substeps=8
 ./build/tools/vehicle_probe --sweep --substeps=4 --friction=0.7
 ./build/tools/vehicle_probe --sweep --substeps=8 --friction=0.7
+./build/tools/vehicle_probe --testers --substeps=8   # penetração e pulo
 ~/Downloads/Godot_v4.7-stable_linux.x86_64 --headless --path demo --script verify_buggy.gd
 ```
 
@@ -171,4 +172,14 @@ Vídeos (`DnyAb5_VQ9Q` geral 0,20 m · `YqZ-MB2eRaI` lateral 0,30 m), de `gdjolt
 ```bash
 godot --path . --fixed-fps 60 buggy.tscn -- --step=0.20 --cam=0 --secs=11 --record=<dir>
 godot --path . --fixed-fps 60 buggy.tscn -- --step=0.30 --cam=2 --secs=11 --record=<dir>
+```
+
+
+Correção de 15/dez no `DossieRockerBogie` e no `DossieRodaComMola` (0,50 m é a
+caixa do chassi), de `gdjolt/`:
+
+```bash
+./build/tools/vehicle_probe --rig=rocker --step-height=0.50 --steps=720 --substeps=4
+./build/tools/vehicle_probe --rig=bogie --step-height=0.50 --steps=720 --substeps=4
+./build/tools/vehicle_probe --rig=bogie --step-height=0.45 --steps=720 --substeps=4
 ```
