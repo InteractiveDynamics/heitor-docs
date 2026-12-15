@@ -39,6 +39,13 @@ const SETTLE := 1.0
 const OBSTACLE_Z := 6.0
 const CROSSED_Z := OBSTACLE_Z + 1.4 + 0.3 # roda traseira passou da face
 
+# Pista com outras medidas (o buggy) declara "meio_entre_eixos" e "raio_roda"
+# nos metadados; sem eles, vale o carro-caixa acima.
+func _crossed_z(n: Node) -> float:
+	if n.has_meta("meio_entre_eixos") and n.has_meta("raio_roda"):
+		return OBSTACLE_Z + float(n.get_meta("meio_entre_eixos")) + float(n.get_meta("raio_roda"))
+	return CROSSED_Z
+
 var step_height := 0.40
 var auto := false
 var secs := 12.0
@@ -187,7 +194,7 @@ func _physics_process(delta: float) -> void:
 		var z := _chassis_z(lane)
 		if drive and z < OBSTACLE_Z + 6.0:
 			lane["max_tilt"] = max(lane["max_tilt"], lane["node"].get_chassis_tilt())
-		if drive and lane["crossed_at"] < 0.0 and z > CROSSED_Z:
+		if drive and lane["crossed_at"] < 0.0 and z > _crossed_z(lane["node"]):
 			lane["crossed_at"] = t - SETTLE
 
 	_update_hud()
@@ -203,7 +210,7 @@ func _physics_process(delta: float) -> void:
 
 func _update_hud() -> void:
 	var lines := PackedStringArray()
-	lines.append("degrau %.2f m · roda de raio 0,30 m · 1,5 m/s · t = %.1f s" % [step_height, max(0.0, t - SETTLE)])
+	lines.append("degrau %.2f m · 1,5 m/s · t = %.1f s" % [step_height, max(0.0, t - SETTLE)])
 	lines.append("")
 	for lane in lanes:
 		var status := "subindo…"

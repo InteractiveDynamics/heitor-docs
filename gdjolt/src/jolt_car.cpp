@@ -220,6 +220,19 @@ void JoltCar::set_max_steer_deg(double p_deg) {
 }
 double JoltCar::get_max_steer_deg() const { return params.max_steer_deg; }
 
+void JoltCar::set_preset(int p_preset) {
+	if (physics_system) {
+		UtilityFunctions::push_warning(godot::String::utf8("[JoltCar] preset só vale antes do _ready."));
+		return;
+	}
+	// Troca as medidas e preserva o que já foi ajustado por propriedade.
+	const float steer = params.max_steer_deg;
+	preset = p_preset == 1 ? 1 : 0;
+	params = preset == 1 ? BuggyParams() : CarParams();
+	params.max_steer_deg = steer;
+}
+int JoltCar::get_preset() const { return preset; }
+
 void JoltCar::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("set_driver_input", "forward", "turn"), &JoltCar::set_driver_input);
 
@@ -251,6 +264,11 @@ void JoltCar::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_max_steer_deg"), &JoltCar::get_max_steer_deg);
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "max_steer_deg", PROPERTY_HINT_RANGE, "0,45,1"),
 			"set_max_steer_deg", "get_max_steer_deg");
+
+	ClassDB::bind_method(D_METHOD("set_preset", "preset"), &JoltCar::set_preset);
+	ClassDB::bind_method(D_METHOD("get_preset"), &JoltCar::get_preset);
+	ADD_PROPERTY(PropertyInfo(Variant::INT, "preset", PROPERTY_HINT_ENUM, "Caixa,Buggy"),
+			"set_preset", "get_preset");
 }
 
 } // namespace gdjolt

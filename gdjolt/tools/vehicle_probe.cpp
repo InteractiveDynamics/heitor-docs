@@ -25,6 +25,11 @@
 //                  vertical. Cinco corpos, quatro juntas. É o lumped com as
 //                  rodas promovidas a corpo (src/car_rig.h).
 //
+//   --rig=buggy    o carro com as medidas do modelo 3D Buggy_2 (BuggyParams em
+//                  src/car_rig.h): mesma massa, mola e motor, roda e chassi
+//                  do buggy. Entra no --rig=all como quinta linha (as
+//                  quatro de referência não mudam), no --sweep e no --testers.
+//
 //   --rig=all      as quatro, uma depois da outra ("both" continua sendo lumped
 //                  e rocker, como na primeira versão do ensaio).
 //
@@ -172,6 +177,11 @@ public:
 	/// Centro da roda dianteira (lado 0), em coordenadas do mundo. É onde se
 	/// mede se a roda atravessa a face do degrau.
 	virtual RVec3 FrontWheelCenter() const = 0;
+
+	/// Raio da roda e meio entre-eixos, para a penetração e o critério "subiu".
+	/// Lumped, rocker, bogie e carro usam as mesmas medidas; o buggy, as dele.
+	virtual float WheelRadius() const { return kWheelRadius; }
+	virtual float AxleZ() const { return kAxleZ; }
 
 	/// Uma linha de telemetria específica da plataforma (ângulos das juntas,
 	/// comprimento da suspensão...). Vazio é aceitável.
@@ -413,9 +423,14 @@ private:
 
 class CarRig final : public Rig {
 public:
-	const char *Name() const override { return "carro"; }
+	/// buggy = true veste o carro com as medidas do modelo 3D (BuggyParams).
+	explicit CarRig(bool buggy = false) : mBuggy(buggy), mParams(MeasuredParams(buggy)) {}
+
+	const char *Name() const override { return mBuggy ? "buggy" : "carro"; }
 	const Body *Chassis() const override { return mParts.chassis; }
 	const CarParams &Params() const { return mParams; }
+	float WheelRadius() const override { return mParams.wheel_radius; }
+	float AxleZ() const override { return mParams.AxleZ(); }
 
 	RVec3 FrontWheelCenter() const override {
 		// Roda 0 = dianteira do lado 0, como nas outras montagens.
@@ -449,11 +464,12 @@ public:
 	}
 
 private:
-	CarParams mParams = MeasuredParams();
+	bool mBuggy;
+	CarParams mParams;
 	CarParts mParts;
 
-	static CarParams MeasuredParams() {
-		CarParams p;
+	static CarParams MeasuredParams(bool buggy) {
+		CarParams p = buggy ? BuggyParams() : CarParams();
 		// A manobra nunca esterça, e o esterço é uma junta complacente (motor de
 		// posição a 10 Hz): com 1 sub-passo ele deixava a dianteira 2,5° torta e
 		// o carro derivava 0,7 m de lado em chão plano. Medido sem esterço; a
@@ -590,9 +606,9 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 			const float dy = std::max({ 0.0f - yc, 0.0f, yc - step_height });
 			float pen;
 			if (dz == 0.0f && dy == 0.0f) {
-				pen = kWheelRadius + std::min({ zc - z0, z1 - zc, yc, step_height - yc });
+				pen = rig.WheelRadius() + std::min({ zc - z0, z1 - zc, yc, step_height - yc });
 			} else {
-				pen = kWheelRadius - std::sqrt(dz * dz + dy * dy);
+				pen = rig.WheelRadius() - std::sqrt(dz * dz + dy * dy);
 			}
 			r.max_penetration = std::max(r.max_penetration, pen);
 			if (prev_wheel_y > -1e8f) {
@@ -611,7 +627,7 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 		// o mesmo critério de "subiu". Tempo acima dos ~5,1 s de andar livre é
 		// o tempo que a montagem passou brigando com a face.
 		if (go && r.cross_time < 0.0f && step_height > 0.0f
-				&& z > obstacle_z + kAxleZ + kWheelRadius) {
+				&& z > obstacle_z + rig.AxleZ() + rig.WheelRadius()) {
 			r.cross_time = (step - kSettleSteps) * kDeltaTime;
 		}
 
@@ -627,7 +643,7 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 	// Subiu = a roda TRASEIRA passou da face do degrau. Só o chassi passar
 	// não basta: no rocker-bogie a frente pode estar em cima com a traseira
 	// ainda presa embaixo.
-	r.climbed = step_height > 0.0f && r.final_z > obstacle_z + kAxleZ + kWheelRadius;
+	r.climbed = step_height > 0.0f && r.final_z > obstacle_z + rig.AxleZ() + rig.WheelRadius();
 
 	std::sort(timings.begin(), timings.end());
 	r.step_us_min = timings.front();
@@ -712,12 +728,12 @@ int main(int argc, char **argv) {
 		std::printf("-------+-------------------+-------+-----------+----------+------------+---------\n");
 		const float alturas[] = { 0.10f, 0.20f, 0.30f, 0.40f, 0.50f };
 		for (float h : alturas) {
-			for (int k = 0; k < 6; ++k) {
+			for (int k = 0; k < 7; ++k) {
 				LumpedRig ray(Tester::Ray), sphere(Tester::Sphere), cyl(Tester::Cylinder);
 				RockerRig rocker(false), bogie(true);
-				CarRig car;
+				CarRig car, buggy(true);
 				Rig *rig = k == 0 ? (Rig *)&ray : k == 1 ? (Rig *)&sphere : k == 2 ? (Rig *)&cyl
-						: k == 3 ? (Rig *)&rocker : k == 4 ? (Rig *)&bogie : (Rig *)&car;
+						: k == 3 ? (Rig *)&rocker : k == 4 ? (Rig *)&bogie : k == 5 ? (Rig *)&car : (Rig *)&buggy;
 				char nome[32];
 				std::snprintf(nome, sizeof nome, "%s", k < 3 ? "" : rig->Name());
 				if (k < 3) {
@@ -742,17 +758,24 @@ int main(int argc, char **argv) {
 		const int sweep_steps = std::max(total_steps, 720); // 12 s
 		std::printf("=== varredura de degrau · %d passos · solver %d vel · %d pos · %d sub-passo(s) · atrito %.2f ===\n",
 				sweep_steps, vsteps, psteps, substeps, (double)gFriction);
-		std::printf("    subiu = a roda traseira passou da face · tempo de travessia (andar livre: %.1f s) · inclinação máxima\n\n",
-				(double)((kAxleZ + kWheelRadius + 6.0f) / kTargetSpeed));
-		std::printf("degrau  |        lumped         |        rocker         |        bogie          |        carro\n");
-		std::printf("--------+-----------------------+-----------------------+-----------------------+-----------------------\n");
+		{
+			// O "andar livre" depende do entre-eixos e do raio de cada montagem:
+			// a régua do "subiu" é obstacle_z + AxleZ + r. Compare o tempo de
+			// travessia de cada uma com o andar livre DELA.
+			const CarParams bp = BuggyParams();
+			std::printf("    subiu = a roda traseira passou da face · tempo de travessia (andar livre: %.2f s; buggy %.2f s) · inclinação máxima\n\n",
+					(double)((kAxleZ + kWheelRadius + 6.0f) / kTargetSpeed),
+					(double)((bp.AxleZ() + bp.wheel_radius + 6.0f) / kTargetSpeed));
+		}
+		std::printf("degrau  |        lumped         |        rocker         |        bogie          |        carro          |        buggy\n");
+		std::printf("--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------\n");
 		for (int hi = 10; hi <= 50; hi += 5) {
 			const float h = hi / 100.0f;
 			LumpedRig lumped;
 			RockerRig rocker(false);
 			RockerRig bogie(true);
-			CarRig car;
-			Rig *rigs[] = { &lumped, &rocker, &bogie, &car };
+			CarRig car, buggy(true);
+			Rig *rigs[] = { &lumped, &rocker, &bogie, &car, &buggy };
 			std::printf("%.2f m ", (double)h);
 			for (Rig *rig : rigs) {
 				TrialResult r = RunTrial(*rig, h, sweep_steps, false, vsteps, psteps, substeps);
@@ -804,6 +827,14 @@ int main(int argc, char **argv) {
 					(double)cp.SprungMassPerWheel(), (double)cp.spring_hz, (double)cp.spring_damping,
 					(double)cp.Stiffness(), (double)cp.Damping(), (double)cp.StaticSag());
 			rows.push_back({"carro", RunTrial(rig, step_height, total_steps, verbose, vsteps, psteps, substeps)});
+		}
+		if (wants("buggy")) {
+			std::printf("\n--- buggy · o carro com as medidas do Buggy_2 -------------\n");
+			CarRig rig(true);
+			const CarParams &cp = rig.Params();
+			std::printf("    roda r=%.3f m · bitola %.3f m · entre-eixos %.3f m · mola %.0f N/m\n",
+					(double)cp.wheel_radius, (double)(2 * cp.half_width), (double)(2 * cp.AxleZ()), (double)cp.Stiffness());
+			rows.push_back({"buggy", RunTrial(rig, step_height, total_steps, verbose, vsteps, psteps, substeps)});
 		}
 
 		std::printf("\n=== resumo ===\n");

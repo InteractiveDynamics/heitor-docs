@@ -55,6 +55,9 @@ public:
 	bool get_read_input() const;
 	void set_max_steer_deg(double p_deg);
 	double get_max_steer_deg() const;
+	/// 0 = carro-caixa (CarParams padrão) · 1 = buggy (BuggyParams). Só antes do _ready.
+	void set_preset(int p_preset);
+	int get_preset() const;
 
 protected:
 	static void _bind_methods();
@@ -78,6 +81,7 @@ private:
 
 	CarParams params;
 	CarParts parts;
+	int preset = 0;
 
 	// O mesmo do JoltRocker e do banco de ensaio.
 	int substeps = 4;

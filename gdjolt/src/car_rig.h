@@ -85,6 +85,23 @@ struct CarParams {
 	float StaticSag() const { return 9.81f / (Omega() * Omega()); }
 };
 
+/// O carro vestido com o buggy: as medidas saem do modelo 3D "Buggy_2" (Rzyas,
+/// CC-BY-4.0), em escala ×0,5 — o arquivo vem ~2× maior que um buggy real.
+/// Medido nas malhas separadas (demo/buggy/): raio 0,347 m, largura 0,224 m,
+/// bitola 1,418 m, entre-eixos 2,172 m.
+///
+/// Massa, mola, curso e motor continuam os do carro-caixa: não achei fonte de
+/// massa de buggy, e assim a comparação isola o efeito das medidas.
+inline CarParams BuggyParams() {
+	CarParams p;
+	p.wheel_radius = 0.347f;
+	p.wheel_width = 0.224f;
+	p.half_width = 0.709f;
+	// AxleZ() = half_length − 2·raio tem que dar o meio entre-eixos, 1,086 m.
+	p.half_length = 1.086f + 2.0f * p.wheel_radius;
+	return p;
+}
+
 struct CarParts {
 	JPH::Body *chassis = nullptr;
 	JPH::Body *wheels[kCarWheels] = {};
