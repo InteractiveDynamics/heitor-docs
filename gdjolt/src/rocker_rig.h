@@ -42,6 +42,8 @@
 #include <Jolt/Physics/Collision/GroupFilterTable.h>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
 #include <Jolt/Physics/Collision/Shape/CylinderShape.h>
+#include <Jolt/Physics/Collision/Shape/OffsetCenterOfMassShape.h>
+#include <Jolt/Physics/Collision/Shape/RotatedTranslatedShape.h>
 #include <Jolt/Physics/Constraints/HingeConstraint.h>
 #include <Jolt/Physics/PhysicsSystem.h>
 
@@ -58,6 +60,10 @@ struct RockerParams {
 	float half_length = 2.0f; // meia distância entre eixos + folga
 	float half_width = 0.9f;  // meia bitola
 	float half_height = 0.2f;
+	// Sobe só a CAIXA do colisor do chassi, com o centro de massa no lugar.
+	// 0 = como sempre foi. Só o banco de ensaio muda isto (--box-lift), para
+	// achar o limite do mecanismo sem a caixa bater na face do degrau.
+	float box_lift = 0.0f;
 	float total_mass = 1500.0f;
 
 	float arm_mass = 50.0f;
@@ -174,8 +180,16 @@ inline RockerParts BuildRocker(JPH::PhysicsSystem &sys, JPH::BodyInterface &bi,
 
 	int sub_group = 0;
 
-	out.chassis = detail::MakeRockerBody(bi,
-			new BoxShape(Vec3(p.half_width, p.half_height, p.half_length)),
+	RefConst<Shape> chassis_shape = new BoxShape(Vec3(p.half_width, p.half_height, p.half_length));
+	if (p.box_lift != 0.0f) {
+		// Caixa deslocada para cima e centro de massa puxado de volta para a
+		// origem do corpo: os pivôs continuam na altura do CM.
+		chassis_shape = OffsetCenterOfMassShapeSettings(Vec3(0, -p.box_lift, 0),
+				new RotatedTranslatedShapeSettings(Vec3(0, p.box_lift, 0), Quat::sIdentity(), chassis_shape))
+								.Create()
+								.Get();
+	}
+	out.chassis = detail::MakeRockerBody(bi, chassis_shape,
 			origin, Quat::sIdentity(), chassis_mass, p.friction, filter, sub_group++);
 
 	RefConst<Shape> wheel_shape = new CylinderShape(0.5f * p.wheel_width, p.wheel_radius);

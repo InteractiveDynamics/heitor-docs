@@ -50,6 +50,11 @@ struct CarParams {
 	float half_length = 2.0f; // meia distância entre eixos + folga
 	float half_width = 0.9f;  // meia bitola
 	float half_height = 0.2f;
+	// Caixa do colisor do chassi. 0 = a caixa herda half_length/half_width, que
+	// também posicionam as rodas. Só o banco de ensaio muda isto (--car-box),
+	// para separar a inércia da caixa das medidas das rodas.
+	float box_half_length = 0.0f;
+	float box_half_width = 0.0f;
 	float total_mass = 1500.0f;
 	float wheel_mass = 50.0f; // o mesmo das rodas do rocker
 
@@ -73,6 +78,8 @@ struct CarParams {
 	float friction = 1.0f;
 
 	float AxleZ() const { return half_length - 2.0f * wheel_radius; }
+	float BoxHalfLength() const { return box_half_length > 0.0f ? box_half_length : half_length; }
+	float BoxHalfWidth() const { return box_half_width > 0.0f ? box_half_width : half_width; }
 	float AttachY() const { return -0.9f * half_height; }
 	float Travel() const { return susp_max - susp_min; }
 	float SprungMassPerWheel() const { return (total_mass - kCarWheels * wheel_mass) / kCarWheels; }
@@ -135,7 +142,7 @@ inline CarParts BuildCar(JPH::PhysicsSystem &sys, JPH::BodyInterface &bi,
 	// O mesmo chassi do lumped: centro de massa baixado até a face de baixo.
 	RefConst<Shape> chassis_shape = OffsetCenterOfMassShapeSettings(
 			Vec3(0, -p.half_height, 0),
-			new BoxShape(Vec3(p.half_width, p.half_height, p.half_length)))
+			new BoxShape(Vec3(p.BoxHalfWidth(), p.half_height, p.BoxHalfLength())))
 											.Create()
 											.Get();
 	{

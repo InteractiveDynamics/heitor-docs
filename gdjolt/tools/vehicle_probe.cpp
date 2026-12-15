@@ -144,6 +144,17 @@ static constexpr float kAxleZ = kHalfLength - 2.0f * kWheelRadius; // 1.4
 // demais: a roda acionada por motor patina em vez de subir o degrau. Este valor
 // é parâmetro do experimento, não detalhe.
 static float gFriction = 1.0f; // --friction
+// --car-box=C,L: caixa do colisor do carro e do buggy (comprimento e largura
+// totais, m). 0 = herda das rodas, como sempre.
+static float gCarBoxLength = 0.0f;
+static float gCarBoxWidth = 0.0f;
+// --box-lift=H: sobe a caixa do chassi do rocker e do bogie (m), CM no lugar.
+static float gBoxLift = 0.0f;
+// --car-radius / --car-axle / --car-track: troca UMA medida do carro (raio,
+// meio entre-eixos, meia bitola, m) para separar o efeito de cada uma. 0 = não.
+static float gCarRadius = 0.0f;
+static float gCarAxle = 0.0f;
+static float gCarTrack = 0.0f;
 static constexpr float kWheelFriction = 1.0f;
 
 // A manobra padrão.
@@ -365,6 +376,7 @@ public:
 	explicit RockerRig(bool bogie) {
 		mParams.bogie = bogie;
 		mParams.friction = gFriction;
+		mParams.box_lift = gBoxLift;
 	}
 
 	const char *Name() const override { return mParams.bogie ? "bogie" : "rocker"; }
@@ -476,6 +488,16 @@ private:
 		// pista da cena dos testadores usa max_steer_deg = 0 também.
 		p.max_steer_deg = 0.0f;
 		p.friction = gFriction;
+		const float axle = gCarAxle > 0.0f ? gCarAxle : p.AxleZ();
+		if (gCarRadius > 0.0f) {
+			p.wheel_radius = gCarRadius;
+		}
+		if (gCarTrack > 0.0f) {
+			p.half_width = gCarTrack;
+		}
+		p.half_length = axle + 2.0f * p.wheel_radius; // AxleZ() fica = axle
+		p.box_half_length = 0.5f * gCarBoxLength;
+		p.box_half_width = 0.5f * gCarBoxWidth;
 		return p;
 	}
 };
@@ -665,6 +687,7 @@ int main(int argc, char **argv) {
 	int substeps = 1;
 	bool sweep = false;
 	bool testers = false;
+	int sweep_max_cm = 50; // --sweep-max: maior degrau da varredura (cm)
 	Tester tester = Tester::Ray;
 
 	for (int i = 1; i < argc; ++i) {
@@ -693,6 +716,18 @@ int main(int argc, char **argv) {
 			gSuspMin = (float)std::atof(argv[i] + 11);
 		} else if (std::strncmp(argv[i], "--friction=", 11) == 0) {
 			gFriction = (float)std::atof(argv[i] + 11);
+		} else if (std::strncmp(argv[i], "--car-box=", 10) == 0) {
+			std::sscanf(argv[i] + 10, "%f,%f", &gCarBoxLength, &gCarBoxWidth);
+		} else if (std::strncmp(argv[i], "--car-radius=", 13) == 0) {
+			gCarRadius = (float)std::atof(argv[i] + 13);
+		} else if (std::strncmp(argv[i], "--car-axle=", 11) == 0) {
+			gCarAxle = (float)std::atof(argv[i] + 11);
+		} else if (std::strncmp(argv[i], "--car-track=", 12) == 0) {
+			gCarTrack = (float)std::atof(argv[i] + 12);
+		} else if (std::strncmp(argv[i], "--box-lift=", 11) == 0) {
+			gBoxLift = (float)std::atof(argv[i] + 11);
+		} else if (std::strncmp(argv[i], "--sweep-max=", 12) == 0) {
+			sweep_max_cm = std::atoi(argv[i] + 12);
 		} else if (std::strcmp(argv[i], "--testers") == 0) {
 			testers = true;
 		} else if (std::strcmp(argv[i], "--sweep") == 0) {
@@ -769,7 +804,7 @@ int main(int argc, char **argv) {
 		}
 		std::printf("degrau  |        lumped         |        rocker         |        bogie          |        carro          |        buggy\n");
 		std::printf("--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------\n");
-		for (int hi = 10; hi <= 50; hi += 5) {
+		for (int hi = 10; hi <= sweep_max_cm; hi += 5) {
 			const float h = hi / 100.0f;
 			LumpedRig lumped;
 			RockerRig rocker(false);
