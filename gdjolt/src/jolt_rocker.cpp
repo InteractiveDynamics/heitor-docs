@@ -76,6 +76,7 @@ void JoltRocker::build_world() {
 	physics_system = std::make_unique<PhysicsSystem>();
 	physics_system->Init(1024, 0, 1024, 1024,
 			broad_phase_layer_interface, object_vs_broadphase_filter, object_vs_object_filter);
+	physics_system->SetGravity(Vec3(0.0f, -(float)gravity, 0.0f));
 
 	BodyInterface &bi = physics_system->GetBodyInterface();
 
@@ -217,6 +218,15 @@ void JoltRocker::set_target_speed(double p_speed) { target_speed = p_speed; }
 double JoltRocker::get_target_speed() const { return target_speed; }
 void JoltRocker::set_step_height(double p_height) { step_height = p_height < 0.0 ? 0.0 : p_height; }
 double JoltRocker::get_step_height() const { return step_height; }
+void JoltRocker::set_gravity(double p_g) {
+	// O mundo é montado no _ready; depois dele só o banco muda a gravidade.
+	if (physics_system) {
+		UtilityFunctions::push_warning(godot::String::utf8("[JoltRocker] gravity só vale antes do _ready."));
+		return;
+	}
+	gravity = p_g < 0.0 ? 0.0 : p_g;
+}
+double JoltRocker::get_gravity() const { return gravity; }
 void JoltRocker::set_bogie(bool p_bogie) {
 	// A montagem é decidida na construção do mundo. Trocar depois exigiria
 	// desmontar e remontar tudo, e nenhum uso precisa disso.
@@ -257,6 +267,11 @@ void JoltRocker::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_step_height"), &JoltRocker::get_step_height);
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "step_height", PROPERTY_HINT_RANGE, "0,1,0.01"),
 			"set_step_height", "get_step_height");
+
+	ClassDB::bind_method(D_METHOD("set_gravity", "g"), &JoltRocker::set_gravity);
+	ClassDB::bind_method(D_METHOD("get_gravity"), &JoltRocker::get_gravity);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "gravity", PROPERTY_HINT_RANGE, "0,20,0.01"),
+			"set_gravity", "get_gravity");
 
 	ClassDB::bind_method(D_METHOD("set_read_input", "read"), &JoltRocker::set_read_input);
 	ClassDB::bind_method(D_METHOD("get_read_input"), &JoltRocker::get_read_input);

@@ -54,6 +54,8 @@ public:
 	double get_vehicle_mass() const;
 	void set_step_height(double p_height);
 	double get_step_height() const;
+	void set_gravity(double p_g);
+	double get_gravity() const;
 	void set_four_wheel_drive(bool p_awd);
 	bool get_four_wheel_drive() const;
 	void set_collision_tester(int p_tester);
@@ -87,6 +89,8 @@ private:
 	// Os dois abaixo existem para a cena comparativa: mesmo degrau e mesma
 	// tração do banco de ensaio, senão o vídeo compara coisas diferentes.
 	double step_height = 0.0;
+	// Aceleração da gravidade (m/s², para baixo). Terra 9,81 · Lua 1,62.
+	double gravity = 9.81;
 	bool four_wheel_drive = false;
 	// Como a roda enxerga o chão: 0 = raio (um ponto embaixo da roda),
 	// 1 = esfera, 2 = cilindro com a forma da roda. Ver --testers no banco.

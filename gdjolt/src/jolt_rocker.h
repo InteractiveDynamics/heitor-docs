@@ -54,6 +54,8 @@ public:
 	double get_target_speed() const;
 	void set_step_height(double p_height);
 	double get_step_height() const;
+	void set_gravity(double p_g);
+	double get_gravity() const;
 	void set_bogie(bool p_bogie);
 	bool get_bogie() const;
 	void set_read_input(bool p_read);
@@ -88,6 +90,8 @@ private:
 	int substeps = 4;
 	double target_speed = 1.5;
 	double step_height = 0.2;
+	// Aceleração da gravidade (m/s², para baixo). Terra 9,81 · Lua 1,62.
+	double gravity = 9.81;
 	bool read_input = true;
 
 	float in_forward = 0.0f;

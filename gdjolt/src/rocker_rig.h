@@ -49,6 +49,8 @@
 
 #include "jolt_layers.h"
 
+#include <algorithm>
+
 namespace gdjolt {
 
 /// Máximo de rodas entre as duas variantes. Dimensiona os vetores de RockerParts.
@@ -73,6 +75,9 @@ struct RockerParams {
 
 	float arm_limit_deg = 30.0f;  // curso do braço
 	float motor_torque = 3.0e4f;  // N·m no eixo da roda
+	// Curva de motor DC, igual à do carro (CarParams::motor_free_speed).
+	// 0 = torque constante, como sempre foi.
+	float motor_free_speed = 0.0f;
 
 	// O atrito PADRÃO de corpo no Jolt é 0.2 (BodyCreationSettings.h:107) —
 	// baixo demais: a roda acionada por motor patina em vez de subir o degrau.
@@ -162,6 +167,32 @@ inline void MakeRockerWheel(JPH::PhysicsSystem &sys, JPH::BodyInterface &bi, Roc
 }
 
 } // namespace detail
+
+/// Velocidade angular da roda em relação à peça que a segura, em torno do
+/// eixo dela (rad/s; positivo = andando para +z).
+inline float RockerWheelSpin(const RockerParts &parts, int i) {
+	const JPH::HingeConstraint &h = *parts.wheel_hinges[i];
+	const JPH::Body &a = *h.GetBody1(), &b = *h.GetBody2();
+	const JPH::Vec3 axis = a.GetRotation() * JPH::Vec3::sAxisX();
+	return (b.GetAngularVelocity() - a.GetAngularVelocity()).Dot(axis);
+}
+
+/// Patinação média das rodas que estão girando: 1 − v / (ω·r). Ver CarSlip.
+inline float RockerSlip(const RockerParts &parts, const RockerParams &p) {
+	const JPH::Vec3 fwd = parts.chassis->GetRotation() * JPH::Vec3::sAxisZ();
+	float sum = 0.0f;
+	int n = 0;
+	for (int i = 0; i < parts.num_wheels; ++i) {
+		const float rim = RockerWheelSpin(parts, i) * p.wheel_radius;
+		if (std::abs(rim) < 0.05f) {
+			continue;
+		}
+		const float v = parts.wheels[i]->GetLinearVelocity().Dot(fwd);
+		sum += std::clamp(1.0f - v / rim, -1.0f, 1.0f);
+		++n;
+	}
+	return n > 0 ? sum / n : -1.0f;
+}
 
 /// Monta a plataforma articulada em `origin`. `filter` precisa ter ao menos
 /// `p.NumBodies()` sub-grupos com todas as colisões internas desabilitadas.
@@ -278,6 +309,12 @@ inline void DriveRocker(RockerParts &parts, JPH::BodyInterface &bi, const Rocker
 		const float omega = side_scale * speed / p.wheel_radius;
 
 		parts.wheel_hinges[i]->SetMotorState(moving ? EMotorState::Velocity : EMotorState::Off);
+		if (p.motor_free_speed > 0.0f) {
+			const float rim = RockerWheelSpin(parts, i) * p.wheel_radius;
+			float limit = p.motor_torque;
+			limit *= std::max(0.0f, 1.0f - std::abs(rim) / p.motor_free_speed);
+			parts.wheel_hinges[i]->GetMotorSettings().SetTorqueLimit(limit);
+		}
 		parts.wheel_hinges[i]->SetTargetAngularVelocity(moving ? omega : 0.0f);
 	}
 

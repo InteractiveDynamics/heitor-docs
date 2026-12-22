@@ -93,6 +93,7 @@ void JoltVehicle::build_world() {
 	physics_system = std::make_unique<PhysicsSystem>();
 	physics_system->Init(1024, 0, 1024, 1024,
 			broad_phase_layer_interface, object_vs_broadphase_filter, object_vs_object_filter);
+	physics_system->SetGravity(Vec3(0.0f, -(float)gravity, 0.0f));
 
 	BodyInterface &bi = physics_system->GetBodyInterface();
 
@@ -304,6 +305,15 @@ void JoltVehicle::set_step_height(double p_height) {
 double JoltVehicle::get_step_height() const {
 	return step_height;
 }
+void JoltVehicle::set_gravity(double p_g) {
+	// O mundo é montado no _ready; depois dele só o banco muda a gravidade.
+	if (physics_system) {
+		UtilityFunctions::push_warning(godot::String::utf8("[JoltVehicle] gravity só vale antes do _ready."));
+		return;
+	}
+	gravity = p_g < 0.0 ? 0.0 : p_g;
+}
+double JoltVehicle::get_gravity() const { return gravity; }
 
 void JoltVehicle::set_four_wheel_drive(bool p_awd) {
 	four_wheel_drive = p_awd;
@@ -353,6 +363,11 @@ void JoltVehicle::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_step_height"), &JoltVehicle::get_step_height);
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "step_height", PROPERTY_HINT_RANGE, "0,1,0.01"),
 			"set_step_height", "get_step_height");
+
+	ClassDB::bind_method(D_METHOD("set_gravity", "g"), &JoltVehicle::set_gravity);
+	ClassDB::bind_method(D_METHOD("get_gravity"), &JoltVehicle::get_gravity);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "gravity", PROPERTY_HINT_RANGE, "0,20,0.01"),
+			"set_gravity", "get_gravity");
 
 	ClassDB::bind_method(D_METHOD("set_four_wheel_drive", "awd"), &JoltVehicle::set_four_wheel_drive);
 	ClassDB::bind_method(D_METHOD("get_four_wheel_drive"), &JoltVehicle::get_four_wheel_drive);

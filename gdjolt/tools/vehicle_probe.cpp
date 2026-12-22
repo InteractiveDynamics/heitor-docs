@@ -156,13 +156,21 @@ static float gCarRadius = 0.0f;
 static float gCarAxle = 0.0f;
 static float gCarTrack = 0.0f;
 static constexpr float kWheelFriction = 1.0f;
+// --gravity=G: aceleração da gravidade (m/s²). Terra 9,81 · Lua 1,62.
+static float gGravity = 9.81f;
+// --motor-torque=T e --motor-free=V: motor DC do rocker, do bogie, do carro e
+// do buggy. T = torque com a roda parada (N·m por roda), V = velocidade da
+// borda da roda em que o torque chega a zero (m/s). Sem --motor-free o torque
+// é constante, como sempre foi. O lumped não muda: o motor dele é outro.
+static float gMotorTorque = 0.0f;
+static float gMotorFree = 0.0f;
 
 // A manobra padrão.
 static constexpr float kDeltaTime = 1.0f / 60.0f;
 // Velocidade-alvo em m/s, IGUAL para as duas plataformas. Sem isto o ensaio
 // compara um carro a 19 m/s com um rover a 1,8 m/s, e qualquer diferença de
 // inclinação vira artefato da velocidade em vez de resultado do mecanismo.
-static constexpr float kTargetSpeed = 1.5f;
+static float kTargetSpeed = 1.5f; // --speed: devagar aproxima a conta quasi-estática
 static constexpr int kSettleSteps = 60;    // 1 s parado, para assentar
 static constexpr float kSpawnHeight = 0.75f;
 
@@ -193,6 +201,10 @@ public:
 	/// Lumped, rocker, bogie e carro usam as mesmas medidas; o buggy, as dele.
 	virtual float WheelRadius() const { return kWheelRadius; }
 	virtual float AxleZ() const { return kAxleZ; }
+
+	/// Patinação média das rodas neste passo (0 = rola, 1 = gira parado);
+	/// -1 = nenhuma roda girando ou a montagem não mede (lumped).
+	virtual float Slip() const { return -1.0f; }
 
 	/// Uma linha de telemetria específica da plataforma (ângulos das juntas,
 	/// comprimento da suspensão...). Vazio é aceitável.
@@ -377,9 +389,14 @@ public:
 		mParams.bogie = bogie;
 		mParams.friction = gFriction;
 		mParams.box_lift = gBoxLift;
+		if (gMotorTorque > 0.0f) {
+			mParams.motor_torque = gMotorTorque;
+		}
+		mParams.motor_free_speed = gMotorFree;
 	}
 
 	const char *Name() const override { return mParams.bogie ? "bogie" : "rocker"; }
+	float Slip() const override { return RockerSlip(mParts, mParams); }
 	const Body *Chassis() const override { return mParts.chassis; }
 
 	RVec3 FrontWheelCenter() const override {
@@ -443,6 +460,7 @@ public:
 	const CarParams &Params() const { return mParams; }
 	float WheelRadius() const override { return mParams.wheel_radius; }
 	float AxleZ() const override { return mParams.AxleZ(); }
+	float Slip() const override { return CarSlip(mParts, mParams); }
 
 	RVec3 FrontWheelCenter() const override {
 		// Roda 0 = dianteira do lado 0, como nas outras montagens.
@@ -463,16 +481,19 @@ public:
 		DriveCar(mParts, *w.bi, mParams, go ? 1.0f : 0.0f, 0.0f, kTargetSpeed);
 	}
 
-	const char *DetailHeader() const override { return "  comp0  comp1  comp2  comp3  torque"; }
+	const char *DetailHeader() const override { return "  comp0  comp1  comp2  comp3  torque  tras_y  tras_z"; }
 
 	void DetailRow(char *out, size_t n) const override {
 		float torque = 0.0f;
 		for (int i = 0; i < kCarWheels; ++i) {
 			torque += std::abs(mParts.joints[i]->GetTotalLambdaMotorRotation().GetX());
 		}
-		std::snprintf(out, n, " %6.3f %6.3f %6.3f %6.3f %7.1f",
+		// Centro da roda traseira do lado 0 (roda 1): mostra qual eixo trava.
+		const RVec3 rear = mParts.wheels[1]->GetCenterOfMassPosition();
+		std::snprintf(out, n, " %6.3f %6.3f %6.3f %6.3f %7.1f %7.3f %7.3f",
 				(double)mParts.Compression(0), (double)mParts.Compression(1),
-				(double)mParts.Compression(2), (double)mParts.Compression(3), (double)torque);
+				(double)mParts.Compression(2), (double)mParts.Compression(3), (double)torque,
+				(double)rear.GetY(), (double)rear.GetZ());
 	}
 
 private:
@@ -496,6 +517,10 @@ private:
 			p.half_width = gCarTrack;
 		}
 		p.half_length = axle + 2.0f * p.wheel_radius; // AxleZ() fica = axle
+		if (gMotorTorque > 0.0f) {
+			p.motor_torque = gMotorTorque;
+		}
+		p.motor_free_speed = gMotorFree;
 		p.box_half_length = 0.5f * gCarBoxLength;
 		p.box_half_width = 0.5f * gCarBoxWidth;
 		return p;
@@ -505,6 +530,17 @@ private:
 // ---------------------------------------------------------------------------
 // o ensaio
 // ---------------------------------------------------------------------------
+
+/// Descrição do motor em uso, para o cabeçalho das tabelas.
+static const char *MotorLabel() {
+	static char buf[96];
+	if (gMotorFree > 0.0f) {
+		std::snprintf(buf, sizeof buf, "DC %.0f N·m parado, zero a %.2f m/s", (double)(gMotorTorque > 0.0f ? gMotorTorque : 3.0e4f), (double)gMotorFree);
+	} else {
+		std::snprintf(buf, sizeof buf, "torque constante %.0f N·m", (double)(gMotorTorque > 0.0f ? gMotorTorque : 3.0e4f));
+	}
+	return buf;
+}
 
 struct TrialResult {
 	float max_tilt = 0.0f;
@@ -521,6 +557,8 @@ struct TrialResult {
 	/// Medida pela diferença de altura entre quadros, que vale tanto para a
 	/// roda de verdade quanto para a roda da VehicleConstraint, que não é corpo.
 	float max_vy = 0.0f;
+	/// Patinação média das rodas na manobra (do arranque até a ponta da laje).
+	float mean_slip = -1.0f;
 	double step_us_min = 1e18, step_us_med = 0.0, step_us_max = 0.0;
 };
 
@@ -536,6 +574,7 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 
 	PhysicsSystem physics_system;
 	physics_system.Init(1024, 0, 1024, 1024, bpl, obvbp, obvob);
+	physics_system.SetGravity(Vec3(0.0f, -gGravity, 0.0f));
 
 	// Os botões de custo do solver. Ficam expostos porque a razão de massa deste
 	// tipo de montagem (chassi pesado pendurado em braços leves) é justamente o
@@ -589,6 +628,8 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 
 	char detail[128];
 	float prev_wheel_y = -1e9f;
+	double slip_sum = 0.0;
+	int slip_n = 0;
 
 	if (verbose) {
 		std::printf("\n  passo |   z    | altura | incl.° |%s\n", rig.DetailHeader());
@@ -639,6 +680,11 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 			prev_wheel_y = yc;
 		}
 		if (go && z < obstacle_z + 6.0f) {
+			const float slip = rig.Slip();
+			if (slip >= -0.99f) {
+				slip_sum += slip;
+				++slip_n;
+			}
 			r.max_tilt = std::max(r.max_tilt, tilt);
 			if (std::abs(z - obstacle_z) < 0.5f) {
 				r.tilt_at_obstacle = std::max(r.tilt_at_obstacle, tilt);
@@ -660,6 +706,7 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 		}
 	}
 
+	r.mean_slip = slip_n > 0 ? (float)(slip_sum / slip_n) : -1.0f;
 	r.final_z = (float)rig.Chassis()->GetPosition().GetZ();
 	r.final_height = (float)rig.Chassis()->GetPosition().GetY();
 	// Subiu = a roda TRASEIRA passou da face do degrau. Só o chassi passar
@@ -688,6 +735,9 @@ int main(int argc, char **argv) {
 	bool sweep = false;
 	bool testers = false;
 	int sweep_max_cm = 50; // --sweep-max: maior degrau da varredura (cm)
+	int sweep_min_cm = 10; // --sweep-min
+	int sweep_inc_cm = 5;  // --sweep-inc
+	bool show_slip = false; // --show-slip: a varredura mostra a patinação média no lugar da inclinação
 	Tester tester = Tester::Ray;
 
 	for (int i = 1; i < argc; ++i) {
@@ -716,6 +766,20 @@ int main(int argc, char **argv) {
 			gSuspMin = (float)std::atof(argv[i] + 11);
 		} else if (std::strncmp(argv[i], "--friction=", 11) == 0) {
 			gFriction = (float)std::atof(argv[i] + 11);
+		} else if (std::strncmp(argv[i], "--speed=", 8) == 0) {
+			kTargetSpeed = (float)std::atof(argv[i] + 8);
+		} else if (std::strncmp(argv[i], "--gravity=", 10) == 0) {
+			gGravity = (float)std::atof(argv[i] + 10);
+		} else if (std::strncmp(argv[i], "--motor-torque=", 15) == 0) {
+			gMotorTorque = (float)std::atof(argv[i] + 15);
+		} else if (std::strncmp(argv[i], "--motor-free=", 13) == 0) {
+			gMotorFree = (float)std::atof(argv[i] + 13);
+		} else if (std::strncmp(argv[i], "--sweep-min=", 12) == 0) {
+			sweep_min_cm = std::atoi(argv[i] + 12);
+		} else if (std::strncmp(argv[i], "--sweep-inc=", 12) == 0) {
+			sweep_inc_cm = std::max(1, std::atoi(argv[i] + 12));
+		} else if (std::strcmp(argv[i], "--show-slip") == 0) {
+			show_slip = true;
 		} else if (std::strncmp(argv[i], "--car-box=", 10) == 0) {
 			std::sscanf(argv[i] + 10, "%f,%f", &gCarBoxLength, &gCarBoxWidth);
 		} else if (std::strncmp(argv[i], "--car-radius=", 13) == 0) {
@@ -793,6 +857,7 @@ int main(int argc, char **argv) {
 		const int sweep_steps = std::max(total_steps, 720); // 12 s
 		std::printf("=== varredura de degrau · %d passos · solver %d vel · %d pos · %d sub-passo(s) · atrito %.2f ===\n",
 				sweep_steps, vsteps, psteps, substeps, (double)gFriction);
+		std::printf("    gravidade %.2f m/s² · motor %s · velocidade %.2f m/s\n", (double)gGravity, MotorLabel(), (double)kTargetSpeed);
 		{
 			// O "andar livre" depende do entre-eixos e do raio de cada montagem:
 			// a régua do "subiu" é obstacle_z + AxleZ + r. Compare o tempo de
@@ -804,7 +869,7 @@ int main(int argc, char **argv) {
 		}
 		std::printf("degrau  |        lumped         |        rocker         |        bogie          |        carro          |        buggy\n");
 		std::printf("--------+-----------------------+-----------------------+-----------------------+-----------------------+-----------------------\n");
-		for (int hi = 10; hi <= sweep_max_cm; hi += 5) {
+		for (int hi = sweep_min_cm; hi <= sweep_max_cm; hi += sweep_inc_cm) {
 			const float h = hi / 100.0f;
 			LumpedRig lumped;
 			RockerRig rocker(false);
@@ -813,11 +878,23 @@ int main(int argc, char **argv) {
 			Rig *rigs[] = { &lumped, &rocker, &bogie, &car, &buggy };
 			std::printf("%.2f m ", (double)h);
 			for (Rig *rig : rigs) {
+				// --rig=carro,buggy limita a varredura; "both"/"all" rodam as cinco.
+				const bool every = std::strcmp(rig_name, "both") == 0 || std::strcmp(rig_name, "all") == 0;
+				if (!every && std::strstr(rig_name, rig->Name()) == nullptr) {
+					std::printf(" |          —           ");
+					continue;
+				}
 				TrialResult r = RunTrial(*rig, h, sweep_steps, false, vsteps, psteps, substeps);
-				if (r.climbed) {
-					std::printf(" | sim %5.1f s  %6.2f° ", (double)r.cross_time, (double)r.max_tilt);
+				char last[16];
+				if (show_slip) {
+					std::snprintf(last, sizeof last, "%6.2f ", (double)r.mean_slip);
 				} else {
-					std::printf(" | NAO    —     %6.2f° ", (double)r.max_tilt);
+					std::snprintf(last, sizeof last, "%6.2f°", (double)r.max_tilt);
+				}
+				if (r.climbed) {
+					std::printf(" | sim %5.1f s  %s ", (double)r.cross_time, last);
+				} else {
+					std::printf(" | NAO    —     %s ", last);
 				}
 			}
 			std::printf("\n");
@@ -873,14 +950,16 @@ int main(int argc, char **argv) {
 		}
 
 		std::printf("\n=== resumo ===\n");
-		std::printf("plataforma | incl.max | incl.@degrau | z final | alt.final | subiu | us/quadro (min/med/max)\n");
-		std::printf("-----------+----------+--------------+---------+-----------+-------+------------------------\n");
+		std::printf("    gravidade %.2f m/s² · motor %s\n", (double)gGravity, MotorLabel());
+		std::printf("plataforma | incl.max | incl.@degrau | z final | alt.final | subiu | us/quadro (min/med/max) | slip méd\n");
+		std::printf("-----------+----------+--------------+---------+-----------+-------+-------------------------+---------\n");
 		for (const Row &row : rows) {
-			std::printf("%-10s | %7.2f° | %11.2f° | %7.2f | %9.3f | %-5s | %6.1f %6.1f %7.1f\n",
+			std::printf("%-10s | %7.2f° | %11.2f° | %7.2f | %9.3f | %-5s | %6.1f %6.1f %7.1f | %6.2f\n",
 					row.name, (double)row.r.max_tilt, (double)row.r.tilt_at_obstacle,
 					(double)row.r.final_z, (double)row.r.final_height,
 					row.r.climbed ? "sim" : "NAO",
-					row.r.step_us_min, row.r.step_us_med, row.r.step_us_max);
+					row.r.step_us_min, row.r.step_us_med, row.r.step_us_max,
+					(double)row.r.mean_slip);
 		}
 	}
 

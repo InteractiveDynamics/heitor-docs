@@ -35,6 +35,7 @@
 
 #include "jolt_layers.h"
 
+#include <algorithm>
 #include <cmath>
 
 namespace gdjolt {
@@ -71,6 +72,10 @@ struct CarParams {
 	float spring_damping = 0.5f;
 
 	float motor_torque = 3.0e4f; // N·m no eixo, o mesmo do rocker
+	// Curva de motor DC: o torque disponível cai em linha reta de motor_torque
+	// (roda parada) até zero quando a borda da roda chega a motor_free_speed
+	// (m/s). 0 = torque constante, como sempre foi.
+	float motor_free_speed = 0.0f;
 	float max_steer_deg = 30.0f; // esterço das dianteiras
 
 	// O atrito PADRÃO de corpo no Jolt é 0.2 (BodyCreationSettings.h:107) —
@@ -224,6 +229,40 @@ inline CarParts BuildCar(JPH::PhysicsSystem &sys, JPH::BodyInterface &bi,
 	return out;
 }
 
+/// Velocidade angular da roda em relação ao chassi, em torno do eixo dela
+/// (rad/s; positivo = andando para +z). Vale sem esterço, como no banco.
+inline float CarWheelSpin(const CarParts &parts, int i) {
+	const JPH::Vec3 axis = parts.chassis->GetRotation() * JPH::Vec3::sAxisX();
+	return (parts.wheels[i]->GetAngularVelocity() - parts.chassis->GetAngularVelocity()).Dot(axis);
+}
+
+/// Torque máximo do motor DC na rotação atual (ver CarParams::motor_free_speed).
+inline float DcTorqueLimit(float stall_torque, float free_speed, float rim_speed) {
+	if (free_speed <= 0.0f) {
+		return stall_torque;
+	}
+	return stall_torque * std::max(0.0f, 1.0f - std::abs(rim_speed) / free_speed);
+}
+
+/// Patinação de cada roda: 1 − v / (ω·r). 0 = rola sem escorregar, 1 = gira
+/// sem sair do lugar. Média das rodas que estão girando (|ω·r| > 5 cm/s);
+/// devolve -1 se nenhuma está.
+inline float CarSlip(const CarParts &parts, const CarParams &p) {
+	const JPH::Vec3 fwd = parts.chassis->GetRotation() * JPH::Vec3::sAxisZ();
+	float sum = 0.0f;
+	int n = 0;
+	for (int i = 0; i < kCarWheels; ++i) {
+		const float rim = CarWheelSpin(parts, i) * p.wheel_radius;
+		if (std::abs(rim) < 0.05f) {
+			continue;
+		}
+		const float v = parts.wheels[i]->GetLinearVelocity().Dot(fwd);
+		sum += std::clamp(1.0f - v / rim, -1.0f, 1.0f);
+		++n;
+	}
+	return n > 0 ? sum / n : -1.0f;
+}
+
 /// Tração nas quatro pelo eixo, esterço nas dianteiras.
 /// `forward` e `turn` em [-1, 1]; `speed` é a velocidade-alvo em m/s.
 inline void DriveCar(CarParts &parts, JPH::BodyInterface &bi, const CarParams &p,
@@ -242,6 +281,11 @@ inline void DriveCar(CarParts &parts, JPH::BodyInterface &bi, const CarParams &p
 			c->SetTargetOrientationCS(steer);
 		}
 		c->SetMotorState(Axis::RotationX, moving ? EMotorState::Velocity : EMotorState::Off);
+		if (p.motor_free_speed > 0.0f) {
+			const float rim = CarWheelSpin(parts, i) * p.wheel_radius;
+			c->GetMotorSettings(Axis::RotationX).SetTorqueLimit(
+					DcTorqueLimit(p.motor_torque, p.motor_free_speed, rim));
+		}
 		c->SetTargetAngularVelocityCS(Vec3(moving ? omega : 0.0f, 0, 0));
 	}
 

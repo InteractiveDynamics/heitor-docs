@@ -76,6 +76,7 @@ void JoltCar::build_world() {
 	physics_system = std::make_unique<PhysicsSystem>();
 	physics_system->Init(1024, 0, 1024, 1024,
 			broad_phase_layer_interface, object_vs_broadphase_filter, object_vs_object_filter);
+	physics_system->SetGravity(Vec3(0.0f, -(float)gravity, 0.0f));
 
 	BodyInterface &bi = physics_system->GetBodyInterface();
 
@@ -207,6 +208,15 @@ void JoltCar::set_target_speed(double p_speed) { target_speed = p_speed; }
 double JoltCar::get_target_speed() const { return target_speed; }
 void JoltCar::set_step_height(double p_height) { step_height = p_height < 0.0 ? 0.0 : p_height; }
 double JoltCar::get_step_height() const { return step_height; }
+void JoltCar::set_gravity(double p_g) {
+	// O mundo é montado no _ready; depois dele só o banco muda a gravidade.
+	if (physics_system) {
+		UtilityFunctions::push_warning(godot::String::utf8("[JoltCar] gravity só vale antes do _ready."));
+		return;
+	}
+	gravity = p_g < 0.0 ? 0.0 : p_g;
+}
+double JoltCar::get_gravity() const { return gravity; }
 void JoltCar::set_read_input(bool p_read) { read_input = p_read; }
 bool JoltCar::get_read_input() const { return read_input; }
 void JoltCar::set_max_steer_deg(double p_deg) {
@@ -255,6 +265,11 @@ void JoltCar::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("get_step_height"), &JoltCar::get_step_height);
 	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "step_height", PROPERTY_HINT_RANGE, "0,1,0.01"),
 			"set_step_height", "get_step_height");
+
+	ClassDB::bind_method(D_METHOD("set_gravity", "g"), &JoltCar::set_gravity);
+	ClassDB::bind_method(D_METHOD("get_gravity"), &JoltCar::get_gravity);
+	ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "gravity", PROPERTY_HINT_RANGE, "0,20,0.01"),
+			"set_gravity", "get_gravity");
 
 	ClassDB::bind_method(D_METHOD("set_read_input", "read"), &JoltCar::set_read_input);
 	ClassDB::bind_method(D_METHOD("get_read_input"), &JoltCar::get_read_input);
