@@ -149,9 +149,9 @@ export default function DossieBuggy() {
           <b>O resultado em uma linha:</b> o buggy sobe tudo o que o carro-caixa
           sobe e, com μ = 0,7, sobe <b>0,35 m</b>, enquanto o carro-caixa para em
           0,30 m. É a roda maior (0,347 contra 0,30 m). Em troca, o chassi
-          inclina mais: <b>7,97°</b> contra 5,76° no degrau de 0,20 m. Parte
-          disso vem do entre-eixos mais curto, e parte de uma caixa de chassi
-          que ainda não vem do modelo (seção 04).
+          inclina mais: <b>7,97°</b> contra 5,76° no degrau de 0,20 m. O teste
+          de controle mostrou que essa diferença vem toda do entre-eixos mais
+          curto, e não da caixa do colisor (fim da seção 03).
         </div>
 
         <div className="hero-meta">

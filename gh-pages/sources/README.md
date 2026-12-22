@@ -206,3 +206,27 @@ chassi sobe 0,5 m e o centro de massa fica no lugar.
 ./build/tools/vehicle_probe --rig=bogie --step-height=0.55 --steps=1440 --substeps=4 --box-lift=0.5
 ./build/tools/vehicle_probe --rig=rocker --step-height=0.35 --steps=1440 --substeps=4 --box-lift=0.5
 ```
+
+## O carro na Lua (`DossieLua` → `docs/multicorpo/lua.mdx`)
+
+Sem HTML de origem: escrito direto no componente. De `gdjolt/`, cada varredura
+com `--substeps=4` e de novo com `--substeps=8`:
+
+```bash
+# 01 · gravidade (o motor de sempre)
+./build/tools/vehicle_probe --sweep --gravity=9.81
+./build/tools/vehicle_probe --sweep --gravity=1.62
+./build/tools/vehicle_probe --sweep --gravity=1.62 --friction=0.7   # e com 9.81
+# 02 · motor DC (T = 2200, 1100, 550 na Terra; 550, 183, 92 na Lua)
+./build/tools/vehicle_probe --sweep --motor-torque=550 --motor-free=3.0 [--gravity=1.62]
+# 03 · patinação (coluna "slip méd" do resumo), h = 0, 0.20 e 0.30
+./build/tools/vehicle_probe --rig=all --quiet --steps=720 --step-height=0.20 --gravity=1.62
+# 04 · validação: conta de papel × banco devagar
+python3 tools/degrau_quasiestatico.py
+./build/tools/vehicle_probe --sweep --rig=carro,buggy --speed=0.1 --steps=7200 \
+    --friction=0.4 --sweep-min=5 --sweep-max=11 --sweep-inc=1
+./build/tools/vehicle_probe --rig=carro --friction=0.4 --speed=0.05 --steps=14400 --step-height=0.08 --quiet
+```
+
+Gravidade no Godot: a propriedade `gravity` dos nós `JoltCar`, `JoltRocker` e
+`JoltVehicle` (afundamento parado do carro: 10,9 cm em 9,81 e 1,8 cm em 1,62).
