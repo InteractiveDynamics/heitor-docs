@@ -18,10 +18,10 @@ pegar intuição — e já avançou pros **fundamentos**:
 [powertrain e torque](/docs/powertrain/visao-geral),
 [suspensão](/docs/suspensao/visao-geral) e o
 [contato roda–solo por raycast](/docs/roda-solo/visao-geral). A frente de
-[dinâmica multicorpo](/docs/multicorpo/visao-geral) é a mais adiantada, com
-quatro entradas — do paradigma das constraints até a
+[dinâmica multicorpo](/docs/multicorpo/visao-geral) é a mais adiantada:
+vai do paradigma das constraints, passa pela
 [GDExtension em C++](/docs/multicorpo/ponte-gdextension) que roda o Jolt dentro
-do Godot. As demais frentes abaixo já estão com a estrutura preparada e vão
+do Godot e chega ao [rover lunar](/docs/multicorpo/pragyan) em solo que afunda. As demais frentes abaixo já estão com a estrutura preparada e vão
 sendo preenchidas.
 :::
 
@@ -35,13 +35,13 @@ curto prazo.
 
 | Frente | Do que trata | Estado |
 | --- | --- | --- |
-| **[Estudos & notas](/docs/notas/dossie-godot)** | Explorações e notas de aprendizado avulsas (como o dossiê do Godot). | 🟢 Ativa |
-| **[Dinâmica multicorpo (C++)](/docs/multicorpo/visao-geral)** | Corpos rígidos, articulações, o salto do arcade car pro modelo rigoroso. | 🟢 Ativa |
-| **[Powertrain e tração](/docs/powertrain/visao-geral)** | Motor → transmissão → roda → força de tração via torque. | 🟢 Ativa |
-| **[Suspensão](/docs/suspensao/visao-geral)** | Modelo mola-amortecedor; rocker-bogie pra rovers. | 🟢 Ativa |
-| **Contrato de API** | Interface entre o modelo veicular e a camada ExoPhysics/plataforma. | 🟡 Planejada |
-| **[Integração roda–solo](/docs/roda-solo/visao-geral)** | Simulação acoplada veículo–solo deformável. | 🟢 Ativa |
-| **Validação comparativa** | Comparação com Chrono, SCM e métricas. | 🟡 Planejada |
+| **[Estudos & notas](/docs/notas/dossie-godot)** | Explorações e notas de aprendizado avulsas (como o dossiê do Godot). | Ativa |
+| **[Dinâmica multicorpo (C++)](/docs/multicorpo/visao-geral)** | Corpos rígidos, articulações, o salto do arcade car pro modelo rigoroso. | Ativa |
+| **[Powertrain e tração](/docs/powertrain/visao-geral)** | Motor → transmissão → roda → força de tração via torque. | Ativa |
+| **[Suspensão](/docs/suspensao/visao-geral)** | Modelo mola-amortecedor; rocker-bogie pra rovers. | Ativa |
+| **Contrato de API** | Interface entre o modelo veicular e a camada ExoPhysics/plataforma. | Planejada |
+| **[Integração roda–solo](/docs/roda-solo/visao-geral)** | Simulação acoplada veículo–solo deformável. | Ativa |
+| **Validação comparativa** | Comparação com Chrono, SCM e métricas. | Planejada |
 
 ## Como este site cresce
 
