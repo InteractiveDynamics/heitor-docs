@@ -23,3 +23,8 @@ demo/.godot/
 demo/buggy/*
 !demo/buggy/*.glb
 !demo/buggy/LICENSE.txt
+
+# O mesmo para o rover (Pragyan).
+demo/rover/*
+!demo/rover/*.glb
+!demo/rover/LICENSE.txt

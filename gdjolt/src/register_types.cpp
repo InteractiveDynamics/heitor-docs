@@ -3,6 +3,7 @@
 #include "jolt_car.h"
 #include "jolt_probe.h"
 #include "jolt_rocker.h"
+#include "jolt_rover.h"
 #include "jolt_vehicle.h"
 
 #include <gdextension_interface.h>
@@ -20,6 +21,7 @@ void initialize_gdjolt_module(ModuleInitializationLevel p_level) {
 	GDREGISTER_CLASS(gdjolt::JoltProbe);
 	GDREGISTER_CLASS(gdjolt::JoltVehicle);
 	GDREGISTER_CLASS(gdjolt::JoltRocker);
+	GDREGISTER_CLASS(gdjolt::JoltRover);
 	GDREGISTER_CLASS(gdjolt::JoltCar);
 }
 

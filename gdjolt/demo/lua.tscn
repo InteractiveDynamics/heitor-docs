@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lua.gd" id="s"]
+[ext_resource type="PackedScene" path="res://rover/corpo.glb" id="corpo"]
+[ext_resource type="PackedScene" path="res://rover/rocker0.glb" id="rocker0"]
+[ext_resource type="PackedScene" path="res://rover/rocker1.glb" id="rocker1"]
+[ext_resource type="PackedScene" path="res://rover/bogie0.glb" id="bogie0"]
+[ext_resource type="PackedScene" path="res://rover/bogie1.glb" id="bogie1"]
+[ext_resource type="PackedScene" path="res://rover/roda0.glb" id="roda0"]
+[ext_resource type="PackedScene" path="res://rover/roda1.glb" id="roda1"]
+[ext_resource type="PackedScene" path="res://rover/roda2.glb" id="roda2"]
+[ext_resource type="PackedScene" path="res://rover/roda3.glb" id="roda3"]
+[ext_resource type="PackedScene" path="res://rover/roda4.glb" id="roda4"]
+[ext_resource type="PackedScene" path="res://rover/roda5.glb" id="roda5"]
+
+[node name="Lua" type="Node3D"]
+script = ExtResource("s")
+
+[node name="Rover" type="JoltRover" parent="."]
+
+[node name="Corpo" parent="Rover" instance=ExtResource("corpo")]
+
+[node name="Rocker0" parent="Rover" instance=ExtResource("rocker0")]
+
+[node name="Rocker1" parent="Rover" instance=ExtResource("rocker1")]
+
+[node name="Bogie0" parent="Rover" instance=ExtResource("bogie0")]
+
+[node name="Bogie1" parent="Rover" instance=ExtResource("bogie1")]
+
+[node name="Roda0" parent="Rover" instance=ExtResource("roda0")]
+
+[node name="Roda1" parent="Rover" instance=ExtResource("roda1")]
+
+[node name="Roda2" parent="Rover" instance=ExtResource("roda2")]
+
+[node name="Roda3" parent="Rover" instance=ExtResource("roda3")]
+
+[node name="Roda4" parent="Rover" instance=ExtResource("roda4")]
+
+[node name="Roda5" parent="Rover" instance=ExtResource("roda5")]

@@ -34,12 +34,13 @@ echo "[build_probe] flags espelhados da lib:"
 echo "[build_probe]   $FLAGS"
 
 mkdir -p build/tools
+for alvo in ${1:-vehicle_probe rover_probe}; do
 g++ -std=c++17 -O2 -fno-rtti -fno-exceptions \
     $FLAGS \
     -I"$JOLT_ROOT" \
-    -o build/tools/vehicle_probe \
-    tools/vehicle_probe.cpp \
+    -o "build/tools/$alvo" \
+    "tools/$alvo.cpp" \
     "$JOLT_BUILD/libJolt.a" \
     -lpthread
-
-echo "[build_probe] pronto: build/tools/vehicle_probe"
+echo "[build_probe] pronto: build/tools/$alvo"
+done
