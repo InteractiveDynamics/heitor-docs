@@ -21,26 +21,6 @@ export default function DossieVehicleConstraint() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 24 ago
-        </span>
-        <span>
-          fonte · <b>código-fonte do Jolt</b>
-        </span>
-        <span>
-          commit · <b>2e28006e</b>
-        </span>
-        <span>
-          pasta · <b>Jolt/Physics/Vehicle/</b>
-        </span>
-        <span>
-          escopo · <b>como funciona por dentro</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Leitura de código · a mecânica interna</div>
@@ -57,37 +37,55 @@ export default function DossieVehicleConstraint() {
           rígido</strong>, e que o raycast não é um detalhe do contato: ele é o
           que <strong>descobre com quem a constraint está amarrada</strong>.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>Em resumo:</b> a <code>VehicleConstraint</code> não liga o chassi às
-          rodas — <b>ela liga o chassi ao chão</b>. Como o chão muda a cada
-          instante, alguém precisa encontrá-lo: é o raycast, disparado do ponto de
-          fixação da suspensão. A distância que ele mede, menos o raio da roda,{' '}
-          <b>vira o comprimento atual da mola</b>. Daí em diante tudo é constraint
-          resolvida no solver — inclusive um limite de atrito que é,
-          literalmente, o mesmo <em>clamp</em> μ·N que eu escrevi à mão no
-          protótipo.
+        <div className="telemetry-strip">
+          <span>
+            <span className="dot" />
+            sessão · 24 ago
+          </span>
+          <span>
+            fonte · <b>código-fonte do Jolt</b>
+          </span>
+          <span>
+            commit · <b>2e28006e</b>
+          </span>
+          <span>
+            pasta · <b>Jolt/Physics/Vehicle/</b>
+          </span>
+          <span>
+            escopo · <b>como funciona por dentro</b>
+          </span>
         </div>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>Corpos rígidos</dt>
-            <dd>Um — as rodas são dados, não corpos</dd>
-          </div>
-          <div>
-            <dt>Papel do raycast</dt>
-            <dd>Achar o segundo corpo da constraint</dd>
-          </div>
-          <div>
-            <dt>Ritmo</dt>
-            <dd>Percepção 1× · resolução N× por passo</dd>
-          </div>
-          <div>
-            <dt>Reencontro</dt>
-            <dd>μ · N, o mesmo clamp do meu bug</dd>
-          </div>
-        </dl>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>Em resumo:</b> a <code>VehicleConstraint</code> não liga o chassi às
+        rodas — <b>ela liga o chassi ao chão</b>. Como o chão muda a cada
+        instante, alguém precisa encontrá-lo: é o raycast, disparado do ponto de
+        fixação da suspensão. A distância que ele mede, menos o raio da roda,{' '}
+        <b>vira o comprimento atual da mola</b>. Daí em diante tudo é constraint
+        resolvida no solver — inclusive um limite de atrito que é,
+        literalmente, o mesmo <em>clamp</em> μ·N que eu escrevi à mão no
+        protótipo.
+      </div>
+
+      <dl className="hero-meta">
+        <div>
+          <dt>Corpos rígidos</dt>
+          <dd>Um — as rodas são dados, não corpos</dd>
+        </div>
+        <div>
+          <dt>Papel do raycast</dt>
+          <dd>Achar o segundo corpo da constraint</dd>
+        </div>
+        <div>
+          <dt>Ritmo</dt>
+          <dd>Percepção 1× · resolução N× por passo</dd>
+        </div>
+        <div>
+          <dt>Reencontro</dt>
+          <dd>μ · N, o mesmo clamp do meu bug</dd>
+        </div>
+      </dl>
 
       {/* 00 · a pergunta que sobrou */}
       <section className="block">
@@ -164,7 +162,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
         <div className="duo" style={{marginTop: 26}}>
           <div className="facet">
             <div className="tag">o que eu esperava</div>
-            <h4>Um esqueleto</h4>
+            <h4 aria-level={3}>Um esqueleto</h4>
             <p>
               Cinco corpos rígidos (chassi + 4 rodas), ligados por juntas — a
               imagem que eu construí na quinzena conceitual, com{' '}
@@ -174,7 +172,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
           </div>
           <div className="facet amber">
             <div className="tag">o que é</div>
-            <h4>Um caixote com bengalas</h4>
+            <h4 aria-level={3}>Um caixote com bengalas</h4>
             <p>
               <b>Um</b> corpo rígido, e N sondas apontando pra baixo. Cada sonda
               tateia o chão e, onde encosta, vira um pistão que empurra o caixote.
@@ -258,7 +256,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
 
         <div className="steps">
           <div className="step">
-            <h4>De onde o raio sai</h4>
+            <h4 aria-level={3}>De onde o raio sai</h4>
             <p>
               Origem = o ponto onde a suspensão é parafusada no chassi (
               <code>mPosition</code>, espaço local), convertido pro mundo.
@@ -271,7 +269,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
             </p>
           </div>
           <div className="step">
-            <h4>Que tamanho ele tem</h4>
+            <h4 aria-level={3}>Que tamanho ele tem</h4>
             <p>
               <code>ray_length = mSuspensionMaxLength + mRadius</code>. O raio vai
               até onde o chão <b>encostaria na roda</b> com a suspensão totalmente
@@ -282,7 +280,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
             </p>
           </div>
           <div className="step">
-            <h4>O que ele recusa como chão</h4>
+            <h4 aria-level={3}>O que ele recusa como chão</h4>
             <p>
               O próprio veículo (<code>IgnoreSingleBodyFilter</code>, pra não bater
               no chassi), <b>sensores</b> (<code>:56</code>) e{' '}
@@ -293,7 +291,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
             </p>
           </div>
           <div className="step">
-            <h4>E a conversão que é o coração da coisa</h4>
+            <h4 aria-level={3}>E a conversão que é o coração da coisa</h4>
             <p>
               <code>
                 outSuspensionLength = max(0, ray_length × fraction − wheel_radius)
@@ -462,7 +460,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
         <div className="duo">
           <div className="facet">
             <div className="tag">eixos no plano do chão</div>
-            <h4>Ladeira sai de graça</h4>
+            <h4 aria-level={3}>Ladeira sai de graça</h4>
             <p>
               As direções de tração e de derrapagem são construídas{' '}
               <b>a partir da normal do contato</b>, não do chassi:{' '}
@@ -477,7 +475,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
           </div>
           <div className="facet amber">
             <div className="tag">velocidade do chão</div>
-            <h4>Plataforma móvel sai de graça</h4>
+            <h4 aria-level={3}>Plataforma móvel sai de graça</h4>
             <p>
               Ele guarda{' '}
               <code>mContactBody-&gt;GetPointVelocity(contactPosition)</code> e
@@ -514,7 +512,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
 
         <div className="steps" style={{marginTop: 24}}>
           <div className="step">
-            <h4>
+            <h4 aria-level={3}>
               <code>PhysicsStepListener</code> — “me avise <em>antes</em> do passo”
             </h4>
             <p>
@@ -523,7 +521,7 @@ float  mAngle           = 0.0f;   // rotação atual, [0, 2 pi]`}
             </p>
           </div>
           <div className="step">
-            <h4>
+            <h4 aria-level={3}>
               <code>Constraint</code> — “e me inclua <em>dentro</em> do passo”
             </h4>
             <p>
@@ -718,7 +716,9 @@ outLateralImpulse      = inLateralFriction      * inSuspensionImpulse;`}
           <table className="ctab">
             <thead>
               <tr>
-                <th></th>
+                <th>
+                  <span className="so-leitor">Aspecto</span>
+                </th>
                 <th>Meu protótipo raycast</th>
                 <th>Jolt</th>
               </tr>
@@ -788,7 +788,7 @@ outLateralImpulse      = inLateralFriction      * inSuspensionImpulse;`}
         <div className="duo">
           <div className="facet">
             <div className="tag">artifício de jogo</div>
-            <h4>A constraint anticapotamento</h4>
+            <h4 aria-level={3}>A constraint anticapotamento</h4>
             <p>
               Existe uma <code>mPitchRollPart</code> que mantém o “pra cima” do
               veículo dentro de um cone, pra ele não tombar (
@@ -799,7 +799,7 @@ outLateralImpulse      = inLateralFriction      * inSuspensionImpulse;`}
           </div>
           <div className="facet amber">
             <div className="tag">otimização</div>
-            <h4>Nem toda roda faz raycast todo passo</h4>
+            <h4 aria-level={3}>Nem toda roda faz raycast todo passo</h4>
             <p>
               Existe <code>mNumStepsBetweenCollisionTestActive</code>: nos passos
               pulados, o Jolt usa <code>PredictContactProperties</code>, que{' '}
@@ -822,7 +822,7 @@ outLateralImpulse      = inLateralFriction      * inSuspensionImpulse;`}
 
         <div className="steps">
           <div className="step">
-            <h4>Raycast e constraint são etapas, não escolhas</h4>
+            <h4 aria-level={3}>Raycast e constraint são etapas, não escolhas</h4>
             <p>
               O raycast é a <b>percepção</b> (1× por passo, fora do solver): acha o
               chão e converte geometria em estado. A constraint é a{' '}
@@ -832,7 +832,7 @@ outLateralImpulse      = inLateralFriction      * inSuspensionImpulse;`}
             </p>
           </div>
           <div className="step">
-            <h4>Meu protótipo já tem a primeira metade</h4>
+            <h4 aria-level={3}>Meu protótipo já tem a primeira metade</h4>
             <p>
               O <code>RayCast3D</code> do Godot me dá a percepção completa: eu sei
               onde bati, com que normal, contra qual corpo. O que eu faço na mão,
@@ -844,7 +844,7 @@ outLateralImpulse      = inLateralFriction      * inSuspensionImpulse;`}
             </p>
           </div>
           <div className="step">
-            <h4>E é exatamente a segunda metade que falta no Godot</h4>
+            <h4 aria-level={3}>E é exatamente a segunda metade que falta no Godot</h4>
             <p>
               Nem pela <code>VehicleConstraint</code> (não exposta), nem pelo{' '}
               <code>SliderJoint3D</code> (que no backend Jolt perde a mola e vira
@@ -853,7 +853,7 @@ outLateralImpulse      = inLateralFriction      * inSuspensionImpulse;`}
             </p>
           </div>
           <div className="step">
-            <h4>A <code>VehicleConstraint</code> não é o rover articulado</h4>
+            <h4 aria-level={3}>A <code>VehicleConstraint</code> não é o rover articulado</h4>
             <p>
               Ela é um modelo <em>lumped</em> de um corpo só, muito bem feito.
               Rocker-bogie com braços que pivotam continua sendo um problema de

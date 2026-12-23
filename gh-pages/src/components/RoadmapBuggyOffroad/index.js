@@ -35,16 +35,16 @@ export default function RoadmapBuggyOffroad() {
           2: trocar a caixa por um <b>modelo 3D de veículo off-road</b>, de
           preferência um buggy, com a <b>mesma montagem física</b> por baixo.
         </p>
-
-        <div className="callout amber" style={{marginTop: 22}}>
-          <span className="lbl">◈ o registro honesto</span>
-          O <a href={anteriorHref}>roadmap anterior</a>, estendido até 6/nov,
-          entregou o carro com mola, a comparação, os vídeos e a correção do
-          lumped. A <b>nota de escolha do modelo 3D não saiu</b>: decidi procurar
-          os candidatos com calma em vez de escolher às pressas, e ela abre
-          esta semana.
-        </div>
       </header>
+
+      <div className="callout amber" style={{marginTop: 22}}>
+        <span className="lbl">◈ o registro honesto</span>
+        O <a href={anteriorHref}>roadmap anterior</a>, estendido até 6/nov,
+        entregou o carro com mola, a comparação, os vídeos e a correção do
+        lumped. A <b>nota de escolha do modelo 3D não saiu</b>: decidi procurar
+        os candidatos com calma em vez de escolher às pressas, e ela abre
+        esta semana.
+      </div>
 
       {/* 01 · o critério */}
       <section className="rm-sec">

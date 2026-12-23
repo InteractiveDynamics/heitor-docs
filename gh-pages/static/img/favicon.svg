@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rocker-bogie">
   <!-- Marca do site: um rocker-bogie de perfil sobre o chão. Substitui o dinossauro padrão do Docusaurus. -->
-  <g fill="none" stroke="#d9a441" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="5" y="11" width="54" height="10" rx="2" fill="#d9a441"/>
+  <g fill="none" stroke="#dfab4a" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="11" width="54" height="10" rx="2" fill="#dfab4a"/>
     <polyline points="11,45 25,27 43,33" stroke-width="4.5"/>
     <polyline points="33,45 43,33 53,45" stroke-width="4.5"/>
     <line x1="25" y1="21" x2="25" y2="27" stroke-width="4.5"/>
     <line x1="2" y1="58" x2="62" y2="58" stroke-width="3" stroke="#a39c8e"/>
   </g>
-  <g fill="#1f1e1b" stroke="#d9a441" stroke-width="4">
+  <g fill="#171512" stroke="#dfab4a" stroke-width="4">
     <circle cx="11" cy="47" r="8"/>
     <circle cx="32" cy="47" r="8"/>
     <circle cx="53" cy="47" r="8"/>

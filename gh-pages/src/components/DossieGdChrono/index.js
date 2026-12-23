@@ -20,26 +20,6 @@ export default function DossieGdChrono() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 7 set
-        </span>
-        <span>
-          fonte · <b>InteractiveDynamics/GdChrono</b>
-        </span>
-        <span>
-          commit · <b>fde5589</b>
-        </span>
-        <span>
-          método · <b>leitura de código</b>
-        </span>
-        <span>
-          objetivo · <b>conferir a decisão</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">O molde do professor · conferência cega</div>
@@ -54,24 +34,42 @@ export default function DossieGdChrono() {
           <strong>sem ter visto o código dele</strong>, e só depois abri o
           repositório para conferir.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>O resultado da conferência:</b> a decisão grande — a única que seria
-          cara de desfazer — <b>bate</b>. As diferenças estão todas em como a
-          decisão é executada, e nas três ele está à frente. Uma delas não é
-          refinamento: é o que separa simular <b>um carro</b> de simular{' '}
-          <b>um rover</b>.
-        </div>
-
-        <div className="hero-meta">
+        <div className="telemetry-strip">
           <span>
-            a decisão conferida · <a href={ponteHref}>Dois mundos, uma cena</a>
+            <span className="dot" />
+            sessão · 7 set
           </span>
           <span>
-            repositório · <b>github.com/InteractiveDynamics/GdChrono</b>
+            fonte · <b>InteractiveDynamics/GdChrono</b>
+          </span>
+          <span>
+            commit · <b>fde5589</b>
+          </span>
+          <span>
+            método · <b>leitura de código</b>
+          </span>
+          <span>
+            objetivo · <b>conferir a decisão</b>
           </span>
         </div>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>O resultado da conferência:</b> a decisão grande — a única que seria
+        cara de desfazer — <b>bate</b>. As diferenças estão todas em como a
+        decisão é executada, e nas três ele está à frente. Uma delas não é
+        refinamento: é o que separa simular <b>um carro</b> de simular{' '}
+        <b>um rover</b>.
+      </div>
+
+      <div className="hero-meta">
+        <span>
+          a decisão conferida · <a href={ponteHref}>Dois mundos, uma cena</a>
+        </span>
+        <span>
+          repositório · <b>github.com/InteractiveDynamics/GdChrono</b>
+        </span>
+      </div>
 
       {/* 01 · a bifurcação */}
       <section>
@@ -87,7 +85,7 @@ export default function DossieGdChrono() {
 
         <div className="duo">
           <div className="facet">
-            <h4>Caminho B · pegar carona</h4>
+            <h4 aria-level={3}>Caminho B · pegar carona</h4>
             <p>
               Reaproveitar o mundo de física que o Godot já mantém e apenas
               acrescentar nele a peça que falta. É o caminho <em>econômico</em>:
@@ -100,7 +98,7 @@ export default function DossieGdChrono() {
             </p>
           </div>
           <div className="facet">
-            <h4>Caminho A · trazer o seu mundo</h4>
+            <h4 aria-level={3}>Caminho A · trazer o seu mundo</h4>
             <p>
               A extensão compila a biblioteca como dependência própria e cria o{' '}
               <b>seu próprio mundo de física</b>, paralelo ao do motor. O Godot
@@ -188,7 +186,7 @@ class ChManager               class JoltVehicle
 
         <div className="duo">
           <div className="facet">
-            <h4>O meu · fantoches montados à mão</h4>
+            <h4 aria-level={3}>O meu · fantoches montados à mão</h4>
             <p>
               O <code>JoltVehicle</code> procura filhos chamados{' '}
               <code>Wheel0</code> a <code>Wheel3</code> e escreve a transform
@@ -201,7 +199,7 @@ class ChManager               class JoltVehicle
             </p>
           </div>
           <div className="facet">
-            <h4>O dele · fantoches construídos pelo código</h4>
+            <h4 aria-level={3}>O dele · fantoches construídos pelo código</h4>
             <p>
               O <code>CreateMeshes</code> percorre o <code>ChAssembly</code>{' '}
               <b>recursivamente</b> — corpos, links, malhas, e sub-assemblies
@@ -368,7 +366,7 @@ class ChManager               class JoltVehicle
 
         <div className="steps">
           <div className="step">
-            <h4>Um rover articulado de verdade</h4>
+            <h4 aria-level={3}>Um rover articulado de verdade</h4>
             <p>
               O mundo dele monta um <code>Viper</code> — o rover lunar dos modelos
               prontos do Chrono, com chassi, braços, juntas e quatro rodas
@@ -382,7 +380,7 @@ class ChManager               class JoltVehicle
           </div>
 
           <div className="step">
-            <h4>Solo deformável com terramecânica</h4>
+            <h4 aria-level={3}>Solo deformável com terramecânica</h4>
             <p>
               Sobre <code>SCMTerrain</code>, com parâmetros de <b>Bekker</b> e{' '}
               <b>Janosi</b> preenchidos: rigidez do solo, limite de coesão,
@@ -396,7 +394,7 @@ class ChManager               class JoltVehicle
           </div>
 
           <div className="step">
-            <h4>E domínios ativos por roda</h4>
+            <h4 aria-level={3}>E domínios ativos por roda</h4>
             <p>
               O terreno só é recalculado numa caixa ao redor de cada roda
               (<code>AddActiveDomain</code>), do tamanho do pneu. É o truque que
@@ -431,7 +429,7 @@ class ChManager               class JoltVehicle
 
         <div className="tl">
           <div className="tl-stop">
-            <h4>Adotar a construção da cena a partir da física</h4>
+            <h4 aria-level={3}>Adotar a construção da cena a partir da física</h4>
             <p>
               Trocar os nós fixos <code>Wheel0..3</code> por descoberta em tempo
               de execução, com cada nó se sincronizando sozinho. <b>É
@@ -440,14 +438,14 @@ class ChManager               class JoltVehicle
             </p>
           </div>
           <div className="tl-stop">
-            <h4>Considerar migrar o build para CMake</h4>
+            <h4 aria-level={3}>Considerar migrar o build para CMake</h4>
             <p>
               Eliminaria a paridade de ABI como classe de problema, e alinharia a
               estrutura do projeto com a que já existe no grupo.
             </p>
           </div>
           <div className="tl-stop">
-            <h4>Tratar o passo como decisão explícita</h4>
+            <h4 aria-level={3}>Tratar o passo como decisão explícita</h4>
             <p>
               Medir quanto cálculo cabe em um quadro, e escolher conscientemente
               entre tempo real e fidelidade — em vez de herdar o passo do Godot
@@ -455,7 +453,7 @@ class ChManager               class JoltVehicle
             </p>
           </div>
           <div className="tl-stop">
-            <h4>Levar a ideia de domínio ativo</h4>
+            <h4 aria-level={3}>Levar a ideia de domínio ativo</h4>
             <p>
               Recalcular o terreno só ao redor das rodas é a técnica que torna
               solo deformável possível. Vale mesmo se a implementação for outra.
@@ -479,7 +477,7 @@ class ChManager               class JoltVehicle
         </div>
 
         <div className="rgrp">
-          <h4>O repositório lido</h4>
+          <h4 aria-level={3}>O repositório lido</h4>
           <a
             href="https://github.com/InteractiveDynamics/GdChrono"
             target="_blank"
@@ -504,7 +502,7 @@ class ChManager               class JoltVehicle
         </div>
 
         <div className="rgrp">
-          <h4>As entradas relacionadas</h4>
+          <h4 aria-level={3}>As entradas relacionadas</h4>
           <a href={ponteHref}>
             <span className="rd">
               Dois mundos, uma cena — a decisão que esta leitura confere

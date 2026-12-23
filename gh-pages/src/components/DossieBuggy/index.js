@@ -110,26 +110,6 @@ export default function DossieBuggy() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 15 dez
-        </span>
-        <span>
-          modo · <b>escolha + medição</b>
-        </span>
-        <span>
-          modelo · <b>Buggy_2 · CC-BY-4.0</b>
-        </span>
-        <span>
-          código · <b>BuggyParams · car_rig.h</b>
-        </span>
-        <span>
-          estado · <b>buggy no Jolt, medido</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Multicorpo de verdade · o veículo off-road</div>
@@ -144,25 +124,43 @@ export default function DossieBuggy() {
           mesma montagem física. Massa, mola e motor continuam os mesmos, então
           o que muda entre os dois é só a geometria.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>O resultado em uma linha:</b> o buggy sobe tudo o que o carro-caixa
-          sobe e, com μ = 0,7, sobe <b>0,35 m</b>, enquanto o carro-caixa para em
-          0,30 m. É a roda maior (0,347 contra 0,30 m). Em troca, o chassi
-          inclina mais: <b>7,97°</b> contra 5,76° no degrau de 0,20 m. O teste
-          de controle mostrou que essa diferença vem toda do entre-eixos mais
-          curto, e não da caixa do colisor (fim da seção 03).
-        </div>
-
-        <div className="hero-meta">
+        <div className="telemetry-strip">
           <span>
-            a entrada anterior · <a href={molaHref}>A roda de verdade, com mola</a>
+            <span className="dot" />
+            sessão · 15 dez
           </span>
           <span>
-            o plano · <a href={roadmapHref}>semana 9–15/dez</a>
+            modo · <b>escolha + medição</b>
+          </span>
+          <span>
+            modelo · <b>Buggy_2 · CC-BY-4.0</b>
+          </span>
+          <span>
+            código · <b>BuggyParams · car_rig.h</b>
+          </span>
+          <span>
+            estado · <b>buggy no Jolt, medido</b>
           </span>
         </div>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>O resultado em uma linha:</b> o buggy sobe tudo o que o carro-caixa
+        sobe e, com μ = 0,7, sobe <b>0,35 m</b>, enquanto o carro-caixa para em
+        0,30 m. É a roda maior (0,347 contra 0,30 m). Em troca, o chassi
+        inclina mais: <b>7,97°</b> contra 5,76° no degrau de 0,20 m. O teste
+        de controle mostrou que essa diferença vem toda do entre-eixos mais
+        curto, e não da caixa do colisor (fim da seção 03).
+      </div>
+
+      <div className="hero-meta">
+        <span>
+          a entrada anterior · <a href={molaHref}>A roda de verdade, com mola</a>
+        </span>
+        <span>
+          o plano · <a href={roadmapHref}>semana 9–15/dez</a>
+        </span>
+      </div>
 
       {/* 01 · a escolha */}
       <section>
@@ -557,7 +555,7 @@ export default function DossieBuggy() {
         </div>
 
         <div className="rgrp">
-          <h4>O modelo</h4>
+          <h4 aria-level={3}>O modelo</h4>
           <a href={MODELO_URL} target="_blank" rel="noopener noreferrer">
             <span className="rd">
               This work is based on "Buggy_2" by Rzyas, licensed under CC-BY-4.0

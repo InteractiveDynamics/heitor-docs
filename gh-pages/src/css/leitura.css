@@ -1,0 +1,790 @@
+/**
+ * O palco 3D, o topo das páginas e a leitura das docs. Carrega por último e
+ * ajusta, sobre os CSS dos componentes, hierarquia, tamanho mínimo e tabelas.
+ *
+ * O palco fica fixo em z-index 0 e o site inteiro passa por cima dele. O topo da
+ * página é transparente; logo abaixo, `::after` estende a "folha" opaca por toda
+ * a largura, sem precisar de um elemento a mais em cada dossiê.
+ */
+
+/* ---------- palco ---------- */
+.palco {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  height: 100svh;
+  background: #0d0b09;
+  transition: opacity 0.5s var(--sai);
+}
+.palco > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.palco canvas {
+  opacity: 0;
+  transition: opacity 0.9s var(--sai);
+}
+.palco.viva canvas {
+  opacity: 1;
+}
+.palco.fora {
+  opacity: 0;
+  visibility: hidden;
+}
+.palco.apagado {
+  display: none;
+}
+.veu {
+  background:
+    linear-gradient(90deg, rgb(13 11 9 / 0.94) 0, rgb(13 11 9 / 0.9) 24%, rgb(13 11 9 / 0.74) 38%, rgb(13 11 9 / 0.36) 50%, rgb(13 11 9 / 0.08) 60%, transparent 70%),
+    linear-gradient(0deg, rgb(13 11 9 / 0.55), transparent 24%);
+}
+.navbar {
+  z-index: 20;
+}
+.main-wrapper {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+}
+.footer {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-2);
+}
+.footer__copyright {
+  color: var(--ink-dim);
+}
+
+/* ---------- moldura da documentação ---------- */
+html:root {
+  --doc-sidebar-width: 268px;
+}
+[class*='docsWrapper'] {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+.theme-doc-sidebar-container {
+  border: 0 !important;
+}
+[class*='docMainContainer'] > .container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+.leitura {
+  display: grid;
+  grid-template-columns: minmax(0, 50rem);
+  justify-content: center;
+}
+.leitura-texto {
+  min-width: 0;
+  padding-bottom: 56px;
+}
+.leitura-sumario {
+  display: none;
+}
+
+.breadcrumbs__item,
+.breadcrumbs__link {
+  background: none !important;
+  color: var(--ink-mid);
+  font-size: 0.93rem;
+  padding-left: 0;
+}
+.breadcrumbs__link[href]:hover {
+  color: var(--cyan);
+}
+[class*='breadcrumbsContainer'] {
+  margin: 0 !important;
+  padding-top: 26px;
+  position: relative;
+}
+
+/* ---------- topo da página, sobre a cena ---------- */
+.dossie .hero-block,
+.roadmap .rm-hero,
+.theme-doc-markdown > header,
+[class*='generatedIndexPage'] > header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: calc(78svh - 130px);
+  margin: 0;
+  padding: 36px 0 52px;
+  border: 0;
+  overflow: visible;
+}
+.theme-doc-markdown > header,
+[class*='generatedIndexPage'] > header {
+  min-height: calc(62svh - 130px);
+}
+.dossie .hero-block > *,
+.roadmap .rm-hero > *,
+.theme-doc-markdown > header > *,
+[class*='generatedIndexPage'] > header > * {
+  max-width: 36rem;
+}
+.dossie .hero-block::after,
+.roadmap .rm-hero::after,
+.theme-doc-markdown > header::after,
+[class*='generatedIndexPage'] > header::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: -100vw;
+  width: 300vw;
+  max-width: none;
+  height: 200000px;
+  background: var(--bg);
+}
+.roadmap .rm-hero::before {
+  display: none;
+}
+.dossie .hero-block h1,
+.roadmap .rm-hero h1,
+.theme-doc-markdown > header h1,
+[class*='generatedIndexPage'] h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.dossie .hero-block h1 .accent,
+.roadmap .rm-hero h1 .accent {
+  color: inherit;
+}
+.dossie .hero-block .lede,
+.roadmap .rm-hero .lede,
+[class*='generatedIndexPage'] > header p {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  margin: 0;
+}
+.roadmap .lede + .lede {
+  margin-top: 12px;
+}
+.dossie .hero-block .eyebrow,
+.roadmap .rm-hero .eyebrow {
+  display: block;
+  font: 500 1.05rem var(--font-display);
+  letter-spacing: 0;
+  color: var(--cyan);
+  margin: 0 0 14px;
+}
+.dossie .eyebrow::after {
+  display: none;
+}
+.dossie .telemetry-strip {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 26px 0 0;
+  gap: 8px 26px;
+  font: 400 0.93rem var(--font-body);
+  letter-spacing: 0;
+  color: var(--ink-mid);
+}
+.dossie .telemetry-strip b {
+  color: var(--ink);
+}
+/* o texto do estado basta; o pontinho só enfeitava */
+.telemetry-strip .dot {
+  display: none;
+}
+.roadmap .countdown {
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.roadmap .countdown .big {
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.roadmap .countdown .sep {
+  display: none;
+}
+.roadmap .countdown .goal {
+  font: 500 0.95rem/1.3 var(--font-display);
+  color: var(--ink-mid);
+}
+/* o que vem logo depois do topo começa com respiro */
+.hero-block + *,
+.rm-hero + *,
+.theme-doc-markdown > header + *,
+[class*='generatedIndexPage'] > header + * {
+  margin-top: 48px !important;
+}
+
+/* ---------- percurso de leitura ---------- */
+.percurso {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: var(--bg);
+  border-top: 1px solid var(--line-soft);
+  color: var(--cyan);
+  transform: translateY(100svh);
+}
+.percurso svg:first-child {
+  position: absolute;
+  inset: 4px 0 auto;
+  width: 100%;
+  height: 24px;
+}
+.percurso > svg:first-child path {
+  fill: none;
+  stroke-width: 1.5;
+}
+.percurso .chao {
+  stroke: var(--line);
+}
+.percurso .feito {
+  stroke: var(--cyan);
+  stroke-dasharray: 0 9999;
+}
+.percurso .mini {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 28px;
+  height: 25px;
+}
+html {
+  scroll-padding-top: 120px;
+}
+
+/* ---------- sidebar e sumário ---------- */
+.menu {
+  font-size: 0.94rem;
+  padding: 0 14px 40px 0 !important;
+}
+.menu__link {
+  border-radius: 6px;
+  line-height: 1.35;
+}
+.menu__link--active:not(.menu__link--sublist) {
+  border-left: 0;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.menu__list-item-collapsible .menu__link {
+  font-size: 1rem;
+}
+.sumario p {
+  font: 600 1rem var(--font-display);
+  margin: 0 0 8px;
+}
+.sumario ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sumario a,
+.table-of-contents__link {
+  display: block;
+  color: var(--ink-dim);
+  font-size: 0.94rem;
+  line-height: 1.35;
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+.sumario a:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+.sumario a[aria-current],
+.table-of-contents__link--active {
+  color: var(--cyan);
+}
+.table-of-contents {
+  border: 0;
+  padding: 0;
+  max-height: none !important;
+  position: static !important;
+}
+
+@media (min-width: 997px) {
+  .theme-doc-sidebar-container {
+    margin-top: var(--capa, 78svh) !important;
+  }
+  .theme-doc-sidebar-container [class*='sidebarViewport'] {
+    top: 96px;
+    height: auto;
+    max-height: calc(100vh - 100px);
+    display: flex;
+    padding-top: 0;
+  }
+  .theme-doc-sidebar-container [class*='sidebar_'] {
+    padding-top: 40px !important;
+    height: auto;
+    max-height: calc(100vh - 100px);
+  }
+  /* o topo ocupa também a coluna da sidebar, que só começa depois dele */
+  .hero-block,
+  .rm-hero,
+  .theme-doc-markdown > header,
+  [class*='generatedIndexPage'] > header,
+  [class*='breadcrumbsContainer'] {
+    left: calc(-1 * var(--recuo, 0px));
+  }
+  .leitura {
+    justify-content: start;
+    padding-left: 28px;
+  }
+  .leitura {
+    --recuo: calc(var(--doc-sidebar-width) + 28px);
+  }
+  [class*='generatedIndexPage'] {
+    --recuo: calc(var(--doc-sidebar-width) + 28px);
+    padding-left: 28px;
+  }
+}
+@media (min-width: 1240px) {
+  .leitura {
+    grid-template-columns: minmax(0, 46rem) 200px;
+    justify-content: space-between;
+    gap: 48px;
+  }
+  .leitura-sumario {
+    display: block;
+    margin-top: var(--capa, 78svh);
+  }
+  .leitura-sumario > * {
+    position: sticky !important;
+    top: 96px;
+    padding-top: 48px;
+    max-height: calc(100vh - 110px);
+    overflow: auto;
+  }
+}
+
+/* ---------- texto ---------- */
+.theme-doc-markdown {
+  font-size: 1.05rem;
+  line-height: 1.72;
+}
+.theme-doc-markdown p,
+.theme-doc-markdown li {
+  color: var(--ink-mid);
+}
+.theme-doc-markdown b,
+.theme-doc-markdown strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.theme-doc-markdown li::marker {
+  color: var(--cyan);
+}
+.theme-doc-markdown :is(p, li, td, figcaption, .cap, .callout, .hero-meta, .dt, .doit) a:not([class*='btn']) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cyan) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.theme-doc-markdown h2,
+.dossie .sec-head h2,
+.roadmap .sec-head h2 {
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+.theme-doc-markdown > h2 {
+  margin: 64px 0 18px;
+}
+.theme-doc-markdown h3 {
+  line-height: 1.25;
+}
+.dossie h3 {
+  font-size: 1.24rem;
+  font-weight: 600;
+  margin: 38px 0 12px;
+}
+.dossie section,
+.dossie .block,
+.roadmap .rm-sec {
+  border: 0;
+  padding: 0;
+  margin: 0 0 76px;
+}
+.dossie .sec-head,
+.roadmap .sec-head {
+  display: block;
+  margin: 0 0 16px;
+}
+.dossie .sec-num,
+.roadmap .sec-head .num {
+  display: block;
+  border: 0;
+  padding: 0;
+  margin-bottom: 4px;
+  font: 600 1.1rem var(--font-display);
+  color: var(--cyan);
+}
+.dossie .sec-intro,
+.roadmap .sec-sub {
+  font-size: 1.14rem;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: none;
+  margin: 0 0 24px;
+}
+.theme-doc-markdown :not(pre) > code {
+  font-size: 0.86em;
+  background: var(--surface-2);
+  border: 0;
+  color: #f0cf8f;
+  padding: 0.14em 0.42em;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* texto só para leitor de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- avisos ---------- */
+.dossie .callout,
+.roadmap .callout,
+.theme-admonition {
+  background: color-mix(in srgb, var(--cyan) 9%, var(--bg));
+  border: 0;
+  border-radius: 12px;
+  padding: 22px 26px;
+  color: var(--ink-mid);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--cyan) 24%, transparent);
+}
+.dossie .callout.amber,
+.roadmap .callout,
+.theme-admonition-info {
+  background: color-mix(in srgb, var(--amber) 10%, var(--bg));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--amber) 26%, transparent);
+}
+.dossie .callout.coral,
+.roadmap .callout.coral {
+  background: color-mix(in srgb, var(--coral) 10%, var(--bg));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--coral) 28%, transparent);
+}
+.roadmap .callout .lbl {
+  font: 600 1.02rem var(--font-display);
+}
+.hero-block ~ .hero-meta {
+  margin: 28px 0 56px;
+  color: var(--ink-mid);
+}
+.dossie div.hero-meta {
+  display: block;
+  background: none;
+  border: 0;
+}
+.dossie div.hero-meta > span {
+  display: block;
+}
+
+.dossie dl.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+.dossie dl.hero-meta div {
+  flex: 1 1 9rem;
+  background: none;
+  padding: 0;
+}
+.dossie dl.hero-meta dt {
+  font-family: var(--font-body);
+}
+/* a lição é uma frase: com flex, cada <code> dentro dela virava uma coluna */
+.dossie .step .learn {
+  display: block;
+  font-size: 0.98rem;
+}
+.dossie .step .learn::before {
+  margin-right: 8px;
+}
+
+/* print pequeno fica no tamanho dele, em vez de esticado e borrado */
+.dossie .shot img {
+  width: auto;
+  max-width: 100%;
+}
+
+/* ---------- tabelas ---------- */
+.dossie .tbl-wrap,
+.theme-doc-markdown > table {
+  background: var(--surface);
+  border: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.dossie .tbl-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+}
+.dossie table.ctab {
+  font-size: 0.98rem;
+}
+.dossie table.ctab thead th,
+.markdown table th {
+  text-align: left;
+  font: 600 0.95rem/1.3 var(--font-display);
+  letter-spacing: 0;
+  color: var(--ink-dim);
+  background: var(--surface);
+  padding: 14px 16px 10px;
+  border: 0;
+  vertical-align: bottom;
+}
+.dossie table.ctab tbody td,
+.markdown table td {
+  padding: 12px 16px;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+.dossie table.ctab tbody tr {
+  border: 0;
+}
+.dossie table.ctab td.mono {
+  font: 500 0.95rem var(--mono);
+  font-variant-numeric: tabular-nums slashed-zero;
+  color: var(--ink);
+}
+.mcorpo table.ctab td.fonte {
+  color: var(--ink-mid);
+  min-width: 15rem;
+}
+.dossie table.ctab tbody tr:hover {
+  background: color-mix(in srgb, var(--cyan) 7%, transparent);
+}
+
+/* ---------- tamanho mínimo dos rótulos miúdos ---------- */
+.dossie :is(.lab, .tag, .kind, .dir, .fname, .role, .who, .hz, .param-code, .param-used, .tree-legend, .when, .rk, dt),
+.dossie figcaption,
+.dossie .cap,
+.roadmap :is(.tag, .kind, .lbl, .kick, .cap, .rk, .rd, .res-group-label, .fname) {
+  font-size: 0.88rem !important;
+  letter-spacing: 0;
+}
+.dossie .shot figcaption,
+.tecnica .fig figcaption,
+.tecnica .fig .cap {
+  font-family: var(--font-body);
+  text-align: left;
+  color: var(--ink-dim);
+}
+.dossie .shot :is(img, iframe, video) {
+  display: block;
+  border: 0;
+  border-radius: 12px;
+}
+.dossie :is(.param, .fig, .facet, .chain, .bars, .physics, .tree, .ctrl, .bug, .code-block, .step),
+.roadmap :is(.card, .chip, .flip, .firstmove, .tbl, .deliver, .qbox, .rm-guard, .code-block) {
+  border-radius: 12px;
+}
+.tecnica .fig {
+  padding: 16px;
+}
+.dossie .shot video {
+  width: 100%;
+}
+.dossie .refs .rgrp a {
+  font-size: 1rem;
+}
+
+/* ---------- sprints ---------- */
+.roadmap .deliv {
+  gap: 0;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 6px 22px;
+}
+.roadmap .drow {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line-soft);
+  padding: 16px 0;
+  gap: 20px;
+}
+.roadmap .drow:first-child {
+  border: 0;
+}
+.roadmap .drow .dn {
+  width: 7rem;
+  font: 600 1.02rem var(--font-display);
+  color: var(--cyan);
+}
+.roadmap .drow .dt,
+.roadmap :is(.steps li, .checklist li, .deliver li, .qbox li, .rm-guard li, .stop p, .card p, .chip p, .flip p, .rm-guard .sub, .trow, .payoff, .tie, .ex-intro) {
+  font-size: 1.02rem !important;
+  line-height: 1.6;
+}
+.roadmap .steps li::before {
+  top: 2px;
+}
+.roadmap .spine {
+  padding-left: 40px;
+}
+.roadmap .spine::before {
+  left: 12px;
+  width: 3px;
+  background: repeating-linear-gradient(180deg, var(--cyan-deep) 0 6px, transparent 6px 11px);
+}
+.roadmap .stop {
+  margin-bottom: 44px;
+}
+.roadmap .stop::before {
+  left: -35px;
+  top: 3px;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 0 5px var(--bg);
+}
+.roadmap .stop.final::before {
+  background: var(--cyan);
+}
+.roadmap .stop .code,
+.roadmap .stop.seam .code {
+  font: 500 0.98rem var(--font-display);
+  letter-spacing: 0;
+  color: var(--ink-dim);
+}
+.roadmap .stop h3,
+.roadmap .stop.final h3 {
+  font-size: 1.45rem;
+  color: var(--ink);
+  margin: 2px 0 12px;
+}
+.roadmap .stop .doit {
+  font: 600 1.02rem var(--font-display);
+  color: var(--green);
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 12px;
+}
+.roadmap .deliver {
+  border: 0;
+  background: var(--surface);
+  padding: 24px 28px;
+}
+.roadmap .qbox {
+  border: 0;
+  padding: 24px 28px;
+}
+.roadmap :is(.qbox, .deliver) h3 {
+  font-size: 1.24rem;
+}
+.roadmap .rm-guard {
+  border: 0;
+  padding: 24px 28px;
+}
+
+/* ---------- navegação no fim e índices ---------- */
+.pagination-nav__link {
+  border: 0;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: background-color 0.2s;
+}
+.pagination-nav__link:hover {
+  background: var(--surface-2);
+  text-decoration: none;
+}
+.pagination-nav__label {
+  font: 600 1.15rem/1.25 var(--font-display);
+  color: var(--ink);
+}
+.card {
+  border-radius: 12px;
+}
+.lista-docs {
+  list-style: none;
+  margin: 0 0 56px;
+  padding: 0;
+  max-width: 46rem;
+}
+.lista-docs li + li {
+  border-top: 1px solid var(--line-soft);
+}
+.lista-docs a {
+  display: block;
+  padding: 20px 0;
+  color: var(--ink-mid);
+  text-decoration: none !important;
+}
+.lista-docs b {
+  display: block;
+  font: 600 1.3rem/1.25 var(--font-display);
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.lista-docs a:hover b {
+  color: var(--cyan);
+}
+.lista-docs span {
+  display: block;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* ---------- celular: a cena fica em cima e o texto embaixo ---------- */
+@media (max-width: 899px) {
+  .veu {
+    background: linear-gradient(0deg, rgb(13 11 9 / 0.95) 0, rgb(13 11 9 / 0.9) 38%, rgb(13 11 9 / 0.55) 56%, rgb(13 11 9 / 0.1) 72%, transparent 80%);
+  }
+  /* o caminho de navegação passa por cima do painel do rover */
+  .theme-doc-breadcrumbs li {
+    background: rgb(13 11 9 / 0.78) !important;
+    border-radius: 6px;
+    padding: 0 6px;
+    margin: 0 2px 4px 0;
+  }
+  .mcorpo table.ctab td:first-child {
+    min-width: 9rem;
+  }
+  .dossie .hero-block,
+  .roadmap .rm-hero,
+  .theme-doc-markdown > header,
+  [class*='generatedIndexPage'] > header {
+    padding-top: 34svh;
+    min-height: 0;
+  }
+}
+@media (max-width: 600px) {
+  .roadmap .drow {
+    flex-direction: column;
+    gap: 2px;
+  }
+}

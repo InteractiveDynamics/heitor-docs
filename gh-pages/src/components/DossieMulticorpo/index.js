@@ -40,26 +40,6 @@ export default function DossieMulticorpo() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          quinzena · 27 jul – 10 ago
-        </span>
-        <span>
-          engine · <b>Godot 4.6 · Jolt</b>
-        </span>
-        <span>
-          paradigma · <b>constraint (multicorpo)</b>
-        </span>
-        <span>
-          cena · <b>TesteJunta (sandbox)</b>
-        </span>
-        <span>
-          escopo · <b>entender, não construir</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Estudo · rumo ao multicorpo</div>
@@ -77,34 +57,52 @@ export default function DossieMulticorpo() {
           duas caixas oscilando numa cena de teste, e termina no que o Godot{' '}
           <strong>não</strong> me deixa alcançar do Jolt.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>Em resumo:</b> no raycast <b>eu empurro</b>; no multicorpo{' '}
-          <b>eu amarro</b>. E a conclusão que mais mudou minha cabeça na quinzena
-          é que os dois não são rivais — o raycast é uma versão{' '}
-          <b>achatada</b> (<em>lumped</em>) do multicorpo, e o próprio modelo de
-          veículo do Jolt usa os dois juntos.
+        <div className="telemetry-strip">
+          <span>
+            <span className="dot" />
+            quinzena · 27 jul – 10 ago
+          </span>
+          <span>
+            engine · <b>Godot 4.6 · Jolt</b>
+          </span>
+          <span>
+            paradigma · <b>constraint (multicorpo)</b>
+          </span>
+          <span>
+            cena · <b>TesteJunta (sandbox)</b>
+          </span>
+          <span>
+            escopo · <b>entender, não construir</b>
+          </span>
         </div>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>Norte</dt>
-            <dd>Entender o paradigma, não migrar o rover</dd>
-          </div>
-          <div>
-            <dt>Experimento</dt>
-            <dd>2 RigidBody3D + 1 HingeJoint3D</dd>
-          </div>
-          <div>
-            <dt>Achado</dt>
-            <dd>Exclude Nodes From Collision</dd>
-          </div>
-          <div>
-            <dt>Limite</dt>
-            <dd>Godot não expõe a VehicleConstraint</dd>
-          </div>
-        </dl>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>Em resumo:</b> no raycast <b>eu empurro</b>; no multicorpo{' '}
+        <b>eu amarro</b>. E a conclusão que mais mudou minha cabeça na quinzena
+        é que os dois não são rivais — o raycast é uma versão{' '}
+        <b>achatada</b> (<em>lumped</em>) do multicorpo, e o próprio modelo de
+        veículo do Jolt usa os dois juntos.
+      </div>
+
+      <dl className="hero-meta">
+        <div>
+          <dt>Norte</dt>
+          <dd>Entender o paradigma, não migrar o rover</dd>
+        </div>
+        <div>
+          <dt>Experimento</dt>
+          <dd>2 RigidBody3D + 1 HingeJoint3D</dd>
+        </div>
+        <div>
+          <dt>Achado</dt>
+          <dd>Exclude Nodes From Collision</dd>
+        </div>
+        <div>
+          <dt>Limite</dt>
+          <dd>Godot não expõe a VehicleConstraint</dd>
+        </div>
+      </dl>
 
       {/* 00 · a quinzena */}
       <section className="block">
@@ -130,7 +128,7 @@ export default function DossieMulticorpo() {
               27–28 jul
             </div>
             <div className="tl-what">
-              <h4>O conceito: corpo rígido, junta, penalidade × constraint</h4>
+              <h4 aria-level={3}>O conceito: corpo rígido, junta, penalidade × constraint</h4>
               <p>
                 Definir sistema multicorpo e situar o protótipo raycast dentro do
                 quadro maior. Blocos 01 a 03.
@@ -143,7 +141,7 @@ export default function DossieMulticorpo() {
               29–30 jul
             </div>
             <div className="tl-what">
-              <h4>Graus de liberdade e as cinco juntas do Godot</h4>
+              <h4 aria-level={3}>Graus de liberdade e as cinco juntas do Godot</h4>
               <p>
                 A régua que mede o que uma junta permite, e a assinatura de GDL
                 de cada <code>Joint3D</code>. Bloco 04.
@@ -156,7 +154,7 @@ export default function DossieMulticorpo() {
               31 jul
             </div>
             <div className="tl-what">
-              <h4>Experimento mínimo: dois corpos e uma dobradiça</h4>
+              <h4 aria-level={3}>Experimento mínimo: dois corpos e uma dobradiça</h4>
               <p>
                 A cena <code>TesteJunta</code> rodando — restrição de GDL
                 funcionando sem uma linha de código. Bloco 05.
@@ -169,7 +167,7 @@ export default function DossieMulticorpo() {
               03–07 ago
             </div>
             <div className="tl-what">
-              <h4>O Jolt por dentro e os limites do Godot</h4>
+              <h4 aria-level={3}>O Jolt por dentro e os limites do Godot</h4>
               <p>
                 Solver de impulsos sequenciais, as lacunas da API{' '}
                 <code>Joint3D</code> e a exploração do repositório oficial.
@@ -183,7 +181,7 @@ export default function DossieMulticorpo() {
               10 ago
             </div>
             <div className="tl-what">
-              <h4>Consolidação · esta entrada</h4>
+              <h4 aria-level={3}>Consolidação · esta entrada</h4>
               <p>
                 Mapear as juntas pro rover no papel, escrever esta doc — e a
                 reunião do dia, que abriu a segunda metade do roadmap.
@@ -196,7 +194,7 @@ export default function DossieMulticorpo() {
               a partir de 10 ago
             </div>
             <div className="tl-what">
-              <h4>A outra metade do roadmap</h4>
+              <h4 aria-level={3}>A outra metade do roadmap</h4>
               <p>
                 Comparativo Jolt × Godot a partir de um <code>Sample</code>,
                 replicar esse sample no Godot, ler a doc do GDExtension e
@@ -223,7 +221,7 @@ export default function DossieMulticorpo() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Tijolo 1 · corpo rígido</span>
-            <h4>Não se deforma — logo, 6 números bastam</h4>
+            <h4 aria-level={3}>Não se deforma — logo, 6 números bastam</h4>
             <p>
               Um <b>corpo rígido</b> é um objeto em que a distância entre
               quaisquer dois pontos nunca muda. Pra descrevê-lo por completo
@@ -234,7 +232,7 @@ export default function DossieMulticorpo() {
           </div>
           <div className="facet amber">
             <span className="tag">Tijolo 2 · junta</span>
-            <h4>Uma conexão que proíbe movimento</h4>
+            <h4 aria-level={3}>Uma conexão que proíbe movimento</h4>
             <p>
               Uma <b>junta</b> (<em>joint</em>, ou <em>constraint</em>) liga dois
               corpos e <b>proíbe</b> parte do movimento relativo entre eles. A
@@ -301,7 +299,7 @@ export default function DossieMulticorpo() {
 
         <div className="physics">
           <div>
-            <h4>Sistema multicorpo, em uma frase</h4>
+            <h4 aria-level={3}>Sistema multicorpo, em uma frase</h4>
             <p>
               Um conjunto de <b>corpos rígidos conectados por juntas</b>, em que
               cada junta restringe o movimento relativo entre os corpos que ela
@@ -366,7 +364,7 @@ export default function DossieMulticorpo() {
         <div className="duo">
           <div className="facet amber">
             <span className="tag">Penalidade · o que já tenho</span>
-            <h4>Eu meço o erro e aplico uma força</h4>
+            <h4 aria-level={3}>Eu meço o erro e aplico uma força</h4>
             <p>
               A cada quadro eu meço o quanto a situação está "errada" (o quanto a
               mola está comprimida além do repouso, o quanto a roda desliza em vez
@@ -377,7 +375,7 @@ export default function DossieMulticorpo() {
           </div>
           <div className="facet">
             <span className="tag">Constraint · o que estudei</span>
-            <h4>Eu declaro a relação e o solver resolve</h4>
+            <h4 aria-level={3}>Eu declaro a relação e o solver resolve</h4>
             <p>
               Em vez de calcular força, eu <b>declaro a relação geométrica</b>{' '}
               ("estes dois corpos só giram um em relação ao outro em torno deste
@@ -456,7 +454,9 @@ export default function DossieMulticorpo() {
           <table className="ctab">
             <thead>
               <tr>
-                <th></th>
+                <th>
+                  <span className="so-leitor">Aspecto</span>
+                </th>
                 <th>Penalidade (raycast)</th>
                 <th>Constraint (multicorpo)</th>
               </tr>
@@ -493,7 +493,7 @@ export default function DossieMulticorpo() {
         <div className="bug">
           <div className="symptom">
             <div className="lab">sintoma</div>
-            <h4>O rover era ejetado da cena</h4>
+            <h4 aria-level={3}>O rover era ejetado da cena</h4>
             <p>
               Ao implementar o atrito lateral, o corpo saía violentamente
               arremessado em vez de assentar.
@@ -501,7 +501,7 @@ export default function DossieMulticorpo() {
           </div>
           <div className="cause">
             <div className="lab">causa · e a lição</div>
-            <h4>Integrador explícito divergindo</h4>
+            <h4 aria-level={3}>Integrador explícito divergindo</h4>
             <p>
               A força corretiva de um quadro cancelava <b>mais velocidade do que
               existia</b>: o erro invertia de sinal e crescia no quadro seguinte.
@@ -597,7 +597,7 @@ export default function DossieMulticorpo() {
 
         <div className="steps">
           <div className="step">
-            <h4>Suspensão ⇄ slider joint</h4>
+            <h4 aria-level={3}>Suspensão ⇄ slider joint</h4>
             <p>
               A força de <b>mola-amortecedor</b> faz, de forma aproximada, o papel
               de um <code>SliderJoint3D</code>: restringir o movimento relativo
@@ -605,7 +605,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>Tração e grip ⇄ hinge joint + contato pneu-solo</h4>
+            <h4 aria-level={3}>Tração e grip ⇄ hinge joint + contato pneu-solo</h4>
             <p>
               As forças <b>longitudinal</b> e <b>lateral</b> fazem o papel de um{' '}
               <code>HingeJoint3D</code> no eixo da roda somado a um modelo de
@@ -613,7 +613,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>
+            <h4 aria-level={3}>
               O <code>VehicleBody3D</code> é da mesma família
             </h4>
             <p>
@@ -966,7 +966,7 @@ export default function DossieMulticorpo() {
 
         <div className="steps" style={{marginTop: 26}}>
           <div className="step">
-            <h4>A Âncora é um corpo congelado, não um tipo especial de nó</h4>
+            <h4 aria-level={3}>A Âncora é um corpo congelado, não um tipo especial de nó</h4>
             <p>
               Usei um <code>RigidBody3D</code> com <b>Freeze</b> ligado: ele deixa
               de ser afetado pela simulação (não cai, não se move), mas continua
@@ -980,14 +980,14 @@ export default function DossieMulticorpo() {
             </div>
           </div>
           <div className="step">
-            <h4>O Pêndulo é idêntico, menos o Freeze</h4>
+            <h4 aria-level={3}>O Pêndulo é idêntico, menos o Freeze</h4>
             <p>
               Mesmo par de filhos, posição espelhada em X, mesma altura. A única
               diferença relevante: <b>sem freeze</b> — livre e sujeito à gravidade.
             </p>
           </div>
           <div className="step">
-            <h4>A junta não mora dentro de nenhum dos corpos</h4>
+            <h4 aria-level={3}>A junta não mora dentro de nenhum dos corpos</h4>
             <p>
               O <code>HingeJoint3D</code> é filho direto da raiz, posicionado no{' '}
               <b>ponto médio</b> entre os dois corpos — o ponto físico em torno do
@@ -996,7 +996,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>Conferir o motor antes de rodar</h4>
+            <h4 aria-level={3}>Conferir o motor antes de rodar</h4>
             <p>
               Em <em>Project Settings → Advanced → Physics → 3D → Physics
               Engine</em>, confirmei <b>Jolt</b> (padrão no Godot 4.6) — garantindo
@@ -1157,7 +1157,7 @@ export default function DossieMulticorpo() {
         <div className="duo">
           <div className="facet amber">
             <span className="tag">Força · o que o raycast faz</span>
-            <h4>Age ao longo de um intervalo</h4>
+            <h4 aria-level={3}>Age ao longo de um intervalo</h4>
             <p>
               Uma força atua <b>continuamente</b> durante o passo de tempo. É o que
               eu faço a cada quadro: calculo uma força e deixo ela agir por{' '}
@@ -1167,7 +1167,7 @@ export default function DossieMulticorpo() {
           </div>
           <div className="facet">
             <span className="tag">Impulso · o que o solver faz</span>
-            <h4>Muda a velocidade de uma vez</h4>
+            <h4 aria-level={3}>Muda a velocidade de uma vez</h4>
             <p>
               Um <b>impulso</b> é uma mudança <b>instantânea</b> na velocidade. O
               solver não empurra aos poucos: pergunta quanta velocidade na direção
@@ -1327,7 +1327,7 @@ export default function DossieMulticorpo() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Caminho 1 · módulo embutido (core)</span>
-            <h4>O que estou usando</h4>
+            <h4 aria-level={3}>O que estou usando</h4>
             <p>
               Incorporado ao motor a partir da 4.4 e padrão na 4.6. É o mais
               conveniente — e, hoje, o <b>mais limitado</b> dos dois.
@@ -1335,7 +1335,7 @@ export default function DossieMulticorpo() {
           </div>
           <div className="facet amber">
             <span className="tag">Caminho 2 · godot-jolt (GDExtension)</span>
-            <h4>Mais completo, mas em manutenção</h4>
+            <h4 aria-level={3}>Mais completo, mas em manutenção</h4>
             <p>
               Extensão da comunidade, anterior à incorporação, hoje mantida só pra
               correção de bugs. O próprio repositório afirma que o módulo do motor{' '}
@@ -1407,7 +1407,7 @@ export default function DossieMulticorpo() {
 
         <div className="steps" style={{marginTop: 26}}>
           <div className="step">
-            <h4>Não existe junta fixa nativa</h4>
+            <h4 aria-level={3}>Não existe junta fixa nativa</h4>
             <p>
               Sem forma direta de criar uma <em>fixed constraint</em>. A solução de
               contorno documentada é montar uma <code>Generic6DOFJoint3D</code> com
@@ -1416,7 +1416,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>Não dá pra fazer juntas quebráveis</h4>
+            <h4 aria-level={3}>Não dá pra fazer juntas quebráveis</h4>
             <p>
               A API não expõe forma de <b>ler a força ou o torque</b> que uma junta
               está sofrendo — o que impede juntas que se rompem ao passar de um
@@ -1425,7 +1425,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>
+            <h4 aria-level={3}>
               A <code>VehicleConstraint</code> não é exposta
             </h4>
             <p>
@@ -1621,7 +1621,7 @@ export default function DossieMulticorpo() {
 
         <div className="steps">
           <div className="step">
-            <h4>O paradigma</h4>
+            <h4 aria-level={3}>O paradigma</h4>
             <p>
               Corpo rígido livre = 6 GDL. Junta = travar parte dos 6 GDL{' '}
               <b>relativos</b> entre dois corpos; o que sobra é o que ela permite.
@@ -1629,7 +1629,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>A autoria da força</h4>
+            <h4 aria-level={3}>A autoria da força</h4>
             <p>
               Penalidade: eu calculo e aplico; relação aproximada; risco de
               divergência (caso concreto: a ejeção por atrito, resolvida com o{' '}
@@ -1638,7 +1638,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>O raycast não foi trabalho perdido</h4>
+            <h4 aria-level={3}>O raycast não foi trabalho perdido</h4>
             <p>
               Ele é uma versão <em>lumped</em> do modelo multicorpo formal — e o
               próprio veículo do Jolt mistura os dois. Migrar pra juntas no futuro
@@ -1646,7 +1646,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>O experimento</h4>
+            <h4 aria-level={3}>O experimento</h4>
             <p>
               <code>TesteJunta</code> rodou: pêndulo oscilando sem código nem
               força. Achado de bônus:{' '}
@@ -1655,7 +1655,7 @@ export default function DossieMulticorpo() {
             </p>
           </div>
           <div className="step">
-            <h4>O limite da ferramenta</h4>
+            <h4 aria-level={3}>O limite da ferramenta</h4>
             <p>
               O Godot expõe o Jolt por uma API <code>Joint3D</code> genérica e
               anterior a ele: implementa errado vários parâmetros e deixa de fora

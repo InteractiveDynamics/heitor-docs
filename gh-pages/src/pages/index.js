@@ -7,8 +7,9 @@ import styles from './index.module.css';
 
 /**
  * Índice das frentes de trabalho. Adicionar/atualizar uma frente é só editar
- * este array — a home acompanha. `status: 'ativa'` vira card clicável; qualquer
- * outro valor vira card "planejado".
+ * este array — a home acompanha. `status: 'ativa'` ganha o botão cheio; qualquer
+ * outro valor vira "planejada". `cena` é a parada da câmera (PARADAS, em
+ * src/cena/cena.js) quando a seção da frente está na tela.
  */
 const FRENTES = [
   {
@@ -16,150 +17,67 @@ const FRENTES = [
     desc: 'Explorações e notas de aprendizado avulsas — como o dossiê do sandbox no Godot.',
     status: 'ativa',
     to: '/docs/notas/dossie-godot',
+    cena: 'notas',
   },
   {
     titulo: 'Dinâmica multicorpo (C++)',
     desc: 'Corpos rígidos, juntas e constraints — do paradigma (e dos limites do Jolt no Godot) ao modelo rigoroso.',
     status: 'ativa',
     to: '/docs/multicorpo/visao-geral',
+    cena: 'multicorpo',
   },
   {
     titulo: 'Powertrain e tração',
     desc: 'Motor → transmissão → roda → força de tração via torque.',
     status: 'ativa',
     to: '/docs/powertrain/visao-geral',
+    cena: 'powertrain',
   },
   {
     titulo: 'Suspensão',
     desc: 'Modelo mola-amortecedor e configuração rocker-bogie pra rovers.',
     status: 'ativa',
     to: '/docs/suspensao/visao-geral',
+    cena: 'suspensao',
   },
   {
     titulo: 'Contrato de API',
     desc: 'Interface entre o modelo veicular e a camada ExoPhysics/plataforma.',
     status: 'planejada',
     to: '/docs/api-contrato/visao-geral',
+    cena: 'api',
   },
   {
     titulo: 'Integração roda–solo',
     desc: 'Contato roda–solo por raycast (força-baseado), isolado numa fronteira de API pronta pra ExoPhysics.',
     status: 'ativa',
     to: '/docs/roda-solo/visao-geral',
+    cena: 'solo',
   },
   {
     titulo: 'Validação comparativa',
     desc: 'Comparação com Chrono e SCM, com métricas quantitativas.',
     status: 'planejada',
     to: '/docs/validacao/visao-geral',
+    cena: 'validacao',
   },
 ];
 
-/**
- * O desenho do hero: um rocker-bogie de perfil subindo um degrau, em traço
- * dourado. É decorativo (aria-hidden) — a única peça ousada da página, e vem do
- * assunto do projeto. Sem texto dentro, para não criar informação nova.
- */
-function RoverDrawing() {
-  const r = 22;
-  const rear = [118, 218];
-  const middle = [226, 218];
-  const front = [292, 178];
-  const bogiePivot = [262, 176];
-  const rockerPivot = [214, 150];
+const ATIVAS = FRENTES.filter((f) => f.status === 'ativa').length;
+
+/** Seção da home. `cena` diz ao Palco onde a câmera para. */
+function Secao({cena, className, id, children}) {
   return (
-    <svg
-      className={styles.drawing}
-      viewBox="0 0 440 300"
-      aria-hidden="true"
-      focusable="false">
-      <defs>
-        <pattern id="hachura" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="8" className={styles.hatch} />
-        </pattern>
-      </defs>
-      {/* terreno com o degrau, e a hachura de solo de desenho técnico */}
-      <path className={styles.groundFill} d="M0 240 H250 V200 H440 V300 H0 Z" fill="url(#hachura)" />
-      <path className={styles.ground} d="M0 240 H250 V200 H440" />
-      {/* cota do degrau */}
-      <path className={styles.dim} d="M262 240 H300 M262 200 H300 M292 204 V236" />
-      {/* chassi */}
-      <rect className={styles.body} x="146" y="112" width="156" height="24" rx="3" />
-      <line className={styles.link} x1={rockerPivot[0]} y1="136" x2={rockerPivot[0]} y2={rockerPivot[1]} />
-      {/* rocker: roda traseira ↔ pivô do bogie, articulado no chassi */}
-      <polyline className={styles.link} points={`${rear} ${rockerPivot} ${bogiePivot}`} />
-      {/* bogie: as duas rodas da frente */}
-      <polyline className={styles.link} points={`${middle} ${bogiePivot} ${front}`} />
-      {[rear, middle, front].map(([x, y]) => (
-        <g key={x}>
-          <circle className={styles.wheel} cx={x} cy={y} r={r} />
-          <circle className={styles.hub} cx={x} cy={y} r="3.5" />
-        </g>
-      ))}
-      {[rockerPivot, bogiePivot].map(([x, y]) => (
-        <circle key={x} className={styles.pivot} cx={x} cy={y} r="5" />
-      ))}
-    </svg>
+    <section className={clsx(styles.secao, className)} id={id} data-cena={cena}>
+      <div className={styles.wrap}>
+        <div className={styles.col}>{children}</div>
+      </div>
+    </section>
   );
 }
 
-function Telemetry() {
-  return (
-    <div className={styles.telemetry}>
-      <div className={styles.inner}>
-        <span>
-          <span className={styles.dot} />
-          documentação · viva
-        </span>
-        <span>
-          frentes · <b>7 mapeadas</b>
-        </span>
-        <span>
-          publicadas · <b>5</b>
-        </span>
-        <span>
-          foco · <b>dinâmica veicular</b>
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function Card({frente, num}) {
-  const ativa = frente.status === 'ativa';
-  const inner = (
-    <>
-      <div className={styles.cardTop}>
-        <span className={styles.cardNum}>
-          {String(num).padStart(2, '0')}
-        </span>
-        <span
-          className={clsx(
-            styles.badge,
-            ativa ? styles.badgeActive : styles.badgePlanned,
-          )}>
-          <span className={styles.pulse} />
-          {ativa ? 'ativa' : 'planejada'}
-        </span>
-      </div>
-      <h3 className={styles.cardTitle}>{frente.titulo}</h3>
-      <p className={styles.cardDesc}>{frente.desc}</p>
-      <span className={styles.cardLink}>
-        {ativa ? 'abrir →' : 'ver escopo →'}
-      </span>
-    </>
-  );
-
-  return (
-    <Link
-      to={frente.to}
-      className={clsx(
-        styles.card,
-        ativa ? styles.cardActive : styles.cardPlanned,
-      )}>
-      {inner}
-    </Link>
-  );
+function Status({ativa}) {
+  return <span className={clsx(styles.status, !ativa && styles.planejada)}>{ativa ? 'ativa' : 'planejada'}</span>;
 }
 
 export default function Home() {
@@ -170,16 +88,10 @@ export default function Home() {
     <Layout
       title={siteConfig.title}
       description="Documentação das frentes de trabalho do meu PIBIC em dinâmica veicular.">
-      <header className={styles.hero}>
-        <div className={clsx(styles.wrap, styles.heroGrid)}>
-          <div className={styles.heroText}>
-          <div className={styles.eyebrow}>
-            Iniciação Científica · Dinâmica veicular
-          </div>
-          <h1 className={styles.title}>
-            A documentação viva das minhas{' '}
-            <span className={styles.accent}>frentes de trabalho</span>.
-          </h1>
+      <main>
+        <Secao cena="inicio" className={styles.hero}>
+          <p className={styles.sobre}>Iniciação Científica · Dinâmica veicular</p>
+          <h1>A documentação viva das minhas frentes de trabalho.</h1>
           <p className={styles.lede}>
             Este é o ponto de partida. Começou com um sandbox de carro no Godot
             pra ganhar intuição e já cresceu pros <strong>fundamentos</strong> —
@@ -187,55 +99,93 @@ export default function Home() {
             modelo multicorpo em C++ à validação contra o Chrono, a documentação
             correspondente aparece aqui.
           </p>
-          <div className={styles.actions}>
-            <Link className={styles.btnPrimary} to={ultima.permalink}>
-              Última publicação · {ultima.titulo} →
+          <div className={styles.acoes}>
+            <Link className={clsx(styles.botao, styles.cheio)} to={ultima.permalink}>
+              Última publicação · {ultima.titulo}
             </Link>
-            <Link className={styles.btnGhost} to="/docs/notas/dossie-godot">
+            <Link className={styles.botao} to="/docs/notas/dossie-godot">
               Primeiro dossiê
             </Link>
-            <Link className={styles.btnGhost} to="/docs/roadmaps">
+            <Link className={styles.botao} to="/docs/roadmaps">
               Sprints semanais
             </Link>
-            <Link className={styles.btnGhost} to="/docs/intro">
+            <Link className={styles.botao} to="/docs/intro">
               Ver índice de frentes
             </Link>
           </div>
-          <Telemetry />
-          </div>
-          <RoverDrawing />
-        </div>
-      </header>
+          <dl className={styles.ficha}>
+            <div>
+              <dt>documentação</dt>
+              <dd>viva</dd>
+            </div>
+            <div>
+              <dt>frentes</dt>
+              <dd>{FRENTES.length} mapeadas</dd>
+            </div>
+            <div>
+              <dt>publicadas</dt>
+              <dd>{ATIVAS}</dd>
+            </div>
+            <div>
+              <dt>foco</dt>
+              <dd>dinâmica veicular</dd>
+            </div>
+          </dl>
+        </Secao>
 
-      <main className={styles.section}>
-        <div className={styles.wrap}>
-          <div className={styles.secHead}>
-            <span className={styles.secNum}>7</span>
-            <h2 className={styles.secTitle}>Frentes mapeadas</h2>
-          </div>
-          <p className={styles.secIntro}>
+        <Secao cena="notas" className={styles.indice} id="frentes">
+          <h2>{FRENTES.length} frentes mapeadas</h2>
+          <p>
             Cada frente vira uma seção que cresce com o tempo — das explorações
             iniciais pra pegar intuição até a documentação técnica densa do
             modelo de verdade. As marcadas como <b>planejadas</b> já têm a
             estrutura pronta, esperando conteúdo.
           </p>
-          {/* Agrupadas por status; cada ficha mantém o número da ordem original. */}
-          {['ativa', 'planejada'].map((grupo) => {
-            const itens = FRENTES.map((f, i) => ({f, num: i + 1})).filter(
-              ({f}) => (grupo === 'ativa') === (f.status === 'ativa'),
-            );
-            return (
-              <section key={grupo} className={styles.group}>
-                <h3 className={styles.groupTitle}>{grupo}</h3>
-                <div className={styles.list}>
-                  {itens.map(({f, num}) => (
-                    <Card key={f.titulo} frente={f} num={num} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+          {['ativa', 'planejada'].map((grupo) => (
+            <div key={grupo}>
+              <h3>{grupo}</h3>
+              <ul className={styles.atalhos}>
+                {FRENTES.filter((f) => (grupo === 'ativa') === (f.status === 'ativa')).map((f) => (
+                  <li key={f.cena}>
+                    <a href={`#frente-${f.cena}`}>{f.titulo}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </Secao>
+
+        {FRENTES.map((f) => {
+          const ativa = f.status === 'ativa';
+          return (
+            <Secao key={f.cena} cena={f.cena} className={styles.frente} id={`frente-${f.cena}`}>
+              <h2>{f.titulo}</h2>
+              <p>{f.desc}</p>
+              <div className={styles.acoes}>
+                <Link className={clsx(styles.botao, ativa && styles.cheio)} to={f.to} aria-label={`${ativa ? 'Abrir a frente' : 'Ver escopo'}: ${f.titulo}`}>
+                  {ativa ? 'Abrir a frente' : 'Ver escopo'}
+                </Link>
+                <Status ativa={ativa} />
+              </div>
+            </Secao>
+          );
+        })}
+
+        <Secao cena="sprints" className={styles.sprints} id="sprints">
+          <h2>Sprints semanais</h2>
+          <p>Roadmaps de cada semana, do mais recente ao mais antigo.</p>
+          <ol>
+            {ultima.sprints.map((s) => (
+              <li key={s.permalink}>
+                <Link to={s.permalink}>
+                  <span>{s.periodo}</span>
+                  {s.tema}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Secao>
+        <div className={styles.fecho} data-cena="fim" />
       </main>
     </Layout>
   );

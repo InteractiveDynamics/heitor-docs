@@ -20,21 +20,21 @@
 
 :root {
   /* ---- paleta base ---- */
-  --bg: #1f1e1b;
-  --bg-2: #191816;
-  --surface: #2a2824;
-  --surface-2: #332f2a;
-  --line: #454038;
-  --line-soft: #37332d;
-  --ink: #e9e3d6;
-  --ink-mid: #a39c8e;
-  --ink-dim: #7a7367;
-  --cyan: #d9a441;
+  --bg: #171512;
+  --bg-2: #100e0c;
+  --surface: #211e1a;
+  --surface-2: #2b2722;
+  --line: #4a443a;
+  --line-soft: #332f28;
+  --ink: #efe9dc;
+  --ink-mid: #bdb5a5;
+  --ink-dim: #a0988a;
+  --cyan: #dfab4a;
   --cyan-deep: #9c7424;
-  --amber: #6fa8dc;
-  --coral: #d2694a;
-  --violet: #9a8fc7;
-  --green: #8fb573;
+  --amber: #86b8e6;
+  --coral: #e58666;
+  --violet: #b0a5dc;
+  --green: #a5c78b;
   --shadow: 0 1px 0 rgba(233, 227, 214, 0.03);
 
   /* ---- tipografia ---- */
@@ -43,13 +43,13 @@
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* ---- Infima: cor primária = acento dourado ---- */
-  --ifm-color-primary: #d9a441;
-  --ifm-color-primary-dark: #d29a2f;
-  --ifm-color-primary-darker: #c6912c;
-  --ifm-color-primary-darkest: #a37824;
-  --ifm-color-primary-light: #dfb055;
-  --ifm-color-primary-lighter: #e1b661;
-  --ifm-color-primary-lightest: #e8c684;
+  --ifm-color-primary: #dfab4a;
+  --ifm-color-primary-dark: #da9f32;
+  --ifm-color-primary-darker: #d59827;
+  --ifm-color-primary-darkest: #af7d20;
+  --ifm-color-primary-light: #e4b762;
+  --ifm-color-primary-lighter: #e7bd6e;
+  --ifm-color-primary-lightest: #eed094;
 
   --ifm-font-family-base: var(--font-body);
   --ifm-font-family-monospace: var(--mono);
@@ -59,18 +59,23 @@
   --ifm-line-height-base: 1.6;
   --ifm-code-font-size: 88%;
   --ifm-code-border-radius: 4px;
-  --ifm-global-radius: 6px;
+  --ifm-global-radius: 8px;
+  --ifm-navbar-height: 62px;
+
+  /* ---- ritmo e medida ---- */
+  --sai: cubic-bezier(0.22, 1, 0.36, 1);
+  --margem: max(5vw, 16px);
 }
 
 /* O site é dark-only; os overrides valem pro tema escuro (fixo). */
 [data-theme='dark'] {
-  --ifm-color-primary: #d9a441;
-  --ifm-color-primary-dark: #d29a2f;
-  --ifm-color-primary-darker: #c6912c;
-  --ifm-color-primary-darkest: #a37824;
-  --ifm-color-primary-light: #dfb055;
-  --ifm-color-primary-lighter: #e1b661;
-  --ifm-color-primary-lightest: #e8c684;
+  --ifm-color-primary: #dfab4a;
+  --ifm-color-primary-dark: #da9f32;
+  --ifm-color-primary-darker: #d59827;
+  --ifm-color-primary-darkest: #af7d20;
+  --ifm-color-primary-light: #e4b762;
+  --ifm-color-primary-lighter: #e7bd6e;
+  --ifm-color-primary-lightest: #eed094;
 
   --ifm-background-color: var(--bg);
   --ifm-background-surface-color: var(--surface);
@@ -78,10 +83,10 @@
   --ifm-color-content-secondary: var(--ink-mid);
   --ifm-heading-color: var(--ink);
 
-  --ifm-navbar-background-color: color-mix(in srgb, var(--bg-2) 88%, transparent);
+  --ifm-navbar-background-color: color-mix(in srgb, var(--bg-2) 97%, transparent);
   --ifm-navbar-shadow: 0 1px 0 var(--line-soft);
   --ifm-footer-background-color: var(--bg-2);
-  --ifm-footer-color: var(--ink-dim);
+  --ifm-footer-color: var(--ink-mid);
   --ifm-footer-link-color: var(--ink-mid);
   --ifm-footer-title-color: var(--ink);
 
@@ -103,7 +108,8 @@
 /* ---------- fundo: grafite com o grão fino do regolito ---------- */
 html,
 body {
-  background: var(--bg);
+  background: var(--bg-2);
+  font-variant-numeric: slashed-zero;
 }
 
 body {
@@ -115,7 +121,7 @@ body {
 
 /* ---------- navbar ---------- */
 .navbar {
-  backdrop-filter: saturate(120%) blur(8px);
+  padding: 0 var(--margem);
   border-bottom: 1px solid var(--line-soft);
 }
 .navbar__title {
@@ -149,8 +155,9 @@ h4 {
 /* ---------- código inline ---------- */
 code {
   font-family: var(--mono);
-  border: 1px solid var(--line-soft);
-  color: var(--cyan);
+  border: 0;
+  color: #f0cf8f;
+  overflow-wrap: anywhere;
 }
 a code {
   color: var(--cyan);

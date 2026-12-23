@@ -39,18 +39,18 @@ export default function RoadmapBogieReuniao() {
           leitura do GDChrono e a plataforma articulada medida. Este roadmap é a
           pauta dessa conversa e o plano da semana que vem depois dela.
         </p>
-
-        <div className="callout amber" style={{marginTop: 22}}>
-          <span className="lbl">◈ o registro honesto</span>
-          A semana de <b>21 a 28/set ficou parada</b>: nenhum commit, nenhum
-          roadmap. O bogie, que era o entregável-âncora do{' '}
-          <a href={anteriorHref}>roadmap de 14–21/set</a>, ficou pendente até{' '}
-          <b>28/set</b>, quando saiu num dia só junto com a varredura, os vídeos
-          e a entrada publicada. Fica anotado para eu não repetir: quando a
-          reunião some, o ritmo some junto, e o roadmap semanal é o que segura o
-          ritmo.
-        </div>
       </header>
+
+      <div className="callout amber" style={{marginTop: 22}}>
+        <span className="lbl">◈ o registro honesto</span>
+        A semana de <b>21 a 28/set ficou parada</b>: nenhum commit, nenhum
+        roadmap. O bogie, que era o entregável-âncora do{' '}
+        <a href={anteriorHref}>roadmap de 14–21/set</a>, ficou pendente até{' '}
+        <b>28/set</b>, quando saiu num dia só junto com a varredura, os vídeos
+        e a entrada publicada. Fica anotado para eu não repetir: quando a
+        reunião some, o ritmo some junto, e o roadmap semanal é o que segura o
+        ritmo.
+      </div>
 
       {/* 01 · o que levo */}
       <section className="rm-sec">

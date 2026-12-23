@@ -45,26 +45,6 @@ export default function DossieRockerBogie() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 28 set
-        </span>
-        <span>
-          modo · <b>medição</b>
-        </span>
-        <span>
-          montagem · <b>11 corpos · 10 juntas</b>
-        </span>
-        <span>
-          código · <b>gdjolt/</b>
-        </span>
-        <span>
-          estado · <b>bogie medido</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Multicorpo de verdade · o bogie</div>
@@ -78,32 +58,50 @@ export default function DossieRockerBogie() {
           passar desse ponto. Esta entrada monta o bogie e varre a altura do
           degrau nas três montagens, com a mesma manobra e a mesma massa.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>O resultado em uma linha:</b> com roda de <b>0,30 m</b> de raio, o
-          rocker de quatro rodas sobe até <b>0,30 m</b> e o rocker-bogie de seis
-          sobe até <b>0,45 m</b>, com o chassi abaixo de <b>2°</b> até 0,40 m.
-          O mesmo ensaio corrigiu um número da entrada anterior, e a correção
-          está registrada abaixo.
-        </div>
-
-        <div className="callout amber" style={{marginTop: 14}}>
-          <b>Correção · 15/dez:</b> o limite de cima (0,45–0,50 m) estava
-          contaminado. A partir de 0,45 m, quem para no degrau é a caixa do
-          chassi, não o mecanismo. Os detalhes estão na seção da varredura.
-          Com a caixa levantada, o teto real do bogie deu <b>0,50 m</b>.
-        </div>
-
-        <div className="hero-meta">
+        <div className="telemetry-strip">
           <span>
-            a montagem que esta entrada estende ·{' '}
-            <a href={rockerHref}>Sete corpos, seis juntas</a>
+            <span className="dot" />
+            sessão · 28 set
           </span>
           <span>
-            plano · <a href={roadmapHref}>roadmap 14–21 set</a>
+            modo · <b>medição</b>
+          </span>
+          <span>
+            montagem · <b>11 corpos · 10 juntas</b>
+          </span>
+          <span>
+            código · <b>gdjolt/</b>
+          </span>
+          <span>
+            estado · <b>bogie medido</b>
           </span>
         </div>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>O resultado em uma linha:</b> com roda de <b>0,30 m</b> de raio, o
+        rocker de quatro rodas sobe até <b>0,30 m</b> e o rocker-bogie de seis
+        sobe até <b>0,45 m</b>, com o chassi abaixo de <b>2°</b> até 0,40 m.
+        O mesmo ensaio corrigiu um número da entrada anterior, e a correção
+        está registrada abaixo.
+      </div>
+
+      <div className="callout amber" style={{marginTop: 14}}>
+        <b>Correção · 15/dez:</b> o limite de cima (0,45–0,50 m) estava
+        contaminado. A partir de 0,45 m, quem para no degrau é a caixa do
+        chassi, não o mecanismo. Os detalhes estão na seção da varredura.
+        Com a caixa levantada, o teto real do bogie deu <b>0,50 m</b>.
+      </div>
+
+      <div className="hero-meta">
+        <span>
+          a montagem que esta entrada estende ·{' '}
+          <a href={rockerHref}>Sete corpos, seis juntas</a>
+        </span>
+        <span>
+          plano · <a href={roadmapHref}>roadmap 14–21 set</a>
+        </span>
+      </div>
 
       {/* 01 · a montagem */}
       <section>
@@ -130,7 +128,7 @@ export default function DossieRockerBogie() {
 
         <div className="duo" style={{marginTop: 26}}>
           <div className="facet">
-            <h4>O que ficou igual</h4>
+            <h4 aria-level={3}>O que ficou igual</h4>
             <p>
               A roda dianteira e a traseira estão nas <b>mesmas posições</b> do
               rocker de quatro rodas. Entre-eixos, bitola, raio de roda (0,30 m),
@@ -140,7 +138,7 @@ export default function DossieRockerBogie() {
             <p>A única diferença entre as duas montagens é o mecanismo.</p>
           </div>
           <div className="facet">
-            <h4>A proporção 2:1</h4>
+            <h4 aria-level={3}>A proporção 2:1</h4>
             <p>
               O pivô do rocker fica em <code>z = 0</code>, a roda traseira em{' '}
               <code>−1,4</code> e o pivô do bogie em <code>+0,7</code>. Pela
@@ -178,7 +176,7 @@ export default function DossieRockerBogie() {
 
         <div className="bug">
           <div className="symptom">
-            <h4>O que estava publicado</h4>
+            <h4 aria-level={3}>O que estava publicado</h4>
             <p>
               "O rocker de quatro rodas <b>para em 0,30 m</b>, que é o raio da
               roda." O número veio de um ensaio de <b>7 s</b>, e o critério de
@@ -186,7 +184,7 @@ export default function DossieRockerBogie() {
             </p>
           </div>
           <div className="cause">
-            <h4>O que acontece de verdade</h4>
+            <h4 aria-level={3}>O que acontece de verdade</h4>
             <p>
               Em 0,30 m o rocker <b>trava na face por uns 2 s</b> e depois sobe.
               Os 7 s acabavam no meio dessa espera. Com uma manobra de 12 s ele
@@ -620,7 +618,7 @@ ffmpeg -framerate 60 -i /tmp/quadros/%05d.png -pix_fmt yuv420p video.mp4`}</code
         </div>
         <div className="tl">
           <div className="tl-stop">
-            <h4>O diferencial</h4>
+            <h4 aria-level={3}>O diferencial</h4>
             <p>
               Ligar os dois rockers para o chassi ficar no ângulo médio, e medir
               de novo. É o que transforma o "0,00°" de equilíbrio neutro em
@@ -628,14 +626,14 @@ ffmpeg -framerate 60 -i /tmp/quadros/%05d.png -pix_fmt yuv420p video.mp4`}</code
             </p>
           </div>
           <div className="tl-stop">
-            <h4>Vários veículos num quadro</h4>
+            <h4 aria-level={3}>Vários veículos num quadro</h4>
             <p>
               O que sobra da faixa A. O orçamento é do quadro inteiro, e um
               bogie sozinho não diz quantos cabem.
             </p>
           </div>
           <div className="tl-stop">
-            <h4>O terreno</h4>
+            <h4 aria-level={3}>O terreno</h4>
             <p>
               <code>HeightFieldShape</code> e o sulco com{' '}
               <code>SetHeights</code>. O degrau de face vertical mostrou que a
@@ -654,7 +652,7 @@ ffmpeg -framerate 60 -i /tmp/quadros/%05d.png -pix_fmt yuv420p video.mp4`}</code
         </div>
 
         <div className="rgrp">
-          <h4>O código desta entrada</h4>
+          <h4 aria-level={3}>O código desta entrada</h4>
           <a
             href="https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Constraints/HingeConstraint.h"
             target="_blank"
@@ -676,7 +674,7 @@ ffmpeg -framerate 60 -i /tmp/quadros/%05d.png -pix_fmt yuv420p video.mp4`}</code
         </div>
 
         <div className="rgrp">
-          <h4>Os vídeos</h4>
+          <h4 aria-level={3}>Os vídeos</h4>
           <a href="https://youtu.be/asxpnhdJ-Lk" target="_blank" rel="noopener noreferrer">
             <span className="rd">
               As três montagens, degrau de 0,40 m
@@ -692,7 +690,7 @@ ffmpeg -framerate 60 -i /tmp/quadros/%05d.png -pix_fmt yuv420p video.mp4`}</code
         </div>
 
         <div className="rgrp">
-          <h4>As entradas relacionadas</h4>
+          <h4 aria-level={3}>As entradas relacionadas</h4>
           <a href={rockerHref}>
             <span className="rd">
               Sete corpos, seis juntas — a montagem que esta entrada estende

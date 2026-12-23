@@ -77,13 +77,17 @@ const config = {
             './src/css/tecnica.css',
             './src/css/multicorpo.css',
             './src/css/jolt-godot.css',
+            // Por último: palco, topo das páginas e leitura, sobre os anteriores.
+            './src/css/leitura.css',
           ],
         },
       }),
     ],
   ],
 
-  // Descobre a doc publicada por último (home e rota /ultima).
+  clientModules: ['./src/cena/rota.js'],
+
+  // Descobre a doc publicada por último (home e rota /ultima) e lista as sprints.
   plugins: ['./plugins/ultima-doc.js'],
 
   // Fontes do design system: família IBM Plex (Sans Condensed títulos, Sans corpo, Mono dados)
@@ -91,6 +95,7 @@ const config = {
     'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap',
   ],
   headTags: [
+    {tagName: 'meta', attributes: {name: 'theme-color', content: '#100e0c'}},
     {
       tagName: 'link',
       attributes: {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
@@ -118,7 +123,7 @@ const config = {
       },
       navbar: {
         title: 'PIBIC',
-        hideOnScroll: true,
+        hideOnScroll: false,
         logo: {
           alt: 'Logo do projeto',
           src: 'img/logo.svg',
@@ -174,7 +179,7 @@ const config = {
             ],
           },
         ],
-        copyright: `PIBIC · Dinâmica veicular · ${new Date().getFullYear()} Heitor M.`,
+        copyright: `PIBIC · Dinâmica veicular · ${new Date().getFullYear()} Heitor M.<br><small>Modelo do rover: Pragyan, do <a href="https://github.com/OmniLRS/OmniLRS" target="_blank" rel="noopener noreferrer">OmniLRS</a> (BSD 3-Clause)</small>`,
       },
       prism: {
         theme: prismThemes.oneDark,
