@@ -91,26 +91,6 @@ export default function DossieRodaComMola() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 3 nov
-        </span>
-        <span>
-          modo · <b>medição</b>
-        </span>
-        <span>
-          montagem · <b>5 corpos · 4 juntas com mola</b>
-        </span>
-        <span>
-          código · <b>gdjolt/src/car_rig.h</b>
-        </span>
-        <span>
-          estado · <b>roda certa, limite no atrito</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Multicorpo de verdade · a colisão da roda</div>
@@ -125,22 +105,40 @@ export default function DossieRodaComMola() {
           suspensão por junta, igual ao lumped em tudo o que dá para igualar, e
           meço no mesmo degrau.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>O resultado em uma linha:</b> no degrau de 0,20 m, a roda do carro
-          entra <b>1,6 cm</b> no degrau e pula a <b>1,2 m/s</b>, contra 20 cm e
-          12,2 m/s do raio e 2,1 cm e 2,0 m/s do cilindro. É o comportamento da
-          roda do rocker, agora com suspensão. Acima do raio da roda, quem
-          decide se o carro sobe é o <b>atrito</b>: com μ = 1 ele sobe até
-          0,50 m, e com μ = 0,7 para em 0,30 m, que é o raio.
-        </div>
-
-        <div className="hero-meta">
+        <div className="telemetry-strip">
           <span>
-            a entrada anterior · <a href={raioHref}>O raio não vê a parede</a>
+            <span className="dot" />
+            sessão · 3 nov
+          </span>
+          <span>
+            modo · <b>medição</b>
+          </span>
+          <span>
+            montagem · <b>5 corpos · 4 juntas com mola</b>
+          </span>
+          <span>
+            código · <b>gdjolt/src/car_rig.h</b>
+          </span>
+          <span>
+            estado · <b>roda certa, limite no atrito</b>
           </span>
         </div>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>O resultado em uma linha:</b> no degrau de 0,20 m, a roda do carro
+        entra <b>1,6 cm</b> no degrau e pula a <b>1,2 m/s</b>, contra 20 cm e
+        12,2 m/s do raio e 2,1 cm e 2,0 m/s do cilindro. É o comportamento da
+        roda do rocker, agora com suspensão. Acima do raio da roda, quem
+        decide se o carro sobe é o <b>atrito</b>: com μ = 1 ele sobe até
+        0,50 m, e com μ = 0,7 para em 0,30 m, que é o raio.
+      </div>
+
+      <div className="hero-meta">
+        <span>
+          a entrada anterior · <a href={raioHref}>O raio não vê a parede</a>
+        </span>
+      </div>
 
       {/* 01 · a montagem */}
       <section>
@@ -403,7 +401,7 @@ export default function DossieRodaComMola() {
         </p>
         <div className="bug">
           <div className="symptom">
-            <h4>O lumped andava mais rápido</h4>
+            <h4 aria-level={3}>O lumped andava mais rápido</h4>
             <p>
               O freio do acelerador proporcional só entrava acima de 2,0 m/s, e
               com o pé fora do acelerador a marcha lenta engatada ainda
@@ -413,7 +411,7 @@ export default function DossieRodaComMola() {
             </p>
           </div>
           <div className="cause">
-            <h4>Correção</h4>
+            <h4 aria-level={3}>Correção</h4>
             <p>
               Freio com ganho alto assim que passa do alvo. Agora ele anda a
               ~1,55 m/s e atravessa em 5,1 s. As entradas anteriores ganharam
@@ -424,7 +422,7 @@ export default function DossieRodaComMola() {
         </div>
         <div className="bug">
           <div className="symptom">
-            <h4>O esterço deixava o carro torto</h4>
+            <h4 aria-level={3}>O esterço deixava o carro torto</h4>
             <p>
               O esterço das dianteiras é uma junta complacente (motor de posição
               a 10 Hz). Numa cópia instrumentada do banco, o revisor mediu com
@@ -433,7 +431,7 @@ export default function DossieRodaComMola() {
             </p>
           </div>
           <div className="cause">
-            <h4>Correção</h4>
+            <h4 aria-level={3}>Correção</h4>
             <p>
               A manobra nunca esterça, então o banco mede com o esterço travado
               (<code>max_steer_deg = 0</code>), e a pista do vídeo também. O nó
@@ -443,14 +441,14 @@ export default function DossieRodaComMola() {
         </div>
         <div className="bug">
           <div className="symptom">
-            <h4>O pulo não convergia</h4>
+            <h4 aria-level={3}>O pulo não convergia</h4>
             <p>
               Com 4 sub-passos o pulo do carro em 0,30 m dá 1,34 m/s; com 8,
               1,05; com 16, 1,05. A inclinação e a penetração já batiam com 4.
             </p>
           </div>
           <div className="cause">
-            <h4>Correção</h4>
+            <h4 aria-level={3}>Correção</h4>
             <p>A tabela da seção 02 é toda com 8 sub-passos.</p>
           </div>
         </div>
@@ -476,7 +474,7 @@ export default function DossieRodaComMola() {
         </div>
         <div className="tl">
           <div className="tl-stop">
-            <h4>Um veículo off-road de verdade</h4>
+            <h4 aria-level={3}>Um veículo off-road de verdade</h4>
             <p>
               A roda colide certo e a suspensão funciona. O próximo item da
               lista do professor é trocar a caixa por um modelo 3D de um veículo
@@ -485,7 +483,7 @@ export default function DossieRodaComMola() {
             </p>
           </div>
           <div className="tl-stop">
-            <h4>Um atrito com lastro</h4>
+            <h4 aria-level={3}>Um atrito com lastro</h4>
             <p>
               O limite de subida depende do μ, então ele precisa vir de algum
               lugar, não de 1,0 por padrão. É uma ponte natural para o modelo de
@@ -503,7 +501,7 @@ export default function DossieRodaComMola() {
         </div>
 
         <div className="rgrp">
-          <h4>O código desta entrada</h4>
+          <h4 aria-level={3}>O código desta entrada</h4>
           <a
             href="https://github.com/jrouwe/JoltPhysics/blob/master/Samples/Tests/Vehicle/VehicleSixDOFTest.cpp"
             target="_blank"
@@ -524,7 +522,7 @@ export default function DossieRodaComMola() {
 
         {Object.values(VIDEOS).some(Boolean) && (
           <div className="rgrp">
-            <h4>Os vídeos</h4>
+            <h4 aria-level={3}>Os vídeos</h4>
             {[
               [VIDEOS.geral20, 'Raio, cilindro e roda com mola, degrau de 0,20 m'],
               [VIDEOS.lateral20, 'A roda com mola de perto, degrau de 0,20 m'],
@@ -542,7 +540,7 @@ export default function DossieRodaComMola() {
         )}
 
         <div className="rgrp">
-          <h4>As entradas relacionadas</h4>
+          <h4 aria-level={3}>As entradas relacionadas</h4>
           <a href={raioHref}>
             <span className="rd">O raio não vê a parede — o teste do shapecast</span>
             <span className="rk">→ nesta frente</span>

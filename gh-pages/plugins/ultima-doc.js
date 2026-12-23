@@ -94,7 +94,24 @@ export default function ultimaDoc(context) {
       candidatos.sort(
         (a, b) => b.publicadoEm - a.publicadoEm || b.posicao - a.posicao,
       );
-      return candidatos[0];
+
+      // As sprints, da mais nova para a mais antiga, para a lista da home.
+      const pasta = path.join(docsDir, 'roadmaps');
+      const sprints = fs
+        .readdirSync(pasta)
+        .filter((f) => /^semana-.*\.mdx?$/.test(f))
+        .sort()
+        .reverse()
+        .map((f) => {
+          const fm = frontmatter(fs.readFileSync(path.join(pasta, f), 'utf8'));
+          const [periodo, ...tema] = (fm.sidebar_label || fm.title).split(' · ');
+          return {
+            permalink: `/docs/roadmaps/${f.replace(/\.mdx?$/, '')}`,
+            periodo,
+            tema: tema.join(' · '),
+          };
+        });
+      return {...candidatos[0], sprints};
     },
 
     async contentLoaded({content, actions}) {

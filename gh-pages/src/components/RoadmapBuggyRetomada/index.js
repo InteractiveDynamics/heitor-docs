@@ -37,16 +37,16 @@ export default function RoadmapBuggyRetomada() {
           <a href={molaHref}>carro com mola</a> por baixo. O que muda é a regra:
           o modelo fica escolhido até <b>quinta</b>, nem que seja provisório.
         </p>
-
-        <div className="callout amber" style={{marginTop: 22}}>
-          <span className="lbl">◈ o registro honesto</span>
-          Meu último commit é de <b>10/nov</b>. O roadmap de 9–16/nov não saiu,
-          nem o de 30/nov–8/dez que eu tinha anotado no segundo cérebro: não há
-          modelo escolhido, nem buggy no Godot, nem medição. Foram quatro
-          semanas paradas. O que já existe continua de pé: a roda entra 1,6 cm
-          no degrau e pula a 1,2 m/s, contra 20 cm e 12 m/s do raio.
-        </div>
       </header>
+
+      <div className="callout amber" style={{marginTop: 22}}>
+        <span className="lbl">◈ o registro honesto</span>
+        Meu último commit é de <b>10/nov</b>. O roadmap de 9–16/nov não saiu,
+        nem o de 30/nov–8/dez que eu tinha anotado no segundo cérebro: não há
+        modelo escolhido, nem buggy no Godot, nem medição. Foram quatro
+        semanas paradas. O que já existe continua de pé: a roda entra 1,6 cm
+        no degrau e pula a 1,2 m/s, contra 20 cm e 12 m/s do raio.
+      </div>
 
       {/* 01 · a regra de corte */}
       <section className="rm-sec">

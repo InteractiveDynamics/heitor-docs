@@ -68,26 +68,6 @@ export default function DossieRaioCilindro() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 14 out
-        </span>
-        <span>
-          modo · <b>medição</b>
-        </span>
-        <span>
-          testadores · <b>raio · esfera · cilindro</b>
-        </span>
-        <span>
-          código · <b>gdjolt/</b>
-        </span>
-        <span>
-          estado · <b>diagnóstico confirmado</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Multicorpo de verdade · a colisão da roda</div>
@@ -104,22 +84,40 @@ export default function DossieRaioCilindro() {
           roda como <b>corpo com colisor de verdade</b>, presa por junta e mola.
           Esta entrada mede o primeiro e compara com o segundo.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>O resultado em uma linha:</b> no degrau de 0,20 m, a roda com raio
-          entra <b>20 cm</b> no degrau e pula a <b>12,8 m/s</b>. Com o
-          cilindro, entra <b>2,4 cm</b> e pula a <b>2,4 m/s</b>, perto da roda
-          de verdade do rocker (1,3 cm e 1,2 m/s). E o cilindro passa a parar
-          no mesmo limite real do rocker: sobe 0,30 m, não sobe 0,40 m.
-        </div>
-
-        <div className="hero-meta">
+        <div className="telemetry-strip">
           <span>
-            os vídeos que levantaram a questão ·{' '}
-            <a href={bogieHref}>Seis rodas, uma vez e meia o raio</a>
+            <span className="dot" />
+            sessão · 14 out
+          </span>
+          <span>
+            modo · <b>medição</b>
+          </span>
+          <span>
+            testadores · <b>raio · esfera · cilindro</b>
+          </span>
+          <span>
+            código · <b>gdjolt/</b>
+          </span>
+          <span>
+            estado · <b>diagnóstico confirmado</b>
           </span>
         </div>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>O resultado em uma linha:</b> no degrau de 0,20 m, a roda com raio
+        entra <b>20 cm</b> no degrau e pula a <b>12,8 m/s</b>. Com o
+        cilindro, entra <b>2,4 cm</b> e pula a <b>2,4 m/s</b>, perto da roda
+        de verdade do rocker (1,3 cm e 1,2 m/s). E o cilindro passa a parar
+        no mesmo limite real do rocker: sobe 0,30 m, não sobe 0,40 m.
+      </div>
+
+      <div className="hero-meta">
+        <span>
+          os vídeos que levantaram a questão ·{' '}
+          <a href={bogieHref}>Seis rodas, uma vez e meia o raio</a>
+        </span>
+      </div>
 
       {/* 01 · os três testadores */}
       <section>
@@ -190,7 +188,7 @@ constraint->SetVehicleCollisionTester(new VehicleCollisionTesterCastCylinder(Lay
         </p>
         <div className="duo">
           <div className="facet">
-            <h4>Penetração</h4>
+            <h4 aria-level={3}>Penetração</h4>
             <p>
               Vista de lado, a roda é um círculo de 0,30 m e o degrau é um
               retângulo. A penetração é o <b>quanto o círculo invade o
@@ -199,7 +197,7 @@ constraint->SetVehicleCollisionTester(new VehicleCollisionTesterCastCylinder(Lay
             </p>
           </div>
           <div className="facet">
-            <h4>Pulo</h4>
+            <h4 aria-level={3}>Pulo</h4>
             <p>
               A <b>maior velocidade vertical</b> da roda dianteira. É o salto
               que aparece no vídeo: a roda que estava dentro do degrau é
@@ -414,7 +412,7 @@ constraint->SetVehicleCollisionTester(new VehicleCollisionTesterCastCylinder(Lay
         </div>
         <div className="tl">
           <div className="tl-stop">
-            <h4>Roda de verdade com mola</h4>
+            <h4 aria-level={3}>Roda de verdade com mola</h4>
             <p>
               O cilindro é a correção barata, de uma linha. A abordagem que o
               professor prefere — a roda como corpo com colisor — já existe no
@@ -424,7 +422,7 @@ constraint->SetVehicleCollisionTester(new VehicleCollisionTesterCastCylinder(Lay
             </p>
           </div>
           <div className="tl-stop">
-            <h4>Um veículo off-road de verdade</h4>
+            <h4 aria-level={3}>Um veículo off-road de verdade</h4>
             <p>
               Depois da suspensão, trocar a caixa por um modelo 3D de um
               veículo off-road (Baja, jipe ou buggy).
@@ -441,7 +439,7 @@ constraint->SetVehicleCollisionTester(new VehicleCollisionTesterCastCylinder(Lay
         </div>
 
         <div className="rgrp">
-          <h4>O código desta entrada</h4>
+          <h4 aria-level={3}>O código desta entrada</h4>
           <a
             href="https://github.com/jrouwe/JoltPhysics/blob/master/Jolt/Physics/Vehicle/VehicleCollisionTester.h"
             target="_blank"
@@ -463,7 +461,7 @@ constraint->SetVehicleCollisionTester(new VehicleCollisionTesterCastCylinder(Lay
         </div>
 
         <div className="rgrp">
-          <h4>Os vídeos</h4>
+          <h4 aria-level={3}>Os vídeos</h4>
           <a href={`https://youtu.be/${VIDEOS.geral40}`} target="_blank" rel="noopener noreferrer">
             <span className="rd">Raio contra cilindro, degrau de 0,40 m</span>
             <span className="rk">↗ youtube</span>
@@ -483,7 +481,7 @@ constraint->SetVehicleCollisionTester(new VehicleCollisionTesterCastCylinder(Lay
         </div>
 
         <div className="rgrp">
-          <h4>As entradas relacionadas</h4>
+          <h4 aria-level={3}>As entradas relacionadas</h4>
           <a href={bogieHref}>
             <span className="rd">
               Seis rodas, uma vez e meia o raio — os vídeos que levantaram a

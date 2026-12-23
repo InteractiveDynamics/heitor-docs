@@ -230,3 +230,31 @@ python3 tools/degrau_quasiestatico.py
 
 Gravidade no Godot: a propriedade `gravity` dos nós `JoltCar`, `JoltRocker` e
 `JoltVehicle` (afundamento parado do carro: 10,9 cm em 9,81 e 1,8 cm em 1,62).
+
+## Um rover num chão que afunda (`DossiePragyan` → `docs/multicorpo/pragyan.mdx`)
+
+Sem HTML de origem: escrito direto no componente. Modelo do Pragyan (OmniLRS, BSD
+3-Clause) preparado por `gdjolt/tools/prep_rover.py`. De `gdjolt/`, com
+`--substeps=8` e de novo com `--substeps=16`:
+
+```bash
+./tools/build_probe.sh rover_probe
+./build/tools/rover_probe celula                 # e com --cell=0.005
+./build/tools/rover_probe parado                 # e com --gravity=9.81, --no-diff
+./build/tools/rover_probe rampa --faixa=0,20,5   # e 16,19,1; na Terra, 12,15,1
+./build/tools/rover_probe degrau                 # e com --gravity=9.81
+godot --headless --path demo --fixed-fps 60 --script ensaio_rampa.gd -- 22 0.2 8 1.62
+godot --headless --path demo --fixed-fps 60 --script verify_rover.gd   # campo de pedras
+```
+
+Os vídeos do componente são trechos de 16 a 18 s (1280 px) das gravações de `lua.tscn`.
+
+## Do carro ao rover, na Lua (`RoadmapRoverLunar` → `docs/roadmaps/semana-2026-12-16.mdx`)
+
+Sem roadmap de origem: registro escrito em 23/dez, depois da semana feita.
+
+## Cena 3D do site (`src/cena/`)
+
+`malha.json` é a malha do rover de `gdjolt/demo/rover/`, com posições em int16
+(× 0,8 / 32767 m) e normais em int8, em base64. A licença vai publicada em
+`static/rover/LICENCA.txt`.

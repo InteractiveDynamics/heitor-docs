@@ -51,22 +51,22 @@ export default function RoadmapOrcamentoFisica() {
           antes da sprint começar. O que a semana faz agora é ir <b>além</b> do
           limite que a resposta revelou.
         </p>
-
-        <div className="callout amber" style={{marginTop: 22}}>
-          <span className="lbl">◈ atualização de 10/set · a faixa B foi antecipada</span>
-          A reunião de 8/set foi cancelada e não será remarcada. Sem motivo para
-          segurar trabalho esperando por ela, a <b>faixa B foi executada nos dias
-          9 e 10</b>, antes da sprint começar — e está publicada em{' '}
-          <a href={rockerHref}>Sete corpos, seis juntas</a>.
-          <br />
-          <br />
-          <b>A pergunta do título está respondida:</b> a plataforma articulada
-          existe, mantém o chassi a <b>0,00°</b> onde o modelo de um corpo só
-          inclina <b>4,34°</b>, e custa <b>4 %</b> do orçamento de um quadro.
-          Boa parte da faixa A veio junto, de brinde. O que sobra para a sprint
-          está reorganizado abaixo.
-        </div>
       </header>
+
+      <div className="callout amber" style={{marginTop: 22}}>
+        <span className="lbl">◈ atualização de 10/set · a faixa B foi antecipada</span>
+        A reunião de 8/set foi cancelada e não será remarcada. Sem motivo para
+        segurar trabalho esperando por ela, a <b>faixa B foi executada nos dias
+        9 e 10</b>, antes da sprint começar — e está publicada em{' '}
+        <a href={rockerHref}>Sete corpos, seis juntas</a>.
+        <br />
+        <br />
+        <b>A pergunta do título está respondida:</b> a plataforma articulada
+        existe, mantém o chassi a <b>0,00°</b> onde o modelo de um corpo só
+        inclina <b>4,34°</b>, e custa <b>4 %</b> do orçamento de um quadro.
+        Boa parte da faixa A veio junto, de brinde. O que sobra para a sprint
+        está reorganizado abaixo.
+      </div>
 
       {/* 01 · entregável-âncora */}
       <section className="rm-sec">

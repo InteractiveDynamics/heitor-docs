@@ -16,26 +16,6 @@ import configsRoda from './img/configs_da_roda.png';
 export default function DossieGodot() {
   return (
     <div className="dossie">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sandbox · operacional
-        </span>
-        <span>
-          engine · <b>Godot 4.7</b>
-        </span>
-        <span>
-          física · <b>Jolt / raycast vehicle</b>
-        </span>
-        <span>
-          modelo · <b>Kenney · hatchback-sports.glb</b>
-        </span>
-        <span>
-          frente · <b>PIBIC · Notas</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Dossiê de dinâmica veicular</div>
@@ -52,41 +32,59 @@ export default function DossieGodot() {
           sobre torque, suspensão, aderência e transferência de carga antes de
           partir pro modelo rigoroso.
         </p>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>Raiz da cena</dt>
-            <dd>VehicleBody3D</dd>
-          </div>
-          <div>
-            <dt>Rodas</dt>
-            <dd>4 × VehicleWheel3D</dd>
-          </div>
-          <div>
-            <dt>Tração</dt>
-            <dd>Traseira (2 rodas)</dd>
-          </div>
-          <div>
-            <dt>Direção</dt>
-            <dd>Dianteira (2 rodas)</dd>
-          </div>
-          <div>
-            <dt>Massa do corpo</dt>
-            <dd>40 (padrão)</dd>
-          </div>
-        </dl>
-
-        <figure className="shot">
-          <img
-            src={carOnWorld}
-            alt="O carro hatchback renderizado sobre o chão do world.tscn no Godot, com iluminação e ambiente."
-          />
-          <figcaption>
-            O resultado rodando: o carro instanciado sobre o mundo, com chão, sol
-            e ambiente — o ponto de chegada deste dossiê.
-          </figcaption>
-        </figure>
+        <div className="telemetry-strip">
+          <span>
+            <span className="dot" />
+            sandbox · operacional
+          </span>
+          <span>
+            engine · <b>Godot 4.7</b>
+          </span>
+          <span>
+            física · <b>Jolt / raycast vehicle</b>
+          </span>
+          <span>
+            modelo · <b>Kenney · hatchback-sports.glb</b>
+          </span>
+          <span>
+            frente · <b>PIBIC · Notas</b>
+          </span>
+        </div>
       </header>
+
+      <dl className="hero-meta">
+        <div>
+          <dt>Raiz da cena</dt>
+          <dd>VehicleBody3D</dd>
+        </div>
+        <div>
+          <dt>Rodas</dt>
+          <dd>4 × VehicleWheel3D</dd>
+        </div>
+        <div>
+          <dt>Tração</dt>
+          <dd>Traseira (2 rodas)</dd>
+        </div>
+        <div>
+          <dt>Direção</dt>
+          <dd>Dianteira (2 rodas)</dd>
+        </div>
+        <div>
+          <dt>Massa do corpo</dt>
+          <dd>40 (padrão)</dd>
+        </div>
+      </dl>
+
+      <figure className="shot">
+        <img
+          src={carOnWorld}
+          alt="O carro hatchback renderizado sobre o chão do world.tscn no Godot, com iluminação e ambiente."
+        />
+        <figcaption>
+          O resultado rodando: o carro instanciado sobre o mundo, com chão, sol
+          e ambiente — o ponto de chegada deste dossiê.
+        </figcaption>
+      </figure>
 
       {/* 1 · ARQUITETURA */}
       <section className="block" id="arquitetura">
@@ -229,7 +227,7 @@ export default function DossieGodot() {
 
         <div className="steps">
           <div className="step">
-            <h4>Importar o modelo em glTF (GLB)</h4>
+            <h4 aria-level={3}>Importar o modelo em glTF (GLB)</h4>
             <p>
               O Kenney Car Kit traz FBX, OBJ e GLB. Usei o <code>.glb</code> — é
               o glTF binário, com malha, materiais e texturas num arquivo só. É o
@@ -242,7 +240,7 @@ export default function DossieGodot() {
             </div>
           </div>
           <div className="step">
-            <h4>Ajustar o CollisionShape3D do chassi</h4>
+            <h4 aria-level={3}>Ajustar o CollisionShape3D do chassi</h4>
             <p>
               Um <code>BoxShape3D</code> com <code>Size (1, 0.5, 2)</code>{' '}
               cobrindo a carroceria. É essa caixa que a física usa — o modelo
@@ -254,7 +252,7 @@ export default function DossieGodot() {
             </div>
           </div>
           <div className="step">
-            <h4>Extrair as rodas do modelo</h4>
+            <h4 aria-level={3}>Extrair as rodas do modelo</h4>
             <p>
               O <code>hatchback-sports</code> já vinha com as 4 rodas modeladas
               dentro. Com <code>Editable Children</code>, copiei cada malha de
@@ -267,7 +265,7 @@ export default function DossieGodot() {
             </div>
           </div>
           <div className="step">
-            <h4>Posicionar as rodas — e a conta da escala</h4>
+            <h4 aria-level={3}>Posicionar as rodas — e a conta da escala</h4>
             <p>
               As posições locais das rodas <code>(±0.3, 0.3, ±0.81)</code> só
               valiam porque o modelo estava em <code>(0,0,0)</code>. Como o{' '}
@@ -280,7 +278,7 @@ export default function DossieGodot() {
             </div>
           </div>
           <div className="step">
-            <h4>Fechar o mundo: chão, luz e câmera</h4>
+            <h4 aria-level={3}>Fechar o mundo: chão, luz e câmera</h4>
             <p>
               Um <code>StaticBody3D</code> largo e fino como chão, uma{' '}
               <code>DirectionalLight3D</code> como sol e uma <code>Camera3D</code>{' '}
@@ -414,7 +412,7 @@ export default function DossieGodot() {
 
         <div className="param">
           <div className="param-top">
-            <h4>Papéis da roda</h4>
+            <h4 aria-level={3}>Papéis da roda</h4>
             <span className="param-code">
               use_as_traction · use_as_steering
             </span>
@@ -473,7 +471,7 @@ export default function DossieGodot() {
 
         <div className="ctrl-grid">
           <div className="ctrl">
-            <h4>engine_force</h4>
+            <h4 aria-level={3}>engine_force</h4>
             <p>
               O torque que as rodas de tração aplicam contra o chão pra empurrar
               o carro. Não é um valor em Newtons reais — é um botão de sensação.
@@ -482,7 +480,7 @@ export default function DossieGodot() {
             </p>
           </div>
           <div className="ctrl">
-            <h4>brake</h4>
+            <h4 aria-level={3}>brake</h4>
             <p>
               A força de frenagem. Só age com as rodas em contato com o chão.
               Depende da massa: pra massa 1000, a doc sugere 25–30 pra freada
@@ -490,7 +488,7 @@ export default function DossieGodot() {
             </p>
           </div>
           <div className="ctrl">
-            <h4>steering</h4>
+            <h4 aria-level={3}>steering</h4>
             <p>
               O ângulo de esterço, em radianos no código (graus no Inspector).
               Suavizado com <code>move_toward</code> pra virar como um carro de
@@ -524,7 +522,7 @@ export default function DossieGodot() {
 
         <div className="physics">
           <div>
-            <h4>Transferência de carga</h4>
+            <h4 aria-level={3}>Transferência de carga</h4>
             <p>
               Numa curva, a inércia atua no centro de gravidade (CG) puxando o
               carro pra fora. Isso transfere peso da roda de dentro pra roda de
@@ -646,7 +644,7 @@ export default function DossieGodot() {
 
         <div className="ctrl-grid">
           <div className="ctrl">
-            <h4>Main Scene</h4>
+            <h4 aria-level={3}>Main Scene</h4>
             <p>
               Em{' '}
               <code>
@@ -657,7 +655,7 @@ export default function DossieGodot() {
             </p>
           </div>
           <div className="ctrl">
-            <h4>Executável</h4>
+            <h4 aria-level={3}>Executável</h4>
             <p>
               Em <code>Project → Export</code>, com o preset Linux/X11 e os
               export templates instalados, gero um binário que roda com
@@ -675,7 +673,7 @@ function Param({nome, code, usado, desc, menor, maior, menorLabel = 'Menor', mai
   return (
     <div className="param">
       <div className="param-top">
-        <h4>{nome}</h4>
+        <h4 aria-level={3}>{nome}</h4>
         <span className="param-code">{code}</span>
         <span className="param-used">
           usado · <b>{usado}</b>
@@ -709,12 +707,12 @@ function Bug({sintoma, sintomaP, causa, causaP}) {
     <div className="bug">
       <div className="symptom">
         <div className="lab">Sintoma</div>
-        <h4>{sintoma}</h4>
+        <h4 aria-level={3}>{sintoma}</h4>
         <p>{sintomaP}</p>
       </div>
       <div className="cause">
         <div className="lab">Causa</div>
-        <h4>{causa}</h4>
+        <h4 aria-level={3}>{causa}</h4>
         <p>{causaP}</p>
       </div>
     </div>

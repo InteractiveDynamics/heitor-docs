@@ -114,26 +114,6 @@ export default function DossieLua() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 21 dez
-        </span>
-        <span>
-          modo · <b>física antes do rover</b>
-        </span>
-        <span>
-          gravidade · <b>1,62 m/s²</b>
-        </span>
-        <span>
-          código · <b>vehicle_probe · degrau_quasiestatico.py</b>
-        </span>
-        <span>
-          estado · <b>medido e validado</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Multicorpo de verdade · o simulador vai para a Lua</div>
@@ -149,23 +129,41 @@ export default function DossieLua() {
           limite</b>, a medida de <b>patinação</b> e uma <b>conta de papel</b>{' '}
           para conferir se o banco está certo.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>O resultado em uma linha:</b> com o motor de sempre, que é forte
-          demais, a Lua não muda quem sobe o quê com μ = 1. Mas o carro
-          inclina quase o dobro e as rodas patinam 4 a 5 vezes mais. Com um
-          motor de verdade, a gravidade passa a decidir: o motor de 550 N·m
-          que na Terra sobe 0,25 m sobe 0,50 m na Lua. E a conta de papel
-          bate com o banco a 1 cm com atrito baixo. Com atrito alto, o banco
-          sobe alguns centímetros a mais, e isso ainda está em aberto.
-        </div>
-
-        <div className="hero-meta">
+        <div className="telemetry-strip">
           <span>
-            a entrada anterior · <a href={buggyHref}>Um buggy de verdade</a>
+            <span className="dot" />
+            sessão · 21 dez
+          </span>
+          <span>
+            modo · <b>física antes do rover</b>
+          </span>
+          <span>
+            gravidade · <b>1,62 m/s²</b>
+          </span>
+          <span>
+            código · <b>vehicle_probe · degrau_quasiestatico.py</b>
+          </span>
+          <span>
+            estado · <b>medido e validado</b>
           </span>
         </div>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>O resultado em uma linha:</b> com o motor de sempre, que é forte
+        demais, a Lua não muda quem sobe o quê com μ = 1. Mas o carro
+        inclina quase o dobro e as rodas patinam 4 a 5 vezes mais. Com um
+        motor de verdade, a gravidade passa a decidir: o motor de 550 N·m
+        que na Terra sobe 0,25 m sobe 0,50 m na Lua. E a conta de papel
+        bate com o banco a 1 cm com atrito baixo. Com atrito alto, o banco
+        sobe alguns centímetros a mais, e isso ainda está em aberto.
+      </div>
+
+      <div className="hero-meta">
+        <span>
+          a entrada anterior · <a href={buggyHref}>Um buggy de verdade</a>
+        </span>
+      </div>
 
       {/* 01 · gravidade */}
       <section>
@@ -396,7 +394,7 @@ export default function DossieLua() {
           <h2>Fontes</h2>
         </div>
         <div className="rgrp">
-          <h4>O carro lunar da Apollo</h4>
+          <h4 aria-level={3}>O carro lunar da Apollo</h4>
           <a href={NSSDC_URL} target="_blank" rel="noopener noreferrer">
             <span className="rd">
               NASA NSSDC · The Apollo Lunar Roving Vehicle (massa, rodas, motor de 0,25 hp e redução 80:1)

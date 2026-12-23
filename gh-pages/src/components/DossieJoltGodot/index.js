@@ -25,26 +25,6 @@ export default function DossieJoltGodot() {
 
   return (
     <div className="dossie tecnica mcorpo jgodot">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          dias · 10 a 12 ago
-        </span>
-        <span>
-          engine · <b>Godot 4.6.3 · Jolt</b>
-        </span>
-        <span>
-          sample-âncora · <b>Tank Controller</b>
-        </span>
-        <span>
-          fonte · <b>headers do Jolt</b>
-        </span>
-        <span>
-          escopo · <b>medir o limite</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Execução · pontos 1 e 2 da reunião de 10/08</div>
@@ -61,36 +41,54 @@ export default function DossieJoltGodot() {
           da semana — e a confirmação, na prática, de onde o caminho pelo nó
           pronto termina.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>Em resumo:</b> o Jolt tem uma peça chamada{' '}
-          <code>VehicleConstraint</code> que resolve suspensão, contato e atrito
-          de roda dentro do solver. O Godot tem um nó chamado{' '}
-          <code>VehicleBody3D</code> que <b>não é</b> essa peça — é uma
-          reimplementação própria, com nome parecido. E as juntas primitivas que
-          sobram (<code>SliderJoint3D</code>) perdem a mola quando rodam sobre
-          Jolt. Ou seja: pela via dos nós prontos, <b>não dá</b>.
+        <div className="telemetry-strip">
+          <span>
+            <span className="dot" />
+            dias · 10 a 12 ago
+          </span>
+          <span>
+            engine · <b>Godot 4.6.3 · Jolt</b>
+          </span>
+          <span>
+            sample-âncora · <b>Tank Controller</b>
+          </span>
+          <span>
+            fonte · <b>headers do Jolt</b>
+          </span>
+          <span>
+            escopo · <b>medir o limite</b>
+          </span>
         </div>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>Sample-âncora</dt>
-            <dd>Tank Controller Demo (JoltPhysics.js)</dd>
-          </div>
-          <div>
-            <dt>Método</dt>
-            <dd>Fonte primária: headers e issues</dd>
-          </div>
-          <div>
-            <dt>Achado central</dt>
-            <dd>VehicleBody3D ≠ VehicleConstraint</dd>
-          </div>
-          <div>
-            <dt>Regra de ouro</dt>
-            <dd>Junta conecta irmãos, nunca pai-filho</dd>
-          </div>
-        </dl>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>Em resumo:</b> o Jolt tem uma peça chamada{' '}
+        <code>VehicleConstraint</code> que resolve suspensão, contato e atrito
+        de roda dentro do solver. O Godot tem um nó chamado{' '}
+        <code>VehicleBody3D</code> que <b>não é</b> essa peça — é uma
+        reimplementação própria, com nome parecido. E as juntas primitivas que
+        sobram (<code>SliderJoint3D</code>) perdem a mola quando rodam sobre
+        Jolt. Ou seja: pela via dos nós prontos, <b>não dá</b>.
+      </div>
+
+      <dl className="hero-meta">
+        <div>
+          <dt>Sample-âncora</dt>
+          <dd>Tank Controller Demo (JoltPhysics.js)</dd>
+        </div>
+        <div>
+          <dt>Método</dt>
+          <dd>Fonte primária: headers e issues</dd>
+        </div>
+        <div>
+          <dt>Achado central</dt>
+          <dd>VehicleBody3D ≠ VehicleConstraint</dd>
+        </div>
+        <div>
+          <dt>Regra de ouro</dt>
+          <dd>Junta conecta irmãos, nunca pai-filho</dd>
+        </div>
+      </dl>
 
       {/* 00 · os três dias */}
       <section className="block">
@@ -114,7 +112,7 @@ export default function DossieJoltGodot() {
               seg · 10 ago
             </div>
             <div className="tl-what">
-              <h4>Rodar o sample do Jolt</h4>
+              <h4 aria-level={3}>Rodar o sample do Jolt</h4>
               <p>
                 Demo web do JoltPhysics.js, categoria Constraints e o{' '}
                 <b>Tank Controller</b> dirigido na mão. Bloco 01.
@@ -127,7 +125,7 @@ export default function DossieJoltGodot() {
               ter · 11 ago
             </div>
             <div className="tl-what">
-              <h4>Comparativo formal Jolt × Godot</h4>
+              <h4 aria-level={3}>Comparativo formal Jolt × Godot</h4>
               <p>
                 Anatomia do tanque lida nos headers, a distinção{' '}
                 <code>VehicleBody3D</code> × <code>VehicleConstraint</code> e a
@@ -141,7 +139,7 @@ export default function DossieJoltGodot() {
               qua · 12 ago
             </div>
             <div className="tl-what">
-              <h4>Replicar no Godot com <code>Joint3D</code></h4>
+              <h4 aria-level={3}>Replicar no Godot com <code>Joint3D</code></h4>
               <p>
                 Chassi + suspensão por <code>SliderJoint3D</code>, dois achados
                 duros e o teste que bate seco. Bloco 06.
@@ -154,7 +152,7 @@ export default function DossieJoltGodot() {
               a partir de 13 ago
             </div>
             <div className="tl-what">
-              <h4>Faixa B · a ponte C++</h4>
+              <h4 aria-level={3}>Faixa B · a ponte C++</h4>
               <p>
                 Ponto 3: ler a doc do <b>GDExtension</b> (conceito, não construir
                 extensão de produção). Ponto 4: espelhar o <b>GDChrono</b> do
@@ -199,7 +197,7 @@ export default function DossieJoltGodot() {
         <div className="duo" style={{marginTop: 26}}>
           <div className="facet">
             <div className="tag">dúvida 1 · esclarecida</div>
-            <h4>Por que ele gira no próprio eixo?</h4>
+            <h4 aria-level={3}>Por que ele gira no próprio eixo?</h4>
             <p>
               É <b>direção diferencial</b> (<em>skid-steering</em>): cada esteira
               recebe uma velocidade diferente — uma pra frente, a outra pra trás
@@ -211,7 +209,7 @@ export default function DossieJoltGodot() {
           </div>
           <div className="facet amber">
             <div className="tag">dúvida 2 · esclarecida</div>
-            <h4>Por que a física parece tão mais estável?</h4>
+            <h4 aria-level={3}>Por que a física parece tão mais estável?</h4>
             <p>
               O solver do Jolt resolve <b>todas</b> as constraints e contatos{' '}
               <b>simultaneamente e de forma implícita</b>, a cada passo. Meu{' '}
@@ -505,7 +503,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
 
         <div className="steps">
           <div className="step">
-            <h4>É anterior ao Jolt no engine</h4>
+            <h4 aria-level={3}>É anterior ao Jolt no engine</h4>
             <p>
               O <code>VehicleBody3D</code> existe desde antes de o Jolt ser opção
               no Godot, baseado no sistema clássico de veículo por raycast. Ele
@@ -515,7 +513,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
             </p>
           </div>
           <div className="step">
-            <h4>O comportamento diverge entre backends</h4>
+            <h4 aria-level={3}>O comportamento diverge entre backends</h4>
             <p>
               O guia de migração do Godot 4.6 confirma: suspensão, atrito de pneu
               e trem de força produzem <b>resultados diferentes</b> no
@@ -528,7 +526,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
             </p>
           </div>
           <div className="step">
-            <h4>A prova mais forte: alguém está pedindo</h4>
+            <h4 aria-level={3}>A prova mais forte: alguém está pedindo</h4>
             <p>
               Existe uma <em>proposal</em> aberta e recente nos{' '}
               <code>godot-proposals</code> pedindo exatamente{' '}
@@ -575,21 +573,21 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
 
         <div className="steps">
           <div className="step">
-            <h4>Motor</h4>
+            <h4 aria-level={3}>Motor</h4>
             <p>
               A curva de <b>torque × RPM</b> — quanta força o conjunto tem
               disponível em cada regime.
             </p>
           </div>
           <div className="step">
-            <h4>Câmbio</h4>
+            <h4 aria-level={3}>Câmbio</h4>
             <p>
               As <b>relações de marcha</b>: como o torque do motor é convertido
               antes de chegar às rodas.
             </p>
           </div>
           <div className="step">
-            <h4>Diferencial</h4>
+            <h4 aria-level={3}>Diferencial</h4>
             <p>
               Como o torque <b>se divide</b> entre as rodas — a peça que existe no
               controlador de carro e não no de tanque.
@@ -600,7 +598,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
         <div className="duo" style={{marginTop: 26}}>
           <div className="facet">
             <div className="tag">carro</div>
-            <h4>WheeledVehicleController</h4>
+            <h4 aria-level={3}>WheeledVehicleController</h4>
             <p>
               Diferencial de verdade mais direção por <b>ângulo de roda</b>{' '}
               (Ackermann). É o modelo que o <code>VehicleBody3D</code> do Godot
@@ -609,7 +607,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
           </div>
           <div className="facet amber">
             <div className="tag">tanque</div>
-            <h4>TrackedVehicleController</h4>
+            <h4 aria-level={3}>TrackedVehicleController</h4>
             <p>
               Sem diferencial e sem roda que gira: a velocidade de cada esteira
               vem <b>direto do input L/R</b>. É o modelo que o rover
@@ -971,7 +969,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
 
         <div className="steps">
           <div className="step">
-            <h4>Lacuna de API</h4>
+            <h4 aria-level={3}>Lacuna de API</h4>
             <p>
               O <code>VehicleConstraint</code> do Jolt não tem equivalente em{' '}
               <code>Joint3D</code>, e o <code>VehicleBody3D</code> do Godot{' '}
@@ -980,7 +978,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
             </p>
           </div>
           <div className="step">
-            <h4>Lacuna de suporte no backend Jolt</h4>
+            <h4 aria-level={3}>Lacuna de suporte no backend Jolt</h4>
             <p>
               Mesmo as juntas primitivas que existem perdem funcionalidade quando
               rodam sobre Jolt: o <code>SliderJoint3D</code> fica sem mola.{' '}
@@ -988,7 +986,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
             </p>
           </div>
           <div className="step">
-            <h4>Gotcha de implementação</h4>
+            <h4 aria-level={3}>Gotcha de implementação</h4>
             <p>
               <code>RigidBody3D</code> aninhado em outro <code>RigidBody3D</code>{' '}
               móvel é estruturalmente não confiável no Godot.
@@ -1003,7 +1001,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
         <div className="duo" style={{marginTop: 26}}>
           <div className="facet amber">
             <div className="tag">em aberto</div>
-            <h4>Esquema de direção do rover</h4>
+            <h4 aria-level={3}>Esquema de direção do rover</h4>
             <p>
               Skid-steer como o tanque, ou Ackermann como o carro? É decisão do
               professor e ainda não foi definida — e ela muda qual dos dois
@@ -1012,7 +1010,7 @@ VehicleDifferential.h      // divisão de torque (usado no controlador de carro)
           </div>
           <div className="facet">
             <div className="tag">opcional</div>
-            <h4>As outras três rodas</h4>
+            <h4 aria-level={3}>As outras três rodas</h4>
             <p>
               Montar o resto do veículo físico é opcional a partir daqui: o achado
               central já está confirmado e documentado. Só faz sentido se eu

@@ -1,342 +1,221 @@
 /**
- * Home — "regolito e folha dourada".
- * Usa os tokens globais (--cyan = dourado, --surface, --mono...) de custom.css.
- * A peça marcante é o desenho do rocker-bogie no hero; o resto fica quieto.
+ * Home. A cena 3D (Palco) fica fixa atrás; aqui só há a coluna de texto, à
+ * esquerda no desktop e embaixo no celular. Cada seção é uma parada da câmera.
  */
-
 .wrap {
-  max-width: 1080px;
+  width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--margem);
+}
+.col {
+  max-width: 33rem;
+}
+.secao {
+  display: flex;
+  align-items: center;
+  padding: 96px 0;
+}
+.hero {
+  min-height: calc(100svh - var(--ifm-navbar-height));
+  padding: 40px 0 64px;
+}
+.indice {
+  min-height: 100svh;
+}
+.frente {
+  min-height: 88svh;
+}
+.sprints {
+  min-height: 110svh;
+}
+.sprints .col {
+  max-width: 36rem;
+}
+.fecho {
+  height: 85svh;
 }
 
-/* ---------- hero: texto à esquerda, desenho à direita ---------- */
-.hero {
-  padding: 72px 0 64px;
-  border-bottom: 1px solid var(--line-soft);
-}
-.heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
-}
-.heroText {
-  min-width: 0;
-}
-.eyebrow {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 0.95rem;
+.sobre {
   color: var(--cyan);
-  margin-bottom: 18px;
+  font: 500 1.05rem var(--font-display);
+  margin: 0 0 16px;
 }
-.title {
-  font-family: var(--font-display);
+.hero h1 {
+  font-size: clamp(2.6rem, 5.6vw, 4.7rem);
   font-weight: 700;
-  font-size: clamp(2.4rem, 5.2vw, 3.9rem);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-  margin: 0 0 22px;
-  color: var(--ink);
-}
-.title .accent {
-  color: var(--cyan);
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+  margin: 0 0 24px;
+  text-wrap: balance;
 }
 .lede {
   font-size: 1.1rem;
   color: var(--ink-mid);
-  max-width: 60ch;
-  line-height: 1.62;
   margin: 0;
 }
-.lede strong {
+.lede strong,
+.col b {
   color: var(--ink);
   font-weight: 600;
 }
+.col h2 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+.col h2 + p {
+  font-size: 1.12rem;
+  color: var(--ink-mid);
+  margin: 18px 0 0;
+}
+.indice h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-mid);
+  margin: 28px 0 10px;
+}
 
-.actions {
+/* ---------- botões ---------- */
+.acoes {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 30px;
-}
-.btnPrimary,
-.btnGhost {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 500;
-  padding: 11px 18px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-.btnPrimary {
-  background: var(--cyan);
-  color: var(--bg-2);
-  font-weight: 600;
-  border-color: var(--cyan);
-}
-.btnPrimary:hover {
-  background: var(--ifm-color-primary-lightest);
-  border-color: var(--ifm-color-primary-lightest);
-  color: var(--bg-2);
-  text-decoration: none;
-}
-.btnGhost {
-  background: transparent;
-  color: var(--ink);
-}
-.btnGhost:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
-  text-decoration: none;
-}
-
-/* ---------- faixa de telemetria: vira ficha técnica embaixo dos botões ---------- */
-.telemetry {
-  margin-top: 30px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--line);
-}
-.telemetry .inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
   align-items: center;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  color: var(--ink-dim);
+  margin-top: 28px;
 }
-.telemetry b {
-  color: var(--ink);
-  font-weight: 500;
-}
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--green);
-  display: inline-block;
-  margin-right: 8px;
-  vertical-align: 1px;
-}
-
-/* ---------- o desenho ---------- */
-.drawing {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.ground {
-  fill: none;
-  stroke: var(--ink-mid);
-  stroke-width: 2;
-}
-.groundFill {
-  stroke: none;
-}
-.hatch {
-  stroke: var(--line);
-  stroke-width: 1.2;
-}
-.dim {
-  fill: none;
-  stroke: var(--amber);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
-.body {
-  fill: color-mix(in srgb, var(--cyan) 14%, transparent);
-  stroke: var(--cyan);
-  stroke-width: 2;
-}
-.link {
-  fill: none;
-  stroke: var(--cyan);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wheel {
-  fill: var(--bg);
-  stroke: var(--cyan);
-  stroke-width: 2.5;
-}
-.hub,
-.pivot {
-  fill: var(--cyan);
-}
-
-/* ---------- seção do índice de frentes ---------- */
-.section {
-  padding: 60px 0 76px;
-}
-.secHead {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  margin-bottom: 6px;
-}
-.secNum {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  color: var(--cyan);
-  font-weight: 500;
-  border: 1px solid var(--cyan-deep);
-  border-radius: 4px;
-  padding: 2px 8px;
-  flex: none;
-}
-.secTitle {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  margin: 0;
-  color: var(--ink);
-}
-.secIntro {
-  color: var(--ink-mid);
-  max-width: 66ch;
-  margin: 12px 0 30px;
-  font-size: 1.02rem;
-}
-
-/* ---------- fichas agrupadas por status ---------- */
-.group + .group {
-  margin-top: 34px;
-}
-.groupTitle {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1rem;
-  color: var(--ink-mid);
-  margin: 0 0 10px;
-}
-.groupTitle::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-.list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line-soft);
-}
-
-/* Uma ficha por linha: número | título + descrição | status + link. */
-.card {
-  display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
-  grid-template-areas:
-    'num title badge'
-    'num desc link';
-  column-gap: 18px;
-  row-gap: 4px;
-  align-items: baseline;
-  padding: 16px 12px;
-  border-bottom: 1px solid var(--line-soft);
-  color: inherit;
-  transition: background-color 0.15s ease;
-}
-.card:hover {
-  text-decoration: none;
-  background: var(--surface);
-}
-.cardTop {
-  display: contents;
-}
-.cardNum {
-  grid-area: num;
-  font-family: var(--mono);
-  font-size: 0.9rem;
-  color: var(--cyan);
-}
-.cardPlanned .cardNum {
-  color: var(--ink-dim);
-}
-.cardTitle {
-  grid-area: title;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.2rem;
-  color: var(--ink);
-  margin: 0;
-}
-.cardDesc {
-  grid-area: desc;
-  color: var(--ink-mid);
-  font-size: 0.95rem;
-  margin: 0;
-  max-width: 68ch;
-}
-.cardLink {
-  grid-area: link;
-  justify-self: end;
-  font-size: 0.9rem;
-  color: var(--cyan);
-  white-space: nowrap;
-}
-.cardPlanned .cardTitle,
-.cardPlanned .cardLink {
-  color: var(--ink-mid);
-}
-.badge {
-  grid-area: badge;
-  justify-self: end;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding: 1px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--line);
+.botao {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 8px;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 500;
+  background: color-mix(in srgb, var(--surface-2) 84%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: transform 0.3s var(--sai), background-color 0.2s, box-shadow 0.2s;
 }
-.badgeActive {
-  color: var(--green);
-  border-color: color-mix(in srgb, var(--green) 40%, transparent);
+.botao:hover {
+  color: var(--ink);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px var(--cyan);
 }
-.badgePlanned {
-  color: var(--amber);
-  border-color: color-mix(in srgb, var(--amber) 35%, transparent);
+.botao:active {
+  transform: scale(0.98);
 }
-.badge .pulse {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
+.cheio,
+.cheio:hover {
+  background: var(--cyan);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 50%, transparent);
+}
+.cheio:hover {
+  background: var(--ifm-color-primary-lighter);
 }
 
-/* ---------- celular ---------- */
-@media screen and (max-width: 860px) {
-  .heroGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin: 36px 0 0;
+}
+.ficha dt {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--ink-mid);
+}
+.ficha dd {
+  margin: 0;
+  font: 600 1.08rem var(--font-display);
+}
+
+.atalhos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.atalhos a {
+  display: block;
+  padding: 9px 14px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface-2) 84%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 13%, transparent);
+  transition: color 0.2s, box-shadow 0.2s;
+}
+.atalhos a:hover {
+  color: var(--cyan);
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--cyan);
+}
+.status {
+  margin-left: 8px;
+  font: 600 1rem var(--font-display);
+  color: var(--green);
+}
+.planejada {
+  color: var(--amber);
+}
+
+.sprints ol {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+}
+.sprints li a {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  color: var(--ink);
+  font-weight: 500;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  transition: transform 0.3s var(--sai), color 0.2s;
+}
+.sprints li span {
+  color: var(--ink-mid);
+  font-weight: 400;
+}
+.sprints li a:hover {
+  color: var(--cyan);
+  text-decoration: none;
+  transform: translateX(6px);
+}
+
+@media (max-width: 899px) {
+  .hero,
+  .indice,
+  .frente,
+  .sprints {
+    align-items: flex-end;
+    padding: 42svh 0 72px;
   }
-  .drawing {
-    max-width: 440px;
+  .col,
+  .sprints .col {
+    max-width: 40rem;
   }
 }
-@media screen and (max-width: 600px) {
-  .hero {
-    padding: 44px 0 40px;
+@media (max-width: 600px) {
+  .sprints li a {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
-  .card {
-    grid-template-columns: 2.4rem minmax(0, 1fr);
-    grid-template-areas:
-      'num title'
-      'num badge'
-      'num desc'
-      'num link';
+  .hero .botao {
+    flex: 1 1 auto;
+    justify-content: center;
   }
-  .badge,
-  .cardLink {
-    justify-self: start;
+  .botao {
+    white-space: normal;
+    padding: 8px 16px;
   }
 }

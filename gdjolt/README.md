@@ -153,3 +153,54 @@ O `godot-cpp` **não tem branch `4.7`** — as branches vão até `4.5`, mais
 `api_version=4.7` seleciona esse arquivo. Foi conferido que ele bate exatamente
 com o `--dump-extension-api` do binário 4.7 instalado nesta máquina (mesmo
 `version_full_name`, mesmo conjunto de classes).
+
+## O rover lunar (Pragyan)
+
+`JoltRover` é o Pragyan (Chandrayaan-3): 12 corpos e 13 juntas, rocker-bogie com
+barra diferencial, sobre **solo deformável**. Não usa o chão rígido: cada célula
+de 1 cm responde com Bekker (pressão) e Janosi (cisalhamento) e guarda o sulco.
+
+```bash
+cd gdjolt
+G=~/Downloads/Godot_v4.7-stable_linux.x86_64
+$G --path demo --import                 # só na primeira vez
+$G --path demo lua.tscn                 # dirigir
+$G --path demo lua.tscn -- --terreno=rampa --rampa=15 --g=9.81
+$G --headless --path demo --fixed-fps 60 --script verify_rover.gd
+```
+
+W/S anda, A/D gira, Shift 3×, C câmera, T terreno (relevo, rampa, pedras, plano),
+G Lua/Terra, `[` `]` inclinação da rampa, R volta, H esconde o texto.
+
+| Arquivo | O quê |
+|---|---|
+| `src/lunar_soil.h` | o solo; também usado pelo banco |
+| `src/rover_rig.h` | a montagem e as medidas, com a fonte de cada uma |
+| `src/lunar_terrain.h` | crateras e pedras sintéticas |
+| `tools/rover_probe.cpp` | banco: `celula`, `parado`, `rampa`, `degrau`, `detalhe` |
+| `tools/prep_rover.py` | separa e redimensiona o modelo 3D |
+
+O que se mediu (22/dez/2026, 0,1 m/s, 8 e 16 sub-passos concordam):
+
+| | Lua | Terra |
+|---|---|---|
+| maior rampa, chegando do plano a 0,2 m/s (`demo/ensaio_rampa.gd`) | 22° | 21° |
+| maior rampa, largado parado em solo intacto (±1° pela célula) | 17° | 13° |
+| patinação a 10° | 41 % | 29 % |
+| afundamento parado | 6–7 mm | 20–23 mm |
+
+O limite depende de como se chega: largado parado, o rover fica preso no próprio
+buraco e atola antes. Por isso 17° não é "o máximo que ele sobe".
+
+Degrau rígido na Lua: sobe 8 cm; 10 cm é caso de fronteira (muda com a velocidade
+e com o motor). `rover_probe celula` compara o solo com a integral de
+Bekker–Janosi sobre o arco: a carga bate em 0,5 % e a tração fica abaixo da conta
+(5 a 23 % com patinação de 20 a 60 %), convergindo com célula menor.
+
+Medidas com fonte: 26 kg (ISRO), 680 mm entre eixos e 750 mm de largura (Iyer et
+al., *Current Science* 128, 2025), solo de projeto do LRV (Carrier, LPI). **Sem
+fonte primária:** raio de 85 mm (RoverDevKit, que cita a ISRO), divisão da massa,
+cursos e torque (OmniLRS), geometria da barra diferencial e atrito roda–rocha
+(meus). Fora do modelo: garras, solo empurrado para os lados, afundar mais por
+patinar e mudança das constantes do solo com a gravidade.
+O Pragyan foi feito para 1 cm/s; a demo anda a 20 cm/s.

@@ -25,26 +25,6 @@ export default function DossiePonteGDExtension() {
 
   return (
     <div className="dossie tecnica mcorpo">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          sessão · 5 set
-        </span>
-        <span>
-          modo · <b>construção</b>
-        </span>
-        <span>
-          alvo · <b>Godot 4.7 + Jolt 5.6</b>
-        </span>
-        <span>
-          código · <b>gdjolt/</b>
-        </span>
-        <span>
-          estado · <b>ponte atravessada</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Decisão de arquitetura · a faixa B</div>
@@ -61,26 +41,44 @@ export default function DossiePonteGDExtension() {
           <code>PhysicsSystem</code> do Jolt <em>próprio</em>, compilado por mim,
           em vez de tentar alcançar o que está embutido no motor.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>Em resumo:</b> o Godot deixa de ser o dono da física e passa a ser{' '}
-          <b>renderizador e input</b>. Quem simula é o Jolt, num mundo paralelo
-          que a extensão cria e avança. A prova de que isso funciona não é
-          estética: o veículo rodando <b>dentro</b> do Godot produz{' '}
-          <b>exatamente os mesmos números</b> que o mesmo veículo rodando num
-          binário de terminal sem Godot nenhum.
-        </div>
-
-        <div className="hero-meta">
+        <div className="telemetry-strip">
           <span>
-            leitura anterior ·{' '}
-            <a href={porDentroHref}>Um corpo só, quatro bengalas</a>
+            <span className="dot" />
+            sessão · 5 set
           </span>
           <span>
-            plano · <a href={roadmapHref}>roadmap 10 ago – 7 set</a>
+            modo · <b>construção</b>
+          </span>
+          <span>
+            alvo · <b>Godot 4.7 + Jolt 5.6</b>
+          </span>
+          <span>
+            código · <b>gdjolt/</b>
+          </span>
+          <span>
+            estado · <b>ponte atravessada</b>
           </span>
         </div>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>Em resumo:</b> o Godot deixa de ser o dono da física e passa a ser{' '}
+        <b>renderizador e input</b>. Quem simula é o Jolt, num mundo paralelo
+        que a extensão cria e avança. A prova de que isso funciona não é
+        estética: o veículo rodando <b>dentro</b> do Godot produz{' '}
+        <b>exatamente os mesmos números</b> que o mesmo veículo rodando num
+        binário de terminal sem Godot nenhum.
+      </div>
+
+      <div className="hero-meta">
+        <span>
+          leitura anterior ·{' '}
+          <a href={porDentroHref}>Um corpo só, quatro bengalas</a>
+        </span>
+        <span>
+          plano · <a href={roadmapHref}>roadmap 10 ago – 7 set</a>
+        </span>
+      </div>
 
       {/* 01 · a bifurcação */}
       <section>
@@ -97,7 +95,7 @@ export default function DossiePonteGDExtension() {
 
         <div className="duo">
           <div className="facet">
-            <h4>Desenho B · alcançar o Jolt embutido</h4>
+            <h4 aria-level={3}>Desenho B · alcançar o Jolt embutido</h4>
             <p>
               O Godot 4 já usa o Jolt como backend de física. A ideia óbvia é
               pegar carona: pedir ao motor o <code>PhysicsSystem</code> que ele já
@@ -111,7 +109,7 @@ export default function DossiePonteGDExtension() {
             </p>
           </div>
           <div className="facet">
-            <h4>Desenho A · mundo Jolt próprio</h4>
+            <h4 aria-level={3}>Desenho A · mundo Jolt próprio</h4>
             <p>
               A extensão compila o Jolt <b>como dependência sua</b> e cria o
               próprio <code>PhysicsSystem</code>. Tem acesso total à biblioteca,
@@ -298,7 +296,7 @@ export default function DossiePonteGDExtension() {
 
         <div className="bug">
           <div className="symptom">
-            <h4>Sintoma</h4>
+            <h4 aria-level={3}>Sintoma</h4>
             <p>
               A <code>libJolt.a</code> compilou. O programa de teste compilou. O
               link falhou com dezenas de{' '}
@@ -307,7 +305,7 @@ export default function DossiePonteGDExtension() {
             </p>
           </div>
           <div className="cause">
-            <h4>Causa</h4>
+            <h4 aria-level={3}>Causa</h4>
             <p>
               A lib foi compilada em modo <code>Distribution</code>, que define{' '}
               <code>NDEBUG</code> e portanto <b>desliga</b> os asserts do Jolt. O
@@ -651,7 +649,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
 
         <div className="steps">
           <div className="step">
-            <h4>O teto do Godot deixou de ser o teto do projeto</h4>
+            <h4 aria-level={3}>O teto do Godot deixou de ser o teto do projeto</h4>
             <p>
               A <a href={comparativoHref}>tabela comparativa</a> listava features
               do Jolt marcadas como "o Godot não expõe". Essa coluna não é mais
@@ -663,7 +661,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
             </span>
           </div>
           <div className="step">
-            <h4>A leitura de código virou execução</h4>
+            <h4 aria-level={3}>A leitura de código virou execução</h4>
             <p>
               Tudo que a entrada{' '}
               <a href={porDentroHref}>Um corpo só, quatro bengalas</a> descreveu
@@ -676,7 +674,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
             </span>
           </div>
           <div className="step">
-            <h4>O protótipo raycast ganhou um par de comparação</h4>
+            <h4 aria-level={3}>O protótipo raycast ganhou um par de comparação</h4>
             <p>
               Existe agora, na mesma máquina, um veículo por{' '}
               <b>penalidade</b> (o protótipo em GDScript) e um por{' '}
@@ -698,7 +696,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
 
         <div className="tl">
           <div className="tl-stop">
-            <h4>Adotar o padrão do GDChrono para a cena</h4>
+            <h4 aria-level={3}>Adotar o padrão do GDChrono para a cena</h4>
             <p>
               Trocar os nós fixos <code>Wheel0..3</code> por construção a partir
               da física, com cada nó se sincronizando sozinho — e considerar
@@ -707,7 +705,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
             </p>
           </div>
           <div className="tl-stop">
-            <h4>Geometria da cena → mundo do Jolt</h4>
+            <h4 aria-level={3}>Geometria da cena → mundo do Jolt</h4>
             <p>
               Enquanto o chão for construído dentro da extensão, não dá pra
               modelar terreno no editor. É o obstáculo mais concreto entre este
@@ -715,7 +713,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
             </p>
           </div>
           <div className="tl-stop">
-            <h4>O rover articulado</h4>
+            <h4 aria-level={3}>O rover articulado</h4>
             <p>
               Vale repetir o que a entrada anterior estabeleceu: a{' '}
               <code>VehicleConstraint</code> é um modelo <em>lumped</em>, de{' '}
@@ -742,7 +740,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
         </div>
 
         <div className="rgrp">
-          <h4>O código desta entrada</h4>
+          <h4 aria-level={3}>O código desta entrada</h4>
           <a href="https://github.com/godotengine/godot-cpp" target="_blank" rel="noopener noreferrer">
             <span className="rd">godot-cpp — os bindings C++ do Godot</span>
             <span className="rk">↗ github</span>
@@ -781,7 +779,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
         </div>
 
         <div className="rgrp">
-          <h4>O molde</h4>
+          <h4 aria-level={3}>O molde</h4>
           <a
             href="https://github.com/InteractiveDynamics/GdChrono"
             target="_blank"
@@ -800,7 +798,7 @@ simd    = [a for a in args if SIMD_RE.match(a)]         # -mavx2, -mfma, ...`}</
         </div>
 
         <div className="rgrp">
-          <h4>As entradas que levaram até aqui</h4>
+          <h4 aria-level={3}>As entradas que levaram até aqui</h4>
           <a href={quinzenaHref}>
             <span className="rd">Constraints, juntas e o Jolt por dentro — o paradigma</span>
             <span className="rk">→ nesta frente</span>

@@ -10,26 +10,6 @@ import React from 'react';
 export default function DossiePowertrain() {
   return (
     <div className="dossie tecnica">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          bloco 2 · fundamentos
-        </span>
-        <span>
-          fonte · <b>Gillespie · Vehicle Dynamics</b>
-        </span>
-        <span>
-          eficiência típica · <b>80–90%</b>
-        </span>
-        <span>
-          relação-chave · <b>P = τ · ω</b>
-        </span>
-        <span>
-          frente · <b>Powertrain e tração</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Fundamentos de dinâmica veicular</div>
@@ -44,26 +24,44 @@ export default function DossiePowertrain() {
           ele vira potência, quais peças formam a cadeia e como cada uma modifica
           a força até virar <strong>tração</strong>.
         </p>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>O que o motor produz</dt>
-            <dd>Torque (τ) — giro</dd>
-          </div>
-          <div>
-            <dt>Potência</dt>
-            <dd>P = τ × ω</dd>
-          </div>
-          <div>
-            <dt>Estágios da cadeia</dt>
-            <dd>Motor → roda (6)</dd>
-          </div>
-          <div>
-            <dt>Eficiência do trem</dt>
-            <dd>~80–90%</dd>
-          </div>
-        </dl>
+        <div className="telemetry-strip">
+          <span>
+            <span className="dot" />
+            bloco 2 · fundamentos
+          </span>
+          <span>
+            fonte · <b>Gillespie · Vehicle Dynamics</b>
+          </span>
+          <span>
+            eficiência típica · <b>80–90%</b>
+          </span>
+          <span>
+            relação-chave · <b>P = τ · ω</b>
+          </span>
+          <span>
+            frente · <b>Powertrain e tração</b>
+          </span>
+        </div>
       </header>
+
+      <dl className="hero-meta">
+        <div>
+          <dt>O que o motor produz</dt>
+          <dd>Torque (τ) — giro</dd>
+        </div>
+        <div>
+          <dt>Potência</dt>
+          <dd>P = τ × ω</dd>
+        </div>
+        <div>
+          <dt>Estágios da cadeia</dt>
+          <dd>Motor → roda (6)</dd>
+        </div>
+        <div>
+          <dt>Eficiência do trem</dt>
+          <dd>~80–90%</dd>
+        </div>
+      </dl>
 
       {/* 01 · o que é torque */}
       <section className="block">
@@ -129,7 +127,7 @@ export default function DossiePowertrain() {
 
         <div className="physics">
           <div>
-            <h4>A relação que amarra tudo</h4>
+            <h4 aria-level={3}>A relação que amarra tudo</h4>
             <p>
               Sabendo o torque em cada rotação, a potência sai direto — e é ela
               que define a velocidade máxima que o motor sustenta.
@@ -166,7 +164,7 @@ export default function DossiePowertrain() {
         <div className="duo">
           <div className="facet amber">
             <span className="tag">Gasolina</span>
-            <h4>Precisa "gritar"</h4>
+            <h4 aria-level={3}>Precisa "gritar"</h4>
             <p>
               Curva de torque com pico na faixa <b>intermediária</b> de rotações.
               É mais fraco em baixa: pra entregar a força máxima, o motor precisa
@@ -175,7 +173,7 @@ export default function DossiePowertrain() {
           </div>
           <div className="facet amber">
             <span className="tag">Diesel</span>
-            <h4>Força já de cara</h4>
+            <h4 aria-level={3}>Força já de cara</h4>
             <p>
               Curva de torque <b>mais plana</b> — às vezes até maior em baixas
               rotações. É o que dá a caminhões e tratores a força pra puxar
@@ -309,7 +307,7 @@ export default function DossiePowertrain() {
 
         <div className="physics">
           <div>
-            <h4>O torque vira força na roda</h4>
+            <h4 aria-level={3}>O torque vira força na roda</h4>
             <p>
               Divide-se o torque na roda pelo raio pra obter a força que empurra o
               veículo. Um raio menor dá mais força — mas menos velocidade.
@@ -361,7 +359,7 @@ export default function DossiePowertrain() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Baixa velocidade</span>
-            <h4>Limite de tração</h4>
+            <h4 aria-level={3}>Limite de tração</h4>
             <p>
               A aceleração é limitada pela <b>aderência</b>: o quanto o pneu
               consegue "agarrar" o chão antes de patinar. Sobra torque, falta
@@ -370,7 +368,7 @@ export default function DossiePowertrain() {
           </div>
           <div className="facet">
             <span className="tag">Alta velocidade</span>
-            <h4>Limite de potência</h4>
+            <h4 aria-level={3}>Limite de potência</h4>
             <p>
               A aceleração passa a ser limitada pela <b>potência máxima</b> que o
               motor consegue entregar. Grip sobra, força falta.

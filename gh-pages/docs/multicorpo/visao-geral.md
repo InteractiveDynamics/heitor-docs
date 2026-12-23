@@ -57,6 +57,23 @@ entre-eixos e a mesma manobra. Com roda de 0,30 m de raio, ele sobe até
 da entrada 6: 0,30 m não é onde o rocker para, é o último degrau que ele ainda
 sobe. Também registra que o chassi está em **equilíbrio neutro** e que falta o
 diferencial.
+
+**8 · [O raio não vê a parede](/docs/multicorpo/raio-contra-cilindro)** — os três
+testadores de colisão do Jolt contra a roda de verdade. No degrau de 0,20 m, o
+raio deixa a roda entrar 20 cm no degrau; o cilindro reduz para 2,4 cm.
+
+**9 · [A roda de verdade, com mola](/docs/multicorpo/roda-com-mola)** — um carro
+em que cada roda é um corpo preso por mola. A roda entra só 1,6 cm no degrau.
+
+**10 · [Um buggy de verdade](/docs/multicorpo/buggy)** — o mesmo carro vestido com
+um modelo 3D off-road, em escala real, contra o carro-caixa.
+
+**11 · [O carro na Lua](/docs/multicorpo/lua)** — gravidade lunar, motor com
+limite, patinação e a conferência do banco contra uma conta de papel.
+
+**12 · [Um rover num chão que afunda](/docs/multicorpo/pragyan)** — o rover
+**Pragyan**, com a barra diferencial que faltava, sobre um **solo deformável**.
+Na Lua ele sobe 22° chegando do plano e 17° arrancando parado.
 :::
 
 ## Escopo previsto
@@ -99,10 +116,10 @@ Jolt, o solver para 12 cm abaixo da altura correta.
 
 O **bogie** de seis rodas, que era o alvo seguinte, está feito e medido em [Seis
 rodas, uma vez e meia o raio](/docs/multicorpo/rocker-bogie): ele sobe até
-`0,45 m`, e o rocker de quatro rodas não passa de `0,30 m`. Seguem **em aberto** o
-**diferencial** entre os rockers (hoje o chassi está em equilíbrio neutro), a
-medição com **vários veículos** num quadro, o **terreno** e a refatoração que faz
-a cena nascer da física.
+`0,45 m`, e o rocker de quatro rodas não passa de `0,30 m`. O **diferencial** entre
+os rockers e o **terreno** saíram em [Um rover num chão que
+afunda](/docs/multicorpo/pragyan). Seguem **em aberto** a medição com **vários
+veículos** num quadro e a refatoração que faz a cena nascer da física.
 
 O `GdChrono` já roda o **Viper** sobre terreno **SCM**, o que dá alvo concreto
 para as frentes de [integração roda–solo](/docs/roda-solo/visao-geral) e

@@ -34,26 +34,6 @@ export default function DossieRaycast() {
 
   return (
     <div className="dossie tecnica">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          tema 1 · protótipo
-        </span>
-        <span>
-          engine · <b>Godot · Jolt Physics</b>
-        </span>
-        <span>
-          modelo · <b>raycast (força-baseado)</b>
-        </span>
-        <span>
-          sinkage · <b>0 · terreno rígido</b>
-        </span>
-        <span>
-          frente · <b>Integração roda–solo</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Protótipo · rover por raycast</div>
@@ -71,34 +51,52 @@ export default function DossieRaycast() {
           foi construído, o bug que ensinou uma lição de simulação discreta e
           como isso se encaixa (ou não) no modelo multicorpo do Bloco&nbsp;5.
         </p>
-
-        <div className="callout" style={{marginTop: 22}}>
-          <b>Em resumo:</b> troquei o motor de veículo pronto do Godot por um
-          feito à mão, roda por roda. É mais trabalho — mas assim a física do
-          contato com o chão fica <b>isolada num único lugar</b>. E é justamente
-          esse lugar que vai ser substituído, mais pra frente, pela física de
-          solo real (a ExoPhysics).
+        <div className="telemetry-strip">
+          <span>
+            <span className="dot" />
+            tema 1 · protótipo
+          </span>
+          <span>
+            engine · <b>Godot · Jolt Physics</b>
+          </span>
+          <span>
+            modelo · <b>raycast (força-baseado)</b>
+          </span>
+          <span>
+            sinkage · <b>0 · terreno rígido</b>
+          </span>
+          <span>
+            frente · <b>Integração roda–solo</b>
+          </span>
         </div>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>Corpo</dt>
-            <dd>RigidBody3D + 4 RayCast3D</dd>
-          </div>
-          <div>
-            <dt>Forças por roda</dt>
-            <dd>Suspensão · grip · tração</dd>
-          </div>
-          <div>
-            <dt>Fronteira</dt>
-            <dd>query_wheel_contact()</dd>
-          </div>
-          <div>
-            <dt>Futuro</dt>
-            <dd>Mesma assinatura → ExoPhysics</dd>
-          </div>
-        </dl>
       </header>
+
+      <div className="callout" style={{marginTop: 22}}>
+        <b>Em resumo:</b> troquei o motor de veículo pronto do Godot por um
+        feito à mão, roda por roda. É mais trabalho — mas assim a física do
+        contato com o chão fica <b>isolada num único lugar</b>. E é justamente
+        esse lugar que vai ser substituído, mais pra frente, pela física de
+        solo real (a ExoPhysics).
+      </div>
+
+      <dl className="hero-meta">
+        <div>
+          <dt>Corpo</dt>
+          <dd>RigidBody3D + 4 RayCast3D</dd>
+        </div>
+        <div>
+          <dt>Forças por roda</dt>
+          <dd>Suspensão · grip · tração</dd>
+        </div>
+        <div>
+          <dt>Fronteira</dt>
+          <dd>query_wheel_contact()</dd>
+        </div>
+        <div>
+          <dt>Futuro</dt>
+          <dd>Mesma assinatura → ExoPhysics</dd>
+        </div>
+      </dl>
 
       {/* 00 · conceitos-base */}
       <section className="block">
@@ -116,7 +114,7 @@ export default function DossieRaycast() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Base · o que a Godot faz</span>
-            <h4>RigidBody3D: resolvido sozinho</h4>
+            <h4 aria-level={3}>RigidBody3D: resolvido sozinho</h4>
             <p>
               Um <code>RigidBody3D</code> é um corpo que a Godot move segundo a
               física: ela cuida sozinha da <b>gravidade</b>, da integração do
@@ -126,7 +124,7 @@ export default function DossieRaycast() {
           </div>
           <div className="facet amber">
             <span className="tag">Base · o que fica pra nós</span>
-            <h4>As forças de contato</h4>
+            <h4 aria-level={3}>As forças de contato</h4>
             <p>
               O que a Godot <b>não</b> sabe é como a roda toca o chão. Toda força
               de suspensão, grip e tração é <b>nossa</b> pra calcular e aplicar —
@@ -159,7 +157,7 @@ export default function DossieRaycast() {
         {/* b · RayCast3D como sensor */}
         <div className="facet" style={{marginTop: 8}}>
           <span className="tag">Base · RayCast3D</span>
-          <h4>Um sensor, não um atuador</h4>
+          <h4 aria-level={3}>Um sensor, não um atuador</h4>
           <p>
             Cada roda é representada por um <code>RayCast3D</code>: uma "régua
             invisível" presa ao chassi, apontando pra baixo. Ele{' '}
@@ -213,7 +211,7 @@ export default function DossieRaycast() {
         {/* c · mola E amortecedor */}
         <div className="facet" style={{marginTop: 8}}>
           <span className="tag">Base · suspensão</span>
-          <h4>Por que precisa de mola E amortecedor</h4>
+          <h4 aria-level={3}>Por que precisa de mola E amortecedor</h4>
           <p>
             A <b>mola</b> sozinha devolve toda a energia que recebe: comprime,
             empurra de volta, e o chassi <b>balança pra sempre</b> — nada tira
@@ -266,7 +264,7 @@ export default function DossieRaycast() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Antes</span>
-            <h4>VehicleBody3D (arcade)</h4>
+            <h4 aria-level={3}>VehicleBody3D (arcade)</h4>
             <p>
               Motor de veículo pronto do Godot. Anda de imediato, mas a física do
               pneu é uma caixa-preta — sem lugar limpo pra plugar outro modelo de
@@ -275,7 +273,7 @@ export default function DossieRaycast() {
           </div>
           <div className="facet amber">
             <span className="tag">Agora</span>
-            <h4>Raycast força-baseado</h4>
+            <h4 aria-level={3}>Raycast força-baseado</h4>
             <p>
               Corpo rígido + 4 raios. Cada roda calcula três forças nomeadas e as
               soma no ponto de contato. Mais trabalho manual, mas{' '}
@@ -338,7 +336,7 @@ export default function DossieRaycast() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Força 1 · normal</span>
-            <h4>Suspensão (mola–amortecedor)</h4>
+            <h4 aria-level={3}>Suspensão (mola–amortecedor)</h4>
             <p>
               Ao longo da normal do contato. A <b>mola</b> é proporcional à
               compressão do raio; o <b>amortecedor</b>, à velocidade de
@@ -347,7 +345,7 @@ export default function DossieRaycast() {
           </div>
           <div className="facet amber">
             <span className="tag">Forças 2 e 3 · no plano</span>
-            <h4>Grip lateral + tração</h4>
+            <h4 aria-level={3}>Grip lateral + tração</h4>
             <p>
               No plano do solo: o <b>grip</b> mata a velocidade lateral (evita
               derrapar) e a <b>tração/freio</b> empurra na direção de rolagem.
@@ -417,7 +415,7 @@ export default function DossieRaycast() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Entra · wheel_state.gd</span>
-            <h4>WheelState</h4>
+            <h4 aria-level={3}>WheelState</h4>
             <p>
               Posição, base (orientação), velocidades linear e angular, massa e a{' '}
               <code>compressao_anterior</code> — o que a roda "sabe de si mesma"
@@ -426,7 +424,7 @@ export default function DossieRaycast() {
           </div>
           <div className="facet amber">
             <span className="tag">Sai · contact_result.gd</span>
-            <h4>ContactResult</h4>
+            <h4 aria-level={3}>ContactResult</h4>
             <p>
               <code>in_contact</code>, ponto, normal, a <code>force</code>{' '}
               resultante e <code>sinkage</code> — o afundamento, <b>sempre 0</b>{' '}
@@ -468,7 +466,7 @@ export default function DossieRaycast() {
         <div className="bug">
           <div className="symptom">
             <div className="lab">sintoma</div>
-            <h4>Ejetado no primeiro toque</h4>
+            <h4 aria-level={3}>Ejetado no primeiro toque</h4>
             <p>
               No frame em que o raio encostava no solo, o corpo disparava pra
               longe com rotação descontrolada — nada de assentar. Acontecia
@@ -477,7 +475,7 @@ export default function DossieRaycast() {
           </div>
           <div className="cause">
             <div className="lab">a pista</div>
-            <h4>Mudar o ganho mudava a direção, não resolvia</h4>
+            <h4 aria-level={3}>Mudar o ganho mudava a direção, não resolvia</h4>
             <p>
               Variar <code>grip_lateral</code> não eliminava o arremesso — só
               trocava <b>pra onde</b> o rover voava. Ganho 12 saía pela diagonal
@@ -596,14 +594,14 @@ export default function DossieRaycast() {
 
         <div className="steps">
           <div className="step">
-            <h4>Frame N — a semente</h4>
+            <h4 aria-level={3}>Frame N — a semente</h4>
             <p>
               Uma velocidade lateral pequena (ex.: <b>0,3 m/s</b>) gera uma força
               de correção de magnitude desproporcional — milhares de N.
             </p>
           </div>
           <div className="step">
-            <h4>Ainda no frame N — a ultrapassagem</h4>
+            <h4 aria-level={3}>Ainda no frame N — a ultrapassagem</h4>
             <p>
               Essa força, aplicada por um <code>delta</code> de ~0,016 s a um corpo
               de ~12 kg, produz uma mudança de velocidade que não só cancela o
@@ -616,14 +614,14 @@ export default function DossieRaycast() {
             </div>
           </div>
           <div className="step">
-            <h4>Frame N+1 — a amplificação</h4>
+            <h4 aria-level={3}>Frame N+1 — a amplificação</h4>
             <p>
               A mesma fórmula, agora vendo uma velocidade <b>maior e invertida</b>,
               calcula uma força de correção ainda maior, no sentido oposto.
             </p>
           </div>
           <div className="step">
-            <h4>Frames N+2, N+3… — a explosão</h4>
+            <h4 aria-level={3}>Frames N+2, N+3… — a explosão</h4>
             <p>
               O padrão se repete e cada frame produz uma força maior que o
               anterior: crescimento <b>exponencial</b>. Em cerca de{' '}
@@ -820,7 +818,7 @@ export default function DossieRaycast() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Abordagem "jogo"</span>
-            <h4>Força-baseada (raycast)</h4>
+            <h4 aria-level={3}>Força-baseada (raycast)</h4>
             <p>
               Mola–amortecedor + atrito resolvem por <b>penalidade</b> o que seria
               junta: o raio "empurra de volta" quando penetra. Simples, estável se
@@ -829,7 +827,7 @@ export default function DossieRaycast() {
           </div>
           <div className="facet amber">
             <span className="tag">Abordagem "engenharia"</span>
-            <h4>Multicorpo com restrições</h4>
+            <h4 aria-level={3}>Multicorpo com restrições</h4>
             <p>
               Cada roda é um corpo ligado por juntas reais, resolvidas por um
               solver de restrições (tipo <b>Chrono::Vehicle</b>). Mais fiel e mais

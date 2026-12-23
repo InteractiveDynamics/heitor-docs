@@ -10,26 +10,6 @@ import React from 'react';
 export default function DossieSuspensao() {
   return (
     <div className="dossie tecnica">
-      {/* faixa de telemetria */}
-      <div className="telemetry-strip">
-        <span>
-          <span className="dot" />
-          bloco 3 · fundamentos
-        </span>
-        <span>
-          fonte · <b>Gillespie · Vehicle Dynamics</b>
-        </span>
-        <span>
-          alvo de conforto · <b>~1 Hz</b>
-        </span>
-        <span>
-          esportivo · <b>2–2,5 Hz</b>
-        </span>
-        <span>
-          frente · <b>Suspensão</b>
-        </span>
-      </div>
-
       {/* hero */}
       <header className="hero-block">
         <div className="eyebrow">Fundamentos de dinâmica veicular</div>
@@ -45,26 +25,44 @@ export default function DossieSuspensao() {
           variáveis que os engenheiros equilibram — onde melhorar o conforto
           costuma piorar a estabilidade.
         </p>
-
-        <dl className="hero-meta">
-          <div>
-            <dt>Trabalho 1</dt>
-            <dd>Conforto</dd>
-          </div>
-          <div>
-            <dt>Trabalho 2 (vital)</dt>
-            <dd>Pneu no chão</dd>
-          </div>
-          <div>
-            <dt>A dupla</dt>
-            <dd>Mola + amortecedor</dd>
-          </div>
-          <div>
-            <dt>O trade-off</dt>
-            <dd>Conforto × aderência</dd>
-          </div>
-        </dl>
+        <div className="telemetry-strip">
+          <span>
+            <span className="dot" />
+            bloco 3 · fundamentos
+          </span>
+          <span>
+            fonte · <b>Gillespie · Vehicle Dynamics</b>
+          </span>
+          <span>
+            alvo de conforto · <b>~1 Hz</b>
+          </span>
+          <span>
+            esportivo · <b>2–2,5 Hz</b>
+          </span>
+          <span>
+            frente · <b>Suspensão</b>
+          </span>
+        </div>
       </header>
+
+      <dl className="hero-meta">
+        <div>
+          <dt>Trabalho 1</dt>
+          <dd>Conforto</dd>
+        </div>
+        <div>
+          <dt>Trabalho 2 (vital)</dt>
+          <dd>Pneu no chão</dd>
+        </div>
+        <div>
+          <dt>A dupla</dt>
+          <dd>Mola + amortecedor</dd>
+        </div>
+        <div>
+          <dt>O trade-off</dt>
+          <dd>Conforto × aderência</dd>
+        </div>
+      </dl>
 
       {/* 01 · os dois trabalhos */}
       <section className="block">
@@ -80,7 +78,7 @@ export default function DossieSuspensao() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Trabalho 1</span>
-            <h4>Conforto</h4>
+            <h4 aria-level={3}>Conforto</h4>
             <p>
               Deixar as rodas acompanharem buracos e lombadas de modo que a{' '}
               <b>cabine fique parada</b>, isolando o passageiro da trepidação.
@@ -88,7 +86,7 @@ export default function DossieSuspensao() {
           </div>
           <div className="facet amber">
             <span className="tag">Trabalho 2 · vital</span>
-            <h4>Manter o pneu no chão</h4>
+            <h4 aria-level={3}>Manter o pneu no chão</h4>
             <p>
               Pneu que quica e fica no ar não freia nem faz curva — sem contato,
               sem atrito. A suspensão <b>empurra a roda contra o solo</b> o tempo
@@ -140,7 +138,7 @@ export default function DossieSuspensao() {
             </div>
           </div>
           <div>
-            <h4>Quem faz o quê</h4>
+            <h4 aria-level={3}>Quem faz o quê</h4>
             <p>
               A <b>mola</b> aguenta o peso do carro e realmente "engole" a pancada
               do buraco, encolhendo. Sozinha, ela deixaria o carro quicando sem
@@ -337,7 +335,7 @@ export default function DossieSuspensao() {
         <div className="duo">
           <div className="facet">
             <span className="tag">Passiva</span>
-            <h4>Características fixas</h4>
+            <h4 aria-level={3}>Características fixas</h4>
             <p>
               Mola e amortecedor com valores definidos no projeto. Obriga a
               escolher um único ponto no trade-off conforto × aderência.
@@ -345,7 +343,7 @@ export default function DossieSuspensao() {
           </div>
           <div className="facet amber">
             <span className="tag">Ativa</span>
-            <h4>Adapta em tempo real</h4>
+            <h4 aria-level={3}>Adapta em tempo real</h4>
             <p>
               Cilindros hidráulicos controlados por computador leem sensores e
               ajustam tudo instantaneamente — reduzindo até{' '}

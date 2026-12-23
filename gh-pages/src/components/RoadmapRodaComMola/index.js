@@ -43,26 +43,26 @@ export default function RoadmapRodaComMola() {
           eu construo o que ele propôs: um carro com <b>rodas que são corpos</b>,
           presas ao chassi por <b>junta com mola</b>.
         </p>
-
-        <div className="callout amber" style={{marginTop: 22}}>
-          <span className="lbl">◈ o registro honesto</span>
-          O plano do <a href={anteriorHref}>roadmap de 28/set</a> (diferencial,
-          N veículos por quadro, primeiro passo do terreno) <b>não foi
-          feito</b>. Parte disso foi o áudio do professor apontando outra
-          prioridade, e parte foi semana sem roadmap de novo. O teste do
-          shapecast só saiu em 14/out. A regra de roadmap toda segunda continua
-          valendo, e este aqui é o da semana que já começou.
-        </div>
-
-        <div className="callout coral" style={{marginTop: 14}}>
-          <span className="lbl">◈ prazo estendido · 3/nov</span>
-          Nada do que estava marcado para 23/out saiu. As semanas de{' '}
-          <b>26/out e 2/nov passaram sem commit e sem roadmap</b>. Em vez de
-          abrir um plano novo, estendo este: o que falta continua sendo o carro
-          com mola, a comparação, o vídeo e a escolha do modelo 3D. O prazo
-          passa para <b>sexta, 6 de novembro</b>.
-        </div>
       </header>
+
+      <div className="callout amber" style={{marginTop: 22}}>
+        <span className="lbl">◈ o registro honesto</span>
+        O plano do <a href={anteriorHref}>roadmap de 28/set</a> (diferencial,
+        N veículos por quadro, primeiro passo do terreno) <b>não foi
+        feito</b>. Parte disso foi o áudio do professor apontando outra
+        prioridade, e parte foi semana sem roadmap de novo. O teste do
+        shapecast só saiu em 14/out. A regra de roadmap toda segunda continua
+        valendo, e este aqui é o da semana que já começou.
+      </div>
+
+      <div className="callout coral" style={{marginTop: 14}}>
+        <span className="lbl">◈ prazo estendido · 3/nov</span>
+        Nada do que estava marcado para 23/out saiu. As semanas de{' '}
+        <b>26/out e 2/nov passaram sem commit e sem roadmap</b>. Em vez de
+        abrir um plano novo, estendo este: o que falta continua sendo o carro
+        com mola, a comparação, o vídeo e a escolha do modelo 3D. O prazo
+        passa para <b>sexta, 6 de novembro</b>.
+      </div>
 
       {/* 01 · o que o professor disse */}
       <section className="rm-sec">
