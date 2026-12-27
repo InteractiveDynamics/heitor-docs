@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 478" role="img" font-family="'IBM Plex Sans', system-ui, sans-serif"><title>Rampa máxima do Pragyan em cada solo</title><desc>Os cinco solos do projeto do LRV e cada parâmetro mudado sozinho a partir do solo B.</desc>
+<line x1="190.0" y1="56.0" x2="190.0" y2="420.0" stroke="#332f28" stroke-width="1" />
+<text x="190.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<line x1="300.0" y1="56.0" x2="300.0" y2="420.0" stroke="#332f28" stroke-width="1" />
+<text x="300.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">5</text>
+<line x1="410.0" y1="56.0" x2="410.0" y2="420.0" stroke="#332f28" stroke-width="1" />
+<text x="410.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">10</text>
+<line x1="520.0" y1="56.0" x2="520.0" y2="420.0" stroke="#332f28" stroke-width="1" />
+<text x="520.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">15</text>
+<line x1="630.0" y1="56.0" x2="630.0" y2="420.0" stroke="#332f28" stroke-width="1" />
+<text x="630.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">20</text>
+<line x1="740.0" y1="56.0" x2="740.0" y2="420.0" stroke="#332f28" stroke-width="1" />
+<text x="740.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">25</text>
+<line x1="850.0" y1="56.0" x2="850.0" y2="420.0" stroke="#332f28" stroke-width="1" />
+<text x="850.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">30</text>
+<text x="520.0" y="460.0" fill="#bdb5a5" font-size="13" text-anchor="middle" font-weight="400">Rampa máxima, largado parado (°)</text>
+<text x="176.0" y="74.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">A</text>
+<line x1="586.0" y1="70.0" x2="454.0" y2="70.0" stroke="#332f28" stroke-width="2" />
+<circle cx="454.0" cy="70.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, solo A: 12°</title></circle>
+<circle cx="586.0" cy="70.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, solo A: 18°</title></circle>
+<text x="176.0" y="102.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">A1</text>
+<line x1="410.0" y1="98.0" x2="344.0" y2="98.0" stroke="#332f28" stroke-width="2" />
+<circle cx="344.0" cy="98.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, solo A1: 7°</title></circle>
+<circle cx="410.0" cy="98.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, solo A1: 10°</title></circle>
+<text x="176.0" y="130.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">B (o usado)</text>
+<line x1="564.0" y1="126.0" x2="498.0" y2="126.0" stroke="#332f28" stroke-width="2" />
+<circle cx="498.0" cy="126.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, B (o usado): 14°</title></circle>
+<circle cx="564.0" cy="126.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, B (o usado): 17°</title></circle>
+<text x="176.0" y="158.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">C</text>
+<line x1="564.0" y1="154.0" x2="498.0" y2="154.0" stroke="#332f28" stroke-width="2" />
+<circle cx="498.0" cy="154.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, solo C: 14°</title></circle>
+<circle cx="564.0" cy="154.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, solo C: 17°</title></circle>
+<text x="176.0" y="186.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">C1</text>
+<line x1="806.0" y1="182.0" x2="652.0" y2="182.0" stroke="#332f28" stroke-width="2" />
+<circle cx="652.0" cy="182.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, solo C1: 21°</title></circle>
+<circle cx="806.0" cy="182.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, solo C1: 28°</title></circle>
+<text x="176.0" y="214.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só c = 0</text>
+<line x1="542.0" y1="210.0" x2="476.0" y2="210.0" stroke="#332f28" stroke-width="2" />
+<circle cx="476.0" cy="210.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só c = 0: 13°</title></circle>
+<circle cx="542.0" cy="210.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só c = 0: 16°</title></circle>
+<text x="176.0" y="242.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só c = 350 Pa</text>
+<line x1="608.0" y1="238.0" x2="498.0" y2="238.0" stroke="#332f28" stroke-width="2" />
+<circle cx="498.0" cy="238.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só c = 350 Pa: 14°</title></circle>
+<circle cx="608.0" cy="238.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só c = 350 Pa: 19°</title></circle>
+<text x="176.0" y="270.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só φ = 31°</text>
+<line x1="520.0" y1="266.0" x2="410.0" y2="266.0" stroke="#332f28" stroke-width="2" />
+<circle cx="410.0" cy="266.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só φ = 31°: 10°</title></circle>
+<circle cx="520.0" cy="266.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só φ = 31°: 15°</title></circle>
+<text x="176.0" y="298.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só φ = 39°</text>
+<line x1="630.0" y1="294.0" x2="564.0" y2="294.0" stroke="#332f28" stroke-width="2" />
+<circle cx="564.0" cy="294.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só φ = 39°: 17°</title></circle>
+<circle cx="630.0" cy="294.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só φ = 39°: 20°</title></circle>
+<text x="176.0" y="326.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só K = 1,02 cm</text>
+<line x1="696.0" y1="322.0" x2="564.0" y2="322.0" stroke="#332f28" stroke-width="2" />
+<circle cx="564.0" cy="322.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só K = 1,02 cm: 17°</title></circle>
+<circle cx="696.0" cy="322.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só K = 1,02 cm: 23°</title></circle>
+<text x="176.0" y="354.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só K = 2,54 cm</text>
+<line x1="476.0" y1="350.0" x2="410.0" y2="350.0" stroke="#332f28" stroke-width="2" />
+<circle cx="410.0" cy="350.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só K = 2,54 cm: 10°</title></circle>
+<circle cx="476.0" cy="350.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só K = 2,54 cm: 13°</title></circle>
+<text x="176.0" y="382.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só k_c = 0</text>
+<line x1="564.0" y1="378.0" x2="476.0" y2="378.0" stroke="#332f28" stroke-width="2" />
+<circle cx="476.0" cy="378.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só k_c = 0: 13°</title></circle>
+<circle cx="564.0" cy="378.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só k_c = 0: 17°</title></circle>
+<text x="176.0" y="410.0" fill="#bdb5a5" font-size="13" text-anchor="end" font-weight="400">só k_c = 2,8 kN/m²</text>
+<line x1="564.0" y1="406.0" x2="498.0" y2="406.0" stroke="#332f28" stroke-width="2" />
+<circle cx="498.0" cy="406.0" r="5.5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Terra, só k_c = 2,8 kN/m²: 14°</title></circle>
+<circle cx="564.0" cy="406.0" r="5.5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"><title>Lua, só k_c = 2,8 kN/m²: 17°</title></circle>
+<circle cx="195.0" cy="20.0" r="5" fill="#c98f2a" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"></circle>
+<text x="206.0" y="24.0" fill="#bdb5a5" font-size="13" text-anchor="start" font-weight="400">Lua</text>
+<circle cx="248.3" cy="20.0" r="5" fill="#4f94d4" fill-opacity="1.0" stroke="#211e1a" stroke-width="1.5"></circle>
+<text x="259.3" y="24.0" fill="#bdb5a5" font-size="13" text-anchor="start" font-weight="400">Terra</text>
+</svg>

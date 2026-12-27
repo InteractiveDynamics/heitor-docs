@@ -27,6 +27,7 @@
 #include <Jolt/Jolt.h>
 
 #include <Jolt/Physics/Collision/Shape/HeightFieldShape.h>
+#include <Jolt/Physics/Collision/Shape/OffsetCenterOfMassShape.h>
 #include <Jolt/Physics/Collision/Shape/StaticCompoundShape.h>
 #include <Jolt/Physics/Constraints/DistanceConstraint.h>
 
@@ -59,6 +60,11 @@ struct RoverParams {
 	// Metal contra rocha. Sem fonte; só vale nas pedras e no degrau rígido.
 	float friction = 0.6f;
 	bool differential = true;
+	// Só o explorador de projeto (tools/explorador) mexe nestes dois. A escala
+	// multiplica as medidas em z de rodas, pivôs e caixas; o desvio sobe (+) ou
+	// desce (−) o centro de massa do chassi sem mudar as caixas de colisão.
+	float length_scale = 1.0f;
+	float chassis_com_dy = 0.0f;
 
 	float TotalMass() const {
 		return body_mass + bar_mass + panel_mass + 2 * (rocker_mass + bogie_mass) + 6 * wheel_mass;
@@ -119,25 +125,29 @@ inline RoverParts BuildRover(JPH::PhysicsSystem &sys, JPH::GroupFilterTable *fil
 		sys.AddConstraint(c);
 		return c;
 	};
+	const float ls = p.length_scale;
 	const Vec3 X = Vec3::sAxisX(), Y = Vec3::sAxisY(), Z = Vec3::sAxisZ();
 
 	// Corpo e painel num corpo só, cada caixa com a sua densidade: o centro de
 	// massa e a inércia saem da soma, inclusive o desvio lateral do painel.
 	{
-		const Vec3 hb(0.226f, 0.084f, 0.369f), hp(0.02f, 0.29f, 0.27f);
+		const Vec3 hb(0.226f, 0.084f, 0.369f * ls), hp(0.02f, 0.29f, 0.27f * ls);
 		Ref<BoxShape> body = new BoxShape(hb, 0.01f), panel = new BoxShape(hp, 0.01f);
 		body->SetDensity(p.body_mass / body->GetVolume());
 		panel->SetDensity(p.panel_mass / panel->GetVolume());
 		StaticCompoundShapeSettings s;
 		// Medidas das caixas: as da malha (tools/prep_rover.py).
-		s.AddShape(Vec3(0, -0.008f, 0.013f), Quat::sIdentity(), body);
-		s.AddShape(Vec3(0.223f, 0.37f, -0.044f), Quat::sIdentity(), panel);
+		s.AddShape(Vec3(0, -0.008f, 0.013f * ls), Quat::sIdentity(), body);
+		s.AddShape(Vec3(0.223f, 0.37f, -0.044f * ls), Quat::sIdentity(), panel);
 		RefConst<Shape> shape = s.Create().Get();
+		if (p.chassis_com_dy != 0.0f) {
+			shape = new OffsetCenterOfMassShape(shape, Vec3(0, p.chassis_com_dy, 0));
+		}
 		add(RoverParts::kChassis, shape, Vec3::sZero(), Quat::sIdentity(), p.body_mass + p.panel_mass, p.friction);
 	}
 
-	const Vec3 rp(p.rocker_pivot[0], p.rocker_pivot[1], p.rocker_pivot[2]);
-	const Vec3 bp(p.bogie_pivot[0], p.bogie_pivot[1], p.bogie_pivot[2]);
+	const Vec3 rp(p.rocker_pivot[0], p.rocker_pivot[1], p.rocker_pivot[2] * ls);
+	const Vec3 bp(p.bogie_pivot[0], p.bogie_pivot[1], p.bogie_pivot[2] * ls);
 	const auto mirror = [](Vec3 v, int side) { return side == 0 ? v : Vec3(-v.GetX(), v.GetY(), v.GetZ()); };
 
 	// Barra diferencial: 7 cm acima dos pivôs, 10 cm atrás deles.
@@ -149,20 +159,20 @@ inline RoverParts BuildRover(JPH::PhysicsSystem &sys, JPH::GroupFilterTable *fil
 		o.bar_hinge = hinge(RoverParts::kChassis, RoverParts::kBar, bar_at, Y, Z, 30.0f, 0.0f);
 	}
 
-	RefConst<Shape> rocker_shape = new BoxShape(Vec3(0.015f, 0.02f, 0.26f), 0.005f);
-	RefConst<Shape> bogie_shape = new BoxShape(Vec3(0.015f, 0.02f, 0.15f), 0.005f);
+	RefConst<Shape> rocker_shape = new BoxShape(Vec3(0.015f, 0.02f, 0.26f * ls), 0.005f);
+	RefConst<Shape> bogie_shape = new BoxShape(Vec3(0.015f, 0.02f, 0.15f * ls), 0.005f);
 	RefConst<Shape> wheel_shape = new CylinderShape(0.5f * p.wheel_width, p.wheel_radius, 0.005f);
 	const Quat lay = Quat::sRotation(Z, 0.5f * JPH_PI);
 
 	for (int side = 0; side < 2; ++side) {
 		const int rk = RoverParts::kRocker0 + side, bg = RoverParts::kBogie0 + side;
-		add(rk, rocker_shape, mirror(Vec3(0.25f, -0.02f, 0.10f), side), Quat::sIdentity(), p.rocker_mass, p.friction);
-		add(bg, bogie_shape, mirror(Vec3(0.25f, -0.10f, -0.17f), side), Quat::sIdentity(), p.bogie_mass, p.friction);
+		add(rk, rocker_shape, mirror(Vec3(0.25f, -0.02f, 0.10f * ls), side), Quat::sIdentity(), p.rocker_mass, p.friction);
+		add(bg, bogie_shape, mirror(Vec3(0.25f, -0.10f, -0.17f * ls), side), Quat::sIdentity(), p.bogie_mass, p.friction);
 		o.rocker_hinge[side] = hinge(RoverParts::kChassis, rk, mirror(rp, side), X, Z, p.rocker_limit_deg, 0.0f);
 		o.bogie_hinge[side] = hinge(rk, bg, mirror(bp, side), X, Z, p.bogie_limit_deg, 0.0f);
 		for (int k = 0; k < 3; ++k) {
 			const int w = side * 3 + k;
-			const Vec3 at = mirror(Vec3(p.wheel_x, p.wheel_y, p.wheel_z[k]), side);
+			const Vec3 at = mirror(Vec3(p.wheel_x, p.wheel_y, p.wheel_z[k] * ls), side);
 			add(RoverParts::kWheel0 + w, wheel_shape, at, lay, p.wheel_mass, p.friction);
 			o.wheel_hinge[w] = hinge(k == 0 ? rk : bg, RoverParts::kWheel0 + w, at, X, Z, 0.0f, p.motor_torque);
 		}

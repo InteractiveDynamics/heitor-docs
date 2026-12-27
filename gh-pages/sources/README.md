@@ -249,6 +249,22 @@ godot --headless --path demo --fixed-fps 60 --script verify_rover.gd   # campo d
 
 Os vídeos do componente são trechos de 16 a 18 s (1280 px) das gravações de `lua.tscn`.
 
+## Que rover sobe mais? (`DossieExplorador` → `docs/multicorpo/explorador-rover.mdx`)
+
+Sem HTML de origem: escrito direto no componente. As tabelas de resultado e os
+gráficos **não são digitados**: saem de `resumo.json` e `img/*.svg`, escritos por
+`graficos.py`. De `gdjolt/`:
+
+```bash
+python3 tools/explorador/varrer.py                  # simula o que falta; retoma se parar
+python3 tools/explorador/varrer.py --limite-min 8   # o mesmo, em lotes de 8 min
+python3 tools/explorador/graficos.py                # análise, resumo e gráficos, sem simular
+python3 -m unittest discover tools/explorador/testes
+```
+
+As tabelas ficam em `gdjolt/tools/explorador/dados/*.csv`. O cache das simulações
+fica em `gdjolt/build/explorador/`, fora do git: sem ele, a varredura recomeça.
+
 ## Do carro ao rover, na Lua (`RoadmapRoverLunar` → `docs/roadmaps/semana-2026-12-16.mdx`)
 
 Sem roadmap de origem: registro escrito em 23/dez, depois da semana feita.

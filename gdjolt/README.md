@@ -177,7 +177,7 @@ G Lua/Terra, `[` `]` inclinação da rampa, R volta, H esconde o texto.
 | `src/lunar_soil.h` | o solo; também usado pelo banco |
 | `src/rover_rig.h` | a montagem e as medidas, com a fonte de cada uma |
 | `src/lunar_terrain.h` | crateras e pedras sintéticas |
-| `tools/rover_probe.cpp` | banco: `celula`, `parado`, `rampa`, `degrau`, `detalhe` |
+| `tools/rover_probe.cpp` | banco: `celula`, `parado`, `rampa`, `chegada`, `degrau`, `detalhe` |
 | `tools/prep_rover.py` | separa e redimensiona o modelo 3D |
 
 O que se mediu (22/dez/2026, 0,1 m/s, 8 e 16 sub-passos concordam):

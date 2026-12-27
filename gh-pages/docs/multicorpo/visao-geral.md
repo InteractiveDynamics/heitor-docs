@@ -74,6 +74,11 @@ limite, patinação e a conferência do banco contra uma conta de papel.
 **12 · [Um rover num chão que afunda](/docs/multicorpo/pragyan)** — o rover
 **Pragyan**, com a barra diferencial que faltava, sobre um **solo deformável**.
 Na Lua ele sobe 22° chegando do plano e 17° arrancando parado.
+
+**13 · [Que rover sobe mais?](/docs/multicorpo/explorador-rover)** — 227
+projetos sorteados com a arquitetura do Pragyan. O **raio da roda** é o que mais
+ajuda, desde que o motor aguente, e um rover de 14,4 kg sobe mais que o Pragyan
+nos cinco solos testados.
 :::
 
 ## Escopo previsto

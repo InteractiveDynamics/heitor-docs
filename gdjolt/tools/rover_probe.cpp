@@ -8,6 +8,24 @@
 //   rover_probe degrau [opções]     maior degrau rígido que sobe
 //   rover_probe detalhe --faixa=G   uma rampa, segundo a segundo
 //   opções: --gravity=1.62 --substeps=8 --speed=0.1 --cell=0.01 --no-diff --faixa=0,30,5 (rampa)
+//
+// Projeto do rover (sem opção, o Pragyan de rover_rig.h):
+//   --roda-raio=0.085 --roda-largura=0.069   m
+//   --massa=26        total, kg; rodas pela área r·b, o resto em proporção
+//   --massa-roda=0.75 kg por roda, no lugar da regra r·b
+//   --entre-eixos=0.68   frente a trás, m; escala rodas, pivôs e caixas em z
+//   --cm=0.226        centro de massa do rover inteiro acima do chão, m
+//   --torque=10       limite do motor por roda, N·m
+// Solo: --solo-n= --solo-kc= --solo-kphi= --solo-c= --solo-phi= --solo-K=   (SI, graus)
+//
+//   --iteracoes=N     iterações de velocidade do solver (padrão do Jolt: 10).
+//                     Roda pesada em braço leve, ou raio de 0,12 m para cima,
+//                     explode com 10, parada no plano, em qualquer sub-passo.
+//                     Com 40 anda no plano e ainda explode no degrau; com 160
+//                     bate com 320. O explorador usa 160.
+//
+//   --json            UM caso e um objeto JSON: parado, rampa --faixa=G,G,1
+//                     ou degrau --altura=H. É o que tools/explorador/ chama.
 #include <Jolt/Jolt.h>
 
 #include <Jolt/Core/Factory.h>
@@ -30,6 +48,23 @@ using namespace gdjolt;
 static float gG = 1.62f, gSpeed = 0.1f, gCell = 0.01f;
 static int gSub = 8, gFrom = 0, gTo = 30, gStep = 5; // faixa da rampa, em graus
 static bool gDiff = true, gCsv = false;
+static bool gJson = false;
+static int gIter = 0; // 0 = padrão do Jolt
+static float gStepH = -1.0f; // degrau único do modo --json
+static SoilParams gSoil;
+static RoverParams gRover;
+
+// Pragyan medido em rover_rig.h: a referência das opções de projeto.
+static float WheelBase(const RoverParams &p) { return (p.wheel_z[0] - p.wheel_z[2]) * p.length_scale; }
+
+/// Centro de massa do rover montado e parado, acima do chão. As alturas das
+/// peças são as de BuildRover.
+static float ComHeight(const RoverParams &p) {
+	const float chassis = p.body_mass * -0.008f + p.panel_mass * 0.37f + (p.body_mass + p.panel_mass) * p.chassis_com_dy;
+	const float m = chassis + p.bar_mass * (p.rocker_pivot[1] + 0.07f) + 2 * (p.rocker_mass * -0.02f + p.bogie_mass * -0.10f) +
+			6 * p.wheel_mass * p.wheel_y;
+	return p.RestHeight() + m / p.TotalMass();
+}
 
 struct Sim {
 	TempAllocatorImpl temp{ 16 * 1024 * 1024 };
@@ -51,6 +86,12 @@ struct Sim {
 
 	Sim(float slope_deg, float step_h, bool chegada = false) {
 		sys.Init(256, 0, 1024, 1024, bpl, ovb, ovo);
+		if (gIter > 0) {
+			PhysicsSettings ps = sys.GetPhysicsSettings();
+			ps.mNumVelocitySteps = (uint)gIter;
+			sys.SetPhysicsSettings(ps);
+		}
+		p = gRover;
 		const float a = DegreesToRadians(chegada ? 0 : slope_deg);
 		sys.SetGravity(Vec3(0, -gG * std::cos(a), -gG * std::sin(a)));
 		float top = 0;
@@ -61,14 +102,14 @@ struct Sim {
 			for (int i = 0; i < 6; ++i) {
 				float h;
 				Vec3 n;
-				terrain.Sample(i < 3 ? p.wheel_x : -p.wheel_x, p.wheel_z[i % 3], h, n);
+				terrain.Sample(i < 3 ? p.wheel_x : -p.wheel_x, p.wheel_z[i % 3] * p.length_scale, h, n);
 				top = std::max(top, h);
 			}
 		} else {
 			terrain.count = 256;
 			terrain.h.assign(256 * 256, 0.0f);
 		}
-		soil = std::make_unique<DeformableSoil>(&terrain, SoilParams(), gCell);
+		soil = std::make_unique<DeformableSoil>(&terrain, gSoil, gCell);
 		filter = MakeRoverGroupFilter(false);
 		p.differential = gDiff;
 		AddTerrainBody(sys, terrain, filter, p.friction);
@@ -83,6 +124,28 @@ struct Sim {
 	}
 	~Sim() { DestroyRover(sys, r); }
 
+	// Lidos a cada quadro, sem mexer na simulação. Zerados por ResetStats.
+	float tilt_max = 0, torque_peak = 0;
+	double torque_sum = 0, sink_sum = 0, load_sum = 0;
+	int frames = 0;
+	bool broken = false; // NaN ou tombamento
+
+	void ResetStats() { tilt_max = torque_peak = 0, torque_sum = sink_sum = load_sum = 0, frames = 0; }
+	void Stats(float dt) {
+		float torque = 0, sink = 0, load = 0;
+		for (int i = 0; i < 6; ++i) {
+			torque = std::max(torque, std::abs(r.wheel_hinge[i]->GetTotalLambdaMotor()) / dt);
+			sink = std::max(sink, wc[i].sinkage);
+			load += wc[i].normal_load;
+		}
+		const float t = Tilt();
+		tilt_max = std::max(tilt_max, t);
+		torque_peak = std::max(torque_peak, torque);
+		torque_sum += torque, sink_sum += sink, load_sum += load;
+		++frames;
+		if (!std::isfinite(Z()) || !std::isfinite(load) || !std::isfinite(t) || t > 60.0f) broken = true;
+	}
+
 	void Run(float secs, float fwd) {
 		const float dt = 1.0f / 60.0f / gSub;
 		for (int i = 0; i < (int)std::lround(secs * 60); ++i) {
@@ -90,11 +153,16 @@ struct Sim {
 			for (int k = 0; k < gSub; ++k) {
 				ApplySoil(r, p, *soil, dt, wc);
 				if (sys.Update(dt, 1, &temp, &jobs) != EPhysicsUpdateError::None) {
+					if (gJson) { broken = true; return; }
 					fprintf(stderr, "Falha no passo de física.\n");
 					exit(1);
 				}
 				if (entrada < 0 && Z() >= 1.5f) entrada = r.Chassis()->GetLinearVelocity().GetZ();
 				if (medir) no_trecho &= NoTrecho();
+			}
+			if (gJson) {
+				Stats(dt);
+				if (broken) return;
 			}
 		}
 	}
@@ -120,8 +188,8 @@ struct Sim {
 // Roda presa num trilho: afundamento e patinação impostos. O que o solo devolve
 // tem que bater com a integral sobre o arco, feita aqui sem usar a grade.
 static void CellTest() {
-	const SoilParams sp;
-	const RoverParams rp;
+	const SoilParams sp = gSoil;
+	const RoverParams rp = gRover;
 	const float r = rp.wheel_radius, b = rp.wheel_width, tan_phi = std::tan(DegreesToRadians(sp.phi_deg));
 	if (gCsv) {
 		puts("celula_m,afundamento_m,patinacao,W_grade_N,W_integral_N,dW_N,DP_grade_N,DP_integral_N,dDP_N,T_grade_Nm,T_integral_Nm,dT_Nm,command");
@@ -239,10 +307,80 @@ static void RampTest(bool chegada) {
 	}
 }
 
+static double Num(double v) { return std::isfinite(v) ? v : -1.0; } // JSON não tem NaN; `quebrou` avisa
+
+/// Um caso, um objeto JSON. Mesmas sequências dos modos em tabela.
+static int JsonCase(const char *mode) {
+	const bool flat = !strcmp(mode, "parado"), ramp = !strcmp(mode, "rampa"), step = !strcmp(mode, "degrau");
+	if ((!flat && !ramp && !step) || (step && gStepH <= 0) || (ramp && gFrom != gTo)) {
+		fprintf(stderr, "--json pede parado, rampa --faixa=G,G,1 ou degrau --altura=H\n");
+		return 1;
+	}
+	Sim s(ramp ? (float)gFrom : 0.0f, step ? gStepH : 0.0f);
+	double still_load = 0, still_sink = 0, still_tilt = 0, advance = 0, creep = 0, time = 0, slip = 0;
+	bool climbs = false;
+	if (step) {
+		s.Run(1, 0);
+		s.ResetStats();
+		const float limit = 1.0f + s.p.wheel_radius;
+		float t = 0;
+		for (; !s.broken && t < 40 * 0.1f / std::min(gSpeed, 0.1f) && s.RearZ() < limit; t += 0.1f) s.Run(0.1f, 1);
+		time = t;
+		climbs = !s.broken && s.RearZ() >= limit;
+	} else {
+		s.Run(flat ? 5 : 3, 0);
+		for (int i = 0; i < 6; ++i) {
+			still_load += s.wc[i].normal_load;
+			still_sink = std::max(still_sink, (double)s.wc[i].sinkage);
+		}
+		still_tilt = s.Tilt();
+		if (ramp && !s.broken) {
+			const float z0 = s.Z();
+			s.Run(10, 0);
+			creep = s.Z() - z0;
+			if (!s.broken) s.Run(5, 1);
+		}
+		s.ResetStats();
+		const float z1 = s.Z();
+		if (!s.broken) s.Run(10, 1);
+		advance = s.Z() - z1;
+		slip = 1 - advance / (10 * gSpeed);
+		time = 10;
+		climbs = !s.broken && advance >= 0.05f; // corte do explorador; o avanço vai junto
+	}
+	const RoverParams &p = s.p;
+	const int n = std::max(1, s.frames);
+	printf("{\"modo\":\"%s\",\"rampa_graus\":%d,\"degrau_m\":%.4f,", mode, ramp ? gFrom : 0, step ? gStepH : 0.0f);
+	printf("\"gravidade\":%.4f,\"celula_m\":%.4f,\"subpassos\":%d,\"iteracoes\":%d,\"velocidade\":%.4f,", gG, gCell, gSub, s.sys.GetPhysicsSettings().mNumVelocitySteps, gSpeed);
+	printf("\"roda_raio\":%.5f,\"roda_largura\":%.5f,\"massa\":%.4f,\"massa_roda\":%.4f,\"massa_corpo\":%.4f,", p.wheel_radius,
+			p.wheel_width, p.TotalMass(), p.wheel_mass, p.body_mass);
+	printf("\"entre_eixos\":%.4f,\"cm_altura\":%.4f,\"torque_limite\":%.4f,", WheelBase(p), ComHeight(p), p.motor_torque);
+	printf("\"solo\":{\"n\":%g,\"kc\":%g,\"kphi\":%g,\"c\":%g,\"phi\":%g,\"K\":%g},", gSoil.n, gSoil.k_c, gSoil.k_phi,
+			gSoil.cohesion, gSoil.phi_deg, gSoil.shear_K);
+	printf("\"quebrou\":%s,\"sobe\":%s,\"avanco_m\":%.5f,\"escorre_freado_m\":%.5f,\"patinacao\":%.5f,\"tempo_s\":%.1f,",
+			s.broken ? "true" : "false", climbs ? "true" : "false", Num(advance), Num(creep), Num(slip), time);
+	printf("\"carga_parado_N\":%.4f,\"afunda_parado_m\":%.6f,\"inclina_parado_graus\":%.4f,", Num(still_load), Num(still_sink), Num(still_tilt));
+	printf("\"afunda_medio_m\":%.6f,\"carga_media_N\":%.4f,\"torque_medio\":%.4f,\"torque_pico\":%.4f,\"inclina_max_graus\":%.4f}\n",
+			Num(s.sink_sum / n), Num(s.load_sum / n), Num(s.torque_sum / n), Num(s.torque_peak), Num(s.tilt_max));
+	return 0;
+}
+
 int main(int argc, char **argv) {
 	const char *mode = argc > 1 ? argv[1] : "";
 	const bool chegada = !strcmp(mode, "chegada");
 	if (chegada) gSpeed = 0.2f;
+	float mass = 0, wheel_mass = 0, base = 0, com = 0;
+	auto opt = [](const char *a, const char *name, float &out) {
+		const size_t n = strlen(name);
+		if (strncmp(a, name, n)) return false;
+		char *end;
+		out = strtof(a + n, &end);
+		if (end == a + n || *end || !std::isfinite(out)) {
+			fprintf(stderr, "valor inválido: %s\n", a);
+			exit(1);
+		}
+		return true;
+	};
 	for (int i = 2; i < argc; ++i) {
 		const char *a = argv[i];
 		if (!strncmp(a, "--gravity=", 10)) gG = (float)atof(a + 10);
@@ -252,14 +390,41 @@ int main(int argc, char **argv) {
 		else if (!strncmp(a, "--faixa=", 8)) sscanf(a + 8, "%d,%d,%d", &gFrom, &gTo, &gStep);
 		else if (!strcmp(a, "--csv")) gCsv = true;
 		else if (!strcmp(a, "--no-diff")) gDiff = false;
+		else if (!strncmp(a, "--iteracoes=", 12)) gIter = atoi(a + 12);
+		else if (!strcmp(a, "--json")) gJson = true;
+		else if (opt(a, "--altura=", gStepH) || opt(a, "--roda-raio=", gRover.wheel_radius) ||
+				opt(a, "--roda-largura=", gRover.wheel_width) || opt(a, "--massa=", mass) || opt(a, "--massa-roda=", wheel_mass) ||
+				opt(a, "--entre-eixos=", base) || opt(a, "--cm=", com) || opt(a, "--torque=", gRover.motor_torque) ||
+				opt(a, "--solo-n=", gSoil.n) || opt(a, "--solo-kc=", gSoil.k_c) || opt(a, "--solo-kphi=", gSoil.k_phi) ||
+				opt(a, "--solo-c=", gSoil.cohesion) || opt(a, "--solo-phi=", gSoil.phi_deg) || opt(a, "--solo-K=", gSoil.shear_K)) {}
 		else { fprintf(stderr, "opção desconhecida: %s\n", a); return 1; }
 	}
 	if (!(gG > 0 && gG < 100 && gSpeed > 0 && gSpeed < 100 && gCell >= 0.001 && gCell <= 1)
 			|| gSub < 1 || gSub > 256 || gStep < 1 || gStep > 360 || gTo > 90 || gFrom < -90
-			|| (gCsv && !chegada && strcmp(mode, "rampa") && strcmp(mode, "celula"))) return 1;
+			|| (gCsv && !chegada && strcmp(mode, "rampa") && strcmp(mode, "celula")) || (gCsv && gJson)) return 1;
+	{
+		const RoverParams ref; // Pragyan
+		RoverParams &p = gRover;
+		if (wheel_mass > 0) p.wheel_mass = wheel_mass;
+		else if (p.wheel_radius != ref.wheel_radius || p.wheel_width != ref.wheel_width)
+			p.wheel_mass = ref.wheel_mass * (p.wheel_radius * p.wheel_width) / (ref.wheel_radius * ref.wheel_width);
+		if (mass > 0) {
+			// Barra, painel, rockers e bogies acompanham a massa total; o corpo fica com o resto.
+			const float k = mass / ref.TotalMass();
+			p.bar_mass *= k, p.panel_mass *= k, p.rocker_mass *= k, p.bogie_mass *= k;
+		}
+		if (mass > 0 || p.wheel_mass != ref.wheel_mass) p.body_mass += (mass > 0 ? mass : ref.TotalMass()) - p.TotalMass();
+		if (base > 0) p.length_scale = base / WheelBase(ref);
+		if (com > 0) p.chassis_com_dy = (com - ComHeight(p)) * p.TotalMass() / (p.body_mass + p.panel_mass);
+		if (p.body_mass <= 0 || p.wheel_radius <= 0 || p.wheel_width <= 0.01f || p.motor_torque <= 0 || gCell <= 0 || gSub <= 0) {
+			fprintf(stderr, "projeto impossível: corpo com %.2f kg, roda %.3f × %.3f m\n", p.body_mass, p.wheel_radius, p.wheel_width);
+			return 1;
+		}
+	}
 	RegisterDefaultAllocator();
 	Factory::sInstance = new Factory();
 	RegisterTypes();
+	if (gJson) return JsonCase(mode);
 	if (!gCsv) printf("g=%.2f · %d sub-passos · %.2f m/s · célula %.0f mm · diferencial %s\n", gG, gSub, gSpeed, gCell * 1000, gDiff ? "sim" : "NÃO");
 
 	if (!strcmp(mode, "celula")) {
@@ -288,7 +453,7 @@ int main(int argc, char **argv) {
 			const float z0 = s.Z();
 			s.Run(1, 1);
 			printf("  %2d s  anda %+.3f m/s  borda f/m/t %.3f %.3f %.3f m/s  torque %.2f %.2f %.2f N·m  carga %.1f %.1f %.1f  afunda %.1f %.1f %.1f  tração %.2f\n",
-					i, s.Z() - z0, RoverWheelSpin(s.r, 0) * 0.085f, RoverWheelSpin(s.r, 1) * 0.085f, RoverWheelSpin(s.r, 2) * 0.085f,
+					i, s.Z() - z0, RoverWheelSpin(s.r, 0) * s.p.wheel_radius, RoverWheelSpin(s.r, 1) * s.p.wheel_radius, RoverWheelSpin(s.r, 2) * s.p.wheel_radius,
 					-s.wc[0].torque.GetX(), -s.wc[1].torque.GetX(), -s.wc[2].torque.GetX(),
 					s.wc[0].normal_load, s.wc[1].normal_load, s.wc[2].normal_load,
 					1000 * s.wc[0].sinkage, 1000 * s.wc[1].sinkage, 1000 * s.wc[2].sinkage,
