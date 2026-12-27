@@ -13,6 +13,7 @@
 // checkout com fetch-depth: 0. Com clone raso, todo arquivo pareceria
 // adicionado no mesmo commit.
 
+import {isDraft} from '@docusaurus/utils';
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -102,8 +103,10 @@ export default function ultimaDoc(context) {
         .filter((f) => /^semana-.*\.mdx?$/.test(f))
         .sort()
         .reverse()
-        .map((f) => {
+        .flatMap((f) => {
           const fm = frontmatter(fs.readFileSync(path.join(pasta, f), 'utf8'));
+          // A lista da home lê o disco e precisa da mesma visibilidade das rotas.
+          if (isDraft({frontMatter: {draft: fm.draft === 'true'}})) return [];
           const [periodo, ...tema] = (fm.sidebar_label || fm.title).split(' · ');
           return {
             permalink: `/docs/roadmaps/${f.replace(/\.mdx?$/, '')}`,
