@@ -204,3 +204,72 @@ cursos e torque (OmniLRS), geometria da barra diferencial e atrito roda–rocha
 (meus). Fora do modelo: garras, solo empurrado para os lados, afundar mais por
 patinar e mudança das constantes do solo com a gravidade.
 O Pragyan foi feito para 1 cm/s; a demo anda a 20 cm/s.
+
+## Roda isolada e ensaios de dezembro
+
+Em `gdjolt`, compile apenas os bancos contra a biblioteca estática **já existente**.
+Use o `JOLT_ROOT` correspondente à biblioteca. Nesta cópia, a ABI aceita os
+[cabeçalhos desta revisão](https://github.com/jrouwe/JoltPhysics/tree/a4b24c3fadd7eade0435f27e9d6a07564273eb5f)
+em `build/abi/Jolt` (5.6.1), apesar do 5.6.0 do cache do CMake.
+Caso falte a pasta ignorada, este trecho recupera só os cabeçalhos em `gdjolt`.
+
+```bash
+mkdir -p build/abi
+curl --fail --location https://codeload.github.com/jrouwe/JoltPhysics/tar.gz/a4b24c3fadd7eade0435f27e9d6a07564273eb5f | tar -xz -C build/abi --strip-components=1 --wildcards '*/Jolt/*.h' '*/Jolt/*.inl'
+```
+
+Com os cabeçalhos e a biblioteca compatíveis, compile em sequência.
+
+```bash
+export JOLT_ROOT=build/abi
+./tools/build_probe.sh wheel_probe && ./build/tools/wheel_probe --sanity
+./tools/build_probe.sh rover_probe
+```
+
+Da **raiz do repositório**, refaça a tabela da roda com um comando.
+A varredura roda os controles antes da matriz. Para comparar sem substituir
+os CSV de referência, use outro destino, por exemplo `--out=gdjolt/build/repeticao`.
+
+```bash
+gdjolt/build/tools/wheel_probe --sweep --out=gdjolt/results/roda-degrau
+```
+
+`--trial --height=0.0085` roda uma altura em metros e `--bisect` procura uma
+fronteira. Os dois aceitam `--shape=cilindro` ou `--shape=esfera`,
+`--radius=0.085 --mu=1 --speed=0.05 --substeps=8 --vsteps=30 --psteps=6 --box=0`
+e, só no cilindro, `--convex=0`. Estes valores são os padrões. Use `--out=DIR`
+em diretório separado para gravar o detalhe. Sem ele, a saída vai ao terminal.
+Os parâmetros `--slop` e `--tolerance` estão em metros, e `--epa` é o critério
+relativo de parada do cálculo de profundidade. A referência usa 0,0001r,
+0,00001r e 10⁻⁸, respectivamente. O motor aplica só torque. Nenhuma guia segura a roda contra a quina.
+O [balanço de forças](results/roda-degrau/deducao.md) explica por que o limite aqui é diferente
+do calculado em `degrau_quasiestatico.py` para o 4×4.
+
+- Em `limites.csv`, L é a maior altura que subiu, U a falha vizinha. Os erros
+  são 100(h/h* − 1) em cada ponta. Um campo vazio indica dado inaplicável ou
+  busca suspensa, conforme `estado`. A caixa arredondada fica fora desse erro.
+- `tentativas.csv` e `contatos.csv` não são versionados: a varredura acima os
+  refaz, e o verificador precisa deles.
+- Em `tentativas.csv`, `caso,id` identifica uma execução. Separe o movimento
+  observado (`bruto`) da aceitação física (`valida,motivo`). Os sufixos
+  `_r` indicam frações do raio. `contatos.csv` acrescenta o passo e registra os
+  primeiros impulsos dos controles e das repetições na fronteira. A projeção
+  usa a resultante no plano YZ e a normal orientada da caixa para a roda.
+- Em `rampas.csv`, a chave é modo, gravidade, subpassos e grau. `rampa`
+  inclina a gravidade e parte do repouso. `chegada` usa gravidade vertical e a
+  pista Ramp. `entrada_m_s` é a velocidade longitudinal do centro em z = 1,5 m.
+  `dz_a_m` e `dz_b_m` são os avanços nos dois últimos períodos de 5 s.
+  `sem_tempo` indica que alguma traseira ainda estava na entrada da rampa.
+- Em `solo.csv`, a chave é célula, afundamento e patinação. W é a carga,
+  DP a tração líquida e T o torque. As diferenças são grade menos integral.
+
+```bash
+gdjolt/build/tools/rover_probe rampa --gravity=1.62 --speed=0.1 --substeps=8 --cell=0.01 --faixa=0,30,1 --csv
+gdjolt/build/tools/rover_probe chegada --gravity=1.62 --speed=0.2 --substeps=8 --cell=0.01 --faixa=0,30,1 --csv
+gdjolt/build/tools/rover_probe celula --cell=0.01 --csv
+python3 gdjolt/tools/verificar_degrau.py
+```
+
+Repita as rampas com 16 subpassos e ambas as séries com gravidade 9,81.
+Repita a célula com 0,005 m. A coluna `command` reproduz a linha a partir da raiz.
+O verificador lê os cinco arquivos salvos. Veja o [registro da execução](results/roda-degrau/execucao.md).

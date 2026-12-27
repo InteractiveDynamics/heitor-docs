@@ -28,3 +28,7 @@ demo/buggy/*
 demo/rover/*
 !demo/rover/*.glb
 !demo/rover/LICENSE.txt
+
+# Tabelas grandes da roda isolada (12 MB); `wheel_probe --sweep` refaz.
+results/roda-degrau/contatos.csv
+results/roda-degrau/tentativas.csv
