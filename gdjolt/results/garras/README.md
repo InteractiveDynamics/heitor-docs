@@ -13,6 +13,8 @@ As conclusões de ontem resistem. Números da Lua, com 60 projetos pareados, sal
 
 O peso do motor quase não mexe na rampa: mediana de 0°, no piso e no teto.
 
+**Os degraus daqui têm a quina arredondada do Jolt, de até 50 mm.** Com quina viva, todos sobem menos ([dados do explorador](../../tools/explorador/dados/projetos.csv)). Compare os degraus desta página só entre si. As rampas não mudam.
+
 ![Rampa máxima na Lua, ontem contra hoje, em dois quadros: com garra; com garra e motor que pesa](antes_depois.svg)
 
 **O valor absoluto da rampa é otimista.** Contra o ensaio de Ding, a roda *lisa* do banco puxa 2,5 vezes o medido com 60 % de patinação, e é nessa faixa que o rover trabalha no limite. Isso já valia ontem. Confie na comparação entre projetos mais do que nos graus.

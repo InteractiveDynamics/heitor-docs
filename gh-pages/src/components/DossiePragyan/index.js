@@ -71,13 +71,13 @@ const LIMITES = [
   ['largado parado em solo intacto, a 0,1 m/s', '17°', '13°'],
 ];
 
-// `rover_probe degrau`, 8 / 16 sub-passos.
+// `rover_probe degrau --json --altura=H --edge-radius=0`, 8 / 16 sub-passos.
 const DEGRAU = [
+  ['3 cm', 'sobe', 'sobe'],
   ['4 cm', 'sobe', 'sobe'],
-  ['6 cm', 'sobe', 'sobe'],
-  ['8 cm', 'sobe', 'não sobe / sobe'],
-  ['10 cm', 'não sobe', 'não sobe'],
-  ['12 cm', 'não sobe', 'não sobe'],
+  ['5 cm', 'sobe', 'sobe / não sobe'],
+  ['6 cm', 'não sobe', 'não sobe'],
+  ['8 cm', 'não sobe', 'não sobe'],
 ];
 
 function Tabela({cab, linhas}) {
@@ -350,9 +350,14 @@ export default function DossiePragyan() {
         <h3>Degrau rígido, 0,1 m/s (8 / 16 sub-passos quando diferem)</h3>
         <Tabela cab={['Degrau', 'Lua', 'Terra']} linhas={DEGRAU} />
         <p>
-          A roda tem 8,5 cm de raio, então o rover sobe perto de um raio de
-          roda. Na Terra, 8 cm é caso de fronteira: muda com o número de
+          A roda tem 8,5 cm de raio, então o rover sobe pouco mais de meio raio
+          de roda. Na Terra, 5 cm é caso de fronteira: muda com o número de
           sub-passos.
+        </p>
+        <p>
+          <b>Correção de 28/12:</b> esta tabela dizia 8 cm. O Jolt arredonda a
+          aresta das caixas com até 5 cm de raio, e o degrau é uma caixa. Para
+          uma roda de 8,5 cm, isso é quase uma rampa. Agora a quina é viva.
         </p>
       </section>
 
@@ -395,7 +400,7 @@ export default function DossiePragyan() {
 ./tools/build_probe.sh rover_probe          # compilar o banco
 ./build/tools/rover_probe celula            # solo contra a integral
 ./build/tools/rover_probe rampa --faixa=16,19,1
-./build/tools/rover_probe degrau --gravity=9.81`}</code>
+./build/tools/rover_probe degrau --gravity=9.81 --edge-radius=0`}</code>
           </pre>
         </div>
         <p>

@@ -88,7 +88,7 @@ export default function RoadmapRoverLunar() {
             <h3>Medir e gravar</h3>
             <ol className="steps">
               <li>Achar a maior rampa na Lua e na Terra, chegando embalado e arrancando parado.</li>
-              <li>Achar o maior degrau rígido: 8 cm na Lua, com roda de 8,5 cm de raio.</li>
+              <li>Achar o maior degrau rígido: 8 cm na Lua, com roda de 8,5 cm de raio (corrigido em 28/12 para 5 cm, com quina viva).</li>
               <li>Gravar quatro vídeos: relevo, pedras e duas rampas.</li>
             </ol>
             <span className="doit">

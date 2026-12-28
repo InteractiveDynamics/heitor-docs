@@ -169,6 +169,15 @@ export default function DossieExplorador() {
         carga. Todas as rodas desta página são menores que isso. A página
         compara projetos dentro do mesmo modelo. Ela não prevê um rover real.
       </div>
+
+      <div className="callout">
+        <b>Correção de 28/12:</b> as alturas de degrau desta página caíram. O Jolt
+        arredonda a aresta das caixas com até 5 cm de raio, e o degrau é uma
+        caixa. Refiz os {R.medidos} projetos e o Pragyan com quina viva: na Lua, a
+        mediana foi de 8 para {n(R.distribuicao.degrau_lua.mediana)} cm, e o
+        Pragyan, de 9 para {n(R.pragyan.degrau_lua)} cm. A ordem entre os projetos quase não
+        mudou (Spearman de 0,98). As rampas são as mesmas.
+      </div>
       <div className="hero-meta">
         <span>
           a entrada anterior · <a href={pragyanHref}>Um rover num chão que afunda</a>
@@ -193,7 +202,7 @@ export default function DossieExplorador() {
         </p>
         <p>
           Cada projeto faz, na Lua e na Terra, a rampa <b>largado parado</b>, de
-          1° em 1°, e o degrau rígido, de 1 em 1 cm, sempre a 0,1 m/s. O solo é
+          1° em 1°, e o degrau rígido de quina viva, de 1 em 1 cm, sempre a 0,1 m/s. O solo é
           o mesmo para todos, o solo B do dossiê do Pragyan.
         </p>
         <h3>O que é medido, o que tem fonte e o que é suposição</h3>
@@ -268,8 +277,8 @@ export default function DossieExplorador() {
           </li>
           <li>
             <b>A altura do centro de massa quase não conta.</b> Nenhum projeto
-            tombou no limite dele. O intervalo só se afasta do zero no degrau na
-            Terra, e por pouco.
+            tombou no limite dele. Nas quatro medidas, o intervalo passa pelo
+            zero.
           </li>
         </ul>
         <Grafico src={svgDispersao} h={600} alt="Rampa máxima contra cada um dos seis parâmetros, Lua e Terra">
@@ -428,6 +437,7 @@ export default function DossieExplorador() {
           <div className="fname">de gdjolt/</div>
           <pre>
             <code>{`python3 tools/explorador/varrer.py       # refaz a varredura; retoma se parar
+python3 tools/explorador/varrer.py --fase=degrau   # refaz só os degraus
 python3 tools/explorador/graficos.py     # refaz análise, tabelas e gráficos
 ./build/tools/rover_probe rampa --json --faixa=20,20,1 --roda-raio=0.13 --iteracoes=160`}</code>
           </pre>

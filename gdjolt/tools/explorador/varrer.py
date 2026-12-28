@@ -34,7 +34,9 @@ LUA, TERRA = 1.62, 9.81
 CORPOS = {"lua": LUA, "terra": TERRA}
 # Rampa e plano com 5 mm, porque rover leve toca menos de 3 células de 10 mm.
 # Degrau com 10 mm: quem decide é o contato rígido com a quina.
-NUM = {"celula": 0.005, "celula_degrau": 0.01, "subpassos": 8, "iteracoes": 160}
+# A quina é viva: o Jolt arredonda a caixa com 50 mm se ninguém pedir, e isso
+# dava de 2 a 5 cm de degrau a mais.
+NUM = {"celula": 0.005, "celula_degrau": 0.01, "subpassos": 8, "iteracoes": 160, "quina": 0}
 
 SOLOS = {  # Carrier, LPI/USRA: os cinco solos do projeto do LRV, em SI
     "A": {"c": 0, "phi": 31, "K": 0.0102, "kc": 0},
@@ -75,7 +77,7 @@ class Projeto:
         return self.caso("rampa", corpo, f"--faixa={g},{g},1")
 
     def degrau(self, corpo, cm):
-        return self.caso("degrau", corpo, f"--altura={cm / 100}")
+        return self.caso("degrau", corpo, f"--altura={cm / 100}", f"--edge-radius={self.num['quina']:g}")
 
     def teto_degrau(self):
         return int(200 * self.p["raio"] + 1e-6)  # até 2 raios, em cm
@@ -118,11 +120,16 @@ class Projeto:
                 f"torque_limite_{corpo}": limite["torque_medio"] if limite else "",
                 f"torque_atolado_{corpo}": acima["torque_medio"] if acima else "",
             })
-            d = self.degrau_max(corpo, c[f"degrau_{corpo}"])
-            acima = self.degrau(corpo, d + 1) if d < self.teto_degrau() else None
-            out[f"degrau_{corpo}"] = d
-            out[f"tombou_degrau_{corpo}"] = int(bool(acima and acima["quebrou"]))
+            out.update(self.medir_degrau(corpo, c[f"degrau_{corpo}"]))
         return out
+
+    def medir_degrau(self, corpo, chute):
+        d = self.degrau_max(corpo, chute)
+        acima = self.degrau(corpo, d + 1) if d < self.teto_degrau() else None
+        return {f"degrau_{corpo}": d, f"tombou_degrau_{corpo}": int(bool(acima and acima["quebrou"]))}
+
+    def medir_degraus(self, chutes):
+        return {k: v for c in CORPOS for k, v in self.medir_degrau(c, chutes[f"degrau_{c}"]).items()}
 
 
 def em_paralelo(tarefas, procs, motor, rotulo):
@@ -258,6 +265,53 @@ def fase_solo(motor, procs, linhas):
     return len(r) == len(tarefas)
 
 
+def ler_csv(nome):
+    with open(os.path.join(DADOS, nome), newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def fase_degrau(motor, procs):
+    """Refaz só os degraus sobre os CSV que já existem; as rampas ficam como
+    estão. Grava só se todos os projetos saírem."""
+    linhas = ler_csv("projetos.csv")
+    medidos = [l for l in linhas if not l["falha"]]
+    projeto = lambda l, n=None: Projeto(motor, {k: float(l[k]) for k in am.FAIXAS}, n)
+    r = em_paralelo([(l["id"], lambda l=l: projeto(l).medir_degraus(
+        {f"degrau_{c}": max(1, round(0.7 * float(l[f"degrau_{c}"]))) for c in CORPOS})) for l in medidos], procs, motor, "degrau")
+    if len(r) < len(medidos):
+        return False
+    for l in medidos:
+        l.update({"falha": str(r[l["id"]])} if isinstance(r[l["id"]], Falhou) else r[l["id"]])
+    por_id = {l["id"]: l for l in linhas}
+
+    conv = ler_csv("convergencia.csv")
+    alvo = [l for l in conv if not l["falha"]]
+    rc = em_paralelo([((l["id"], l["mudanca"]), lambda l=l: projeto(por_id[l["id"]], NUMERICAS[l["mudanca"]]).medir_degraus(
+        {f"degrau_{c}": int(por_id[l["id"]][f"degrau_{c}"]) for c in CORPOS})) for l in alvo], procs, motor, "convergência")
+    mono = [l for l in ler_csv("monotonia.csv") if l["tipo"] != "degrau"]
+    faixa = []
+    for i in dict.fromkeys(l["id"] for l in mono):
+        for c in CORPOS:
+            lim, P = int(por_id[i][f"degrau_{c}"]), projeto(por_id[i])
+            faixa += [((i, c, h, lim), lambda P=P, c=c, h=h: P.degrau(c, h)["sobe"])
+                      for h in range(max(1, lim - 4), min(P.teto_degrau(), lim + 4) + 1)]
+    rm = em_paralelo(faixa, procs, motor, "monotonia")
+    if len(rc) < len(alvo) or len(rm) < len(faixa):
+        return False
+    for l in alvo:
+        x = rc[l["id"], l["mudanca"]]
+        if isinstance(x, Falhou):
+            l["falha"] = str(x)
+        else:
+            l.update({k: v for c in CORPOS for k, v in (
+                (f"degrau_{c}_base", por_id[l["id"]][f"degrau_{c}"]), (f"degrau_{c}", x[f"degrau_{c}"]))})
+    mono += [{"id": i, "tipo": "degrau", "corpo": c, "valor": h, "limite_busca": lim, "sobe": int(rm[i, c, h, lim]),
+              "contradiz": int(rm[i, c, h, lim] != (h <= lim))} for (i, c, h, lim), _ in faixa if not isinstance(rm[i, c, h, lim], Falhou)]
+    for nome, ls in (("projetos.csv", linhas), ("convergencia.csv", conv), ("monotonia.csv", mono)):
+        gravar_csv(nome, ls)
+    return True
+
+
 def compilar():
     """Recompila se algum fonte for mais novo que o banco."""
     if not os.path.exists(BANCO) or os.path.getmtime(BANCO) < max(map(os.path.getmtime, FONTES)):
@@ -266,9 +320,10 @@ def compilar():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--fase", default="tudo", choices=["tudo", "piloto", "varredura", "monotonia", "convergencia", "solo"])
+    ap.add_argument("--fase", default="tudo", choices=["tudo", "piloto", "varredura", "monotonia", "convergencia", "solo", "degrau"],
+                    help="degrau: refaz só os degraus dos CSV salvos")
     ap.add_argument("--limite-min", type=float, help="para de começar simulações depois deste tempo")
-    ap.add_argument("--procs", type=int, default=2, choices=[1, 2])
+    ap.add_argument("--procs", type=int, default=2, choices=range(1, 5))
     ap.add_argument("--tempo-limite", type=float, default=240, help="segundos por simulação")
     ap.add_argument("--refazer-falhas", action="store_true")
     a = ap.parse_args()
@@ -287,6 +342,8 @@ def main():
             print("INCOMPLETO: rode de novo para continuar")
         sys.exit(0 if completo else 3)
 
+    if a.fase == "degrau":
+        fim(fase_degrau(motor, a.procs))
     if a.fase == "piloto":
         t = time.monotonic()
         linhas, ok = fase_varredura(motor, a.procs, lista[:7], nome=None)

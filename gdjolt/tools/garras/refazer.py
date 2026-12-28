@@ -81,7 +81,8 @@ class Projeto(ontem.Projeto):
     """O projeto de ontem, com opções a mais em toda simulação."""
 
     def __init__(self, motor, p, opcoes):
-        super().__init__(motor, p)
+        # Os dados salvos daqui são da quina padrão do Jolt, de 50 mm.
+        super().__init__(motor, p, {"quina": 0.05})
         self.opcoes = list(opcoes)
 
     def caso(self, modo, corpo, *extra):

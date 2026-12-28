@@ -192,8 +192,8 @@ O que se mediu (22/dez/2026, 0,1 m/s, 8 e 16 sub-passos concordam):
 O limite depende de como se chega: largado parado, o rover fica preso no próprio
 buraco e atola antes. Por isso 17° não é "o máximo que ele sobe".
 
-Degrau rígido na Lua: sobe 8 cm; 10 cm é caso de fronteira (muda com a velocidade
-e com o motor). `rover_probe celula` compara o solo com a integral de
+Degrau rígido na Lua, com quina viva (`--edge-radius=0`): sobe 5 cm e para em 6. Sem
+a opção, o Jolt arredonda a aresta com até 50 mm e o mesmo rover sobe 8 cm. `rover_probe celula` compara o solo com a integral de
 Bekker–Janosi sobre o arco: a carga bate em 0,5 % e a tração fica abaixo da conta
 (5 a 23 % com patinação de 20 a 60 %), convergindo com célula menor.
 
