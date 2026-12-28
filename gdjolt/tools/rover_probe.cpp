@@ -16,6 +16,9 @@
 //   --entre-eixos=0.68   frente a trás, m; escala rodas, pivôs e caixas em z
 //   --cm=0.226        centro de massa do rover inteiro acima do chão, m
 //   --torque=10       limite do motor por roda, N·m
+//   --massa-motor=0   kg SOMADOS no cubo de cada roda, depois de tudo acima
+// Garras (padrão: roda lisa):
+//   --garra-altura=0  m, além do raio · --garra-numero=12 · --garra-modelo=bekker|arco
 // Solo: --solo-n= --solo-kc= --solo-kphi= --solo-c= --solo-phi= --solo-K=   (SI, graus)
 //
 //   --iteracoes=N     iterações de velocidade do solver (padrão do Jolt: 10).
@@ -26,6 +29,9 @@
 //
 //   --json            UM caso e um objeto JSON: parado, rampa --faixa=G,G,1
 //                     ou degrau --altura=H. É o que tools/explorador/ chama.
+//
+//   rover_probe roda --carga=80 --patinacao=0.2 [opções]   uma roda sozinha, com
+//                     carga e patinação impostas, sem Jolt; sempre um objeto JSON
 #include <Jolt/Jolt.h>
 
 #include <Jolt/Core/Factory.h>
@@ -53,6 +59,8 @@ static int gIter = 0; // 0 = padrão do Jolt
 static float gStepH = -1.0f; // degrau único do modo --json
 static SoilParams gSoil;
 static RoverParams gRover;
+static float gMotor = 0;                   // kg por roda
+static float gLoad = 0, gSlip = -1;        // modo roda
 
 // Pragyan medido em rover_rig.h: a referência das opções de projeto.
 static float WheelBase(const RoverParams &p) { return (p.wheel_z[0] - p.wheel_z[2]) * p.length_scale; }
@@ -249,6 +257,47 @@ static void CellTest() {
 	}
 }
 
+/// Campos que só existem com garra ou motor ligados: sem eles, o JSON é o antigo.
+static void JsonExtras(const RoverParams &p) {
+	if (p.grouser.On()) {
+		printf("\"garra_altura\":%.5f,\"garra_numero\":%d,\"garra_modelo\":\"%s\",", p.grouser.height, p.grouser.count,
+				p.grouser.model == Grouser::kArc ? "arco" : "bekker");
+	}
+	if (gMotor > 0) printf("\"massa_motor\":%.5f,", gMotor);
+}
+
+// Uma roda num trilho, como nos ensaios publicados: velocidade e patinação
+// impostas, e a altura livre até o solo devolver a carga. A roda desce com
+// velocidade proporcional ao que falta de carga, sem inércia.
+static int WheelTest() {
+	const RoverParams &p = gRover;
+	const float r = p.wheel_radius, b = p.wheel_width, v = gSpeed, dt = 1.0f / 60.0f / gSub;
+	const float om = v / (r * (1 - gSlip)), travel = 1.0f, drag = gLoad / 0.02f; // N·s/m: desce a 2 cm/s sem apoio
+	Terrain t;
+	t.count = 64;
+	t.h.assign(64 * 64, 0.0f);
+	DeformableSoil soil(&t, gSoil, gCell);
+	RimShear rim;
+	double W = 0, DP = 0, T = 0, Z = 0, cells = 0;
+	int n = 0;
+	float y = r, vy = 0;
+	const int steps = (int)(travel / v / dt);
+	for (int i = 0; i < steps; ++i) {
+		const Quat rot = Quat::sRotation(Vec3::sAxisX(), std::fmod(om * dt * i, 2 * JPH_PI)) * Quat::sRotation(Vec3::sAxisZ(), -0.5f * JPH_PI);
+		const auto c = soil.Wheel(Vec3(0.003f, y, -0.5f + v * dt * i), rot, Vec3(0, vy, v), Vec3(om, 0, 0), r, b, dt, rim, p.grouser);
+		vy = (c.force.GetY() - gLoad) / drag;
+		y += vy * dt;
+		if (i >= steps / 2) W += c.force.GetY(), DP += c.force.GetZ(), T -= c.torque.GetX(), Z += r - y, cells += c.cells, ++n;
+	}
+	W /= n, DP /= n, T /= n, Z /= n;
+	const bool ok = std::isfinite(W) && std::isfinite(DP) && std::abs(W / gLoad - 1) < 0.02;
+	printf("{\"modo\":\"roda\",\"roda_raio\":%.5f,\"roda_largura\":%.5f,\"celula_m\":%.4f,\"velocidade\":%.4f,\"patinacao\":%.4f,", r, b, gCell, v, gSlip);
+	JsonExtras(p);
+	printf("\"carga_N\":%.4f,\"carga_medida_N\":%.4f,\"tracao_N\":%.4f,\"torque_Nm\":%.5f,\"afunda_m\":%.6f,\"celulas\":%.1f,\"equilibrio\":%s}\n",
+			gLoad, W, DP, T, Z, cells / n, ok ? "true" : "false");
+	return ok ? 0 : 2;
+}
+
 static void RampTest(bool chegada) {
 	if (gCsv) {
 		puts("modo,g_m_s2,graus,celula_m,subpassos,alvo_m_s,entrada_m_s,freado_m,dz_0_10_m,dz_10_20_m,dz_20_30_m,"
@@ -357,6 +406,7 @@ static int JsonCase(const char *mode) {
 	printf("\"entre_eixos\":%.4f,\"cm_altura\":%.4f,\"torque_limite\":%.4f,", WheelBase(p), ComHeight(p), p.motor_torque);
 	printf("\"solo\":{\"n\":%g,\"kc\":%g,\"kphi\":%g,\"c\":%g,\"phi\":%g,\"K\":%g},", gSoil.n, gSoil.k_c, gSoil.k_phi,
 			gSoil.cohesion, gSoil.phi_deg, gSoil.shear_K);
+	JsonExtras(p);
 	printf("\"quebrou\":%s,\"sobe\":%s,\"avanco_m\":%.5f,\"escorre_freado_m\":%.5f,\"patinacao\":%.5f,\"tempo_s\":%.1f,",
 			s.broken ? "true" : "false", climbs ? "true" : "false", Num(advance), Num(creep), Num(slip), time);
 	printf("\"carga_parado_N\":%.4f,\"afunda_parado_m\":%.6f,\"inclina_parado_graus\":%.4f,", Num(still_load), Num(still_sink), Num(still_tilt));
@@ -369,7 +419,8 @@ int main(int argc, char **argv) {
 	const char *mode = argc > 1 ? argv[1] : "";
 	const bool chegada = !strcmp(mode, "chegada");
 	if (chegada) gSpeed = 0.2f;
-	float mass = 0, wheel_mass = 0, base = 0, com = 0;
+	float mass = 0, wheel_mass = 0, base = 0, com = 0, lugs = 12;
+	bool lug_opt = false;
 	auto opt = [](const char *a, const char *name, float &out) {
 		const size_t n = strlen(name);
 		if (strncmp(a, name, n)) return false;
@@ -392,6 +443,10 @@ int main(int argc, char **argv) {
 		else if (!strcmp(a, "--no-diff")) gDiff = false;
 		else if (!strncmp(a, "--iteracoes=", 12)) gIter = atoi(a + 12);
 		else if (!strcmp(a, "--json")) gJson = true;
+		else if (!strcmp(a, "--garra-modelo=bekker")) gRover.grouser.model = Grouser::kBekker;
+		else if (!strcmp(a, "--garra-modelo=arco")) gRover.grouser.model = Grouser::kArc;
+		else if (opt(a, "--garra-altura=", gRover.grouser.height) || opt(a, "--garra-numero=", lugs)) lug_opt = true;
+		else if (opt(a, "--massa-motor=", gMotor) || opt(a, "--carga=", gLoad) || opt(a, "--patinacao=", gSlip)) {}
 		else if (opt(a, "--altura=", gStepH) || opt(a, "--roda-raio=", gRover.wheel_radius) ||
 				opt(a, "--roda-largura=", gRover.wheel_width) || opt(a, "--massa=", mass) || opt(a, "--massa-roda=", wheel_mass) ||
 				opt(a, "--entre-eixos=", base) || opt(a, "--cm=", com) || opt(a, "--torque=", gRover.motor_torque) ||
@@ -420,6 +475,20 @@ int main(int argc, char **argv) {
 			fprintf(stderr, "projeto impossível: corpo com %.2f kg, roda %.3f × %.3f m\n", p.body_mass, p.wheel_radius, p.wheel_width);
 			return 1;
 		}
+		if (lug_opt) p.grouser.count = (int)lugs;
+		if (p.grouser.height < 0 || p.grouser.height >= p.wheel_radius || lugs < 0 || lugs > 1000 || lugs != std::floor(lugs) || gMotor < 0) {
+			fprintf(stderr, "garra ou motor impossível: altura %.4f m, %g garras, motor %.3f kg\n", p.grouser.height, lugs, gMotor);
+			return 1;
+		}
+		// Depois do centro de massa pedido: ele desce, como desceria com motor no cubo.
+		if (gMotor > 0) p.wheel_mass += gMotor;
+	}
+	if (!strcmp(mode, "roda")) {
+		if (!(gLoad > 0) || !(gSlip >= 0 && gSlip < 1)) {
+			fprintf(stderr, "roda pede --carga=N (> 0) e --patinacao=S (de 0 a menos de 1)\n");
+			return 1;
+		}
+		return WheelTest();
 	}
 	RegisterDefaultAllocator();
 	Factory::sInstance = new Factory();
@@ -473,7 +542,7 @@ int main(int argc, char **argv) {
 					s.RearZ() >= limit ? "sobe    " : "não sobe", t, tilt);
 		}
 	} else {
-		fprintf(stderr, "uso: rover_probe celula|parado|rampa|chegada|detalhe|degrau [opções]\n");
+		fprintf(stderr, "uso: rover_probe celula|parado|rampa|chegada|detalhe|degrau|roda [opções]\n");
 		return 1;
 	}
 	return 0;

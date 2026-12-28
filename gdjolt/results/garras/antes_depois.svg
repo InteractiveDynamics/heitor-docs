@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" font-family="'IBM Plex Sans', system-ui, sans-serif"><title>Rampa máxima na Lua, antes e depois</title><desc>Horizontal: ontem, com roda lisa e motor sem peso. Vertical: hoje. Acima da diagonal o projeto melhorou. O tamanho do círculo é o número de projetos.</desc>
+<rect width="900" height="500" fill="#211e1a"/>
+<line x1="80.0" y1="392.3" x2="440.0" y2="392.3" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="396.3" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">0</text>
+<line x1="80.0" y1="346.2" x2="440.0" y2="346.2" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="350.2" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">5</text>
+<line x1="80.0" y1="300.0" x2="440.0" y2="300.0" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="304.0" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">10</text>
+<line x1="80.0" y1="253.8" x2="440.0" y2="253.8" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="257.8" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">15</text>
+<line x1="80.0" y1="207.7" x2="440.0" y2="207.7" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="211.7" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">20</text>
+<line x1="80.0" y1="161.5" x2="440.0" y2="161.5" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="165.5" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">25</text>
+<line x1="80.0" y1="115.4" x2="440.0" y2="115.4" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="119.4" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">30</text>
+<line x1="80.0" y1="69.2" x2="440.0" y2="69.2" stroke="#332f28" stroke-width="1" />
+<text x="72.0" y="73.2" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">35</text>
+<text x="72.0" y="419.4" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">não anda</text>
+<text x="107.7" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<text x="153.8" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">5</text>
+<text x="200.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">10</text>
+<text x="246.2" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">15</text>
+<text x="292.3" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">20</text>
+<text x="338.5" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">25</text>
+<text x="384.6" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">30</text>
+<text x="430.8" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">35</text>
+<text x="260.0" y="458.0" fill="#bdb5a5" font-size="13" text-anchor="middle" font-weight="400">ontem (graus)</text>
+<line x1="107.7" y1="392.3" x2="430.8" y2="69.2" stroke="#a0988a" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="80.0" y="36.0" fill="#efe9dc" font-size="15" text-anchor="start" font-weight="600">Com garra</text>
+<circle cx="310.8" cy="143.1" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>22° → 27°: p044, p025, p153</title></circle>
+<circle cx="273.8" cy="189.2" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>18° → 22°: p088, p240, p038</title></circle>
+<circle cx="246.2" cy="216.9" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>15° → 19°: p040, p110, p206</title></circle>
+<circle cx="292.3" cy="170.8" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>20° → 24°: p092, p009, p182</title></circle>
+<circle cx="227.7" cy="244.6" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>13° → 16°: p215, p050, p155</title></circle>
+<circle cx="264.6" cy="198.5" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>17° → 21°: p238, p198, p137</title></circle>
+<circle cx="264.6" cy="189.2" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>17° → 22°: pragyan, p008</title></circle>
+<circle cx="84.6" cy="415.4" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>−1° → −1°: p010, p196</title></circle>
+<circle cx="255.4" cy="207.7" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 20°: p195, p099</title></circle>
+<circle cx="310.8" cy="152.3" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>22° → 26°: p034, p029</title></circle>
+<circle cx="264.6" cy="207.7" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>17° → 20°: p151, p056</title></circle>
+<circle cx="107.7" cy="392.3" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>0° → 0°: p004, p247</title></circle>
+<circle cx="292.3" cy="189.2" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>20° → 22°: p173, p057</title></circle>
+<circle cx="236.9" cy="226.2" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>14° → 18°: p154, p246</title></circle>
+<circle cx="301.5" cy="161.5" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 25°: p089, p144</title></circle>
+<circle cx="301.5" cy="124.6" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 29°: p217</title></circle>
+<circle cx="200.0" cy="300.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>10° → 10°: p169</title></circle>
+<circle cx="320.0" cy="143.1" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>23° → 27°: p192</title></circle>
+<circle cx="126.2" cy="373.8" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>2° → 2°: p225</title></circle>
+<circle cx="283.1" cy="189.2" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>19° → 22°: p160</title></circle>
+<circle cx="255.4" cy="235.4" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 17°: p031</title></circle>
+<circle cx="301.5" cy="152.3" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 26°: p011</title></circle>
+<circle cx="246.2" cy="226.2" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>15° → 18°: p177</title></circle>
+<circle cx="163.1" cy="346.2" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>6° → 5°: p113</title></circle>
+<circle cx="320.0" cy="161.5" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>23° → 25°: p037</title></circle>
+<circle cx="301.5" cy="180.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 23°: p115</title></circle>
+<circle cx="273.8" cy="180.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>18° → 23°: p164</title></circle>
+<circle cx="218.5" cy="263.1" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>12° → 14°: p060</title></circle>
+<circle cx="292.3" cy="180.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>20° → 23°: p109</title></circle>
+<circle cx="338.5" cy="152.3" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>25° → 26°: p207</title></circle>
+<circle cx="135.4" cy="364.6" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>3° → 3°: p176</title></circle>
+<circle cx="283.1" cy="180.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>19° → 23°: p209</title></circle>
+<circle cx="255.4" cy="226.2" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 18°: p081</title></circle>
+<circle cx="236.9" cy="244.6" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>14° → 16°: p063</title></circle>
+<circle cx="283.1" cy="161.5" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>19° → 25°: p091</title></circle>
+<circle cx="310.8" cy="161.5" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>22° → 25°: p033</title></circle>
+<circle cx="163.1" cy="336.9" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>6° → 6°: p138</title></circle>
+<circle cx="255.4" cy="216.9" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 19°: p159</title></circle>
+<circle cx="320.0" cy="133.8" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>23° → 28°: p043</title></circle>
+<path d="M264.6 183.2L270.6 189.2L264.6 195.2L258.6 189.2Z" fill="#efe9dc" stroke="#211e1a" stroke-width="1.5"><title>pragyan: 17° → 22°</title></path>
+<line x1="264.6" y1="196.2" x2="278.6" y2="237.2" stroke="#a0988a" stroke-width="1" />
+<text x="270.6" y="249.2" fill="#efe9dc" font-size="13" text-anchor="start" font-weight="400">Pragyan</text>
+<path d="M310.8 137.1L316.8 143.1L310.8 149.1L304.8 143.1Z" fill="#efe9dc" stroke="#211e1a" stroke-width="1.5"><title>p044: 22° → 27°</title></path>
+<line x1="310.8" y1="150.1" x2="324.8" y2="171.1" stroke="#a0988a" stroke-width="1" />
+<text x="316.8" y="183.1" fill="#efe9dc" font-size="13" text-anchor="start" font-weight="400">p044</text>
+<line x1="500.0" y1="392.3" x2="860.0" y2="392.3" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="396.3" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">0</text>
+<line x1="500.0" y1="346.2" x2="860.0" y2="346.2" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="350.2" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">5</text>
+<line x1="500.0" y1="300.0" x2="860.0" y2="300.0" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="304.0" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">10</text>
+<line x1="500.0" y1="253.8" x2="860.0" y2="253.8" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="257.8" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">15</text>
+<line x1="500.0" y1="207.7" x2="860.0" y2="207.7" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="211.7" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">20</text>
+<line x1="500.0" y1="161.5" x2="860.0" y2="161.5" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="165.5" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">25</text>
+<line x1="500.0" y1="115.4" x2="860.0" y2="115.4" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="119.4" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">30</text>
+<line x1="500.0" y1="69.2" x2="860.0" y2="69.2" stroke="#332f28" stroke-width="1" />
+<text x="492.0" y="73.2" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">35</text>
+<text x="492.0" y="419.4" fill="#a0988a" font-size="12" text-anchor="end" font-weight="400">não anda</text>
+<text x="527.7" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">0</text>
+<text x="573.8" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">5</text>
+<text x="620.0" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">10</text>
+<text x="666.2" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">15</text>
+<text x="712.3" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">20</text>
+<text x="758.5" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">25</text>
+<text x="804.6" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">30</text>
+<text x="850.8" y="438.0" fill="#a0988a" font-size="12" text-anchor="middle" font-weight="400">35</text>
+<text x="680.0" y="458.0" fill="#bdb5a5" font-size="13" text-anchor="middle" font-weight="400">ontem (graus)</text>
+<line x1="527.7" y1="392.3" x2="850.8" y2="69.2" stroke="#a0988a" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="500.0" y="36.0" fill="#efe9dc" font-size="15" text-anchor="start" font-weight="600">Com garra e motor que pesa (piso)</text>
+<circle cx="684.6" cy="198.5" r="8.4" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>17° → 21°: pragyan, p238, p198, p137</title></circle>
+<circle cx="693.8" cy="189.2" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>18° → 22°: p088, p240, p038</title></circle>
+<circle cx="712.3" cy="170.8" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>20° → 24°: p092, p009, p182</title></circle>
+<circle cx="647.7" cy="244.6" r="7.810511776651531" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>13° → 16°: p215, p050, p155</title></circle>
+<circle cx="504.6" cy="415.4" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>−1° → −1°: p010, p196</title></circle>
+<circle cx="675.4" cy="207.7" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 20°: p195, p099</title></circle>
+<circle cx="730.8" cy="161.5" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>22° → 25°: p034, p033</title></circle>
+<circle cx="684.6" cy="207.7" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>17° → 20°: p151, p056</title></circle>
+<circle cx="527.7" cy="392.3" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>0° → 0°: p004, p247</title></circle>
+<circle cx="666.2" cy="226.2" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>15° → 18°: p177, p206</title></circle>
+<circle cx="712.3" cy="189.2" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>20° → 22°: p173, p057</title></circle>
+<circle cx="656.9" cy="226.2" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>14° → 18°: p154, p246</title></circle>
+<circle cx="730.8" cy="133.8" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>22° → 28°: p025, p153</title></circle>
+<circle cx="703.1" cy="180.0" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>19° → 23°: p209, p091</title></circle>
+<circle cx="721.5" cy="161.5" r="7.11126983722081" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 25°: p089, p144</title></circle>
+<circle cx="730.8" cy="143.1" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>22° → 27°: p044</title></circle>
+<circle cx="666.2" cy="207.7" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>15° → 20°: p040</title></circle>
+<circle cx="721.5" cy="143.1" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 27°: p217</title></circle>
+<circle cx="620.0" cy="300.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>10° → 10°: p169</title></circle>
+<circle cx="740.0" cy="143.1" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>23° → 27°: p192</title></circle>
+<circle cx="546.2" cy="373.8" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>2° → 2°: p225</title></circle>
+<circle cx="703.1" cy="189.2" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>19° → 22°: p160</title></circle>
+<circle cx="675.4" cy="235.4" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 17°: p031</title></circle>
+<circle cx="721.5" cy="152.3" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 26°: p011</title></circle>
+<circle cx="730.8" cy="152.3" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>22° → 26°: p029</title></circle>
+<circle cx="583.1" cy="346.2" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>6° → 5°: p113</title></circle>
+<circle cx="740.0" cy="152.3" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>23° → 26°: p037</title></circle>
+<circle cx="721.5" cy="180.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>21° → 23°: p115</title></circle>
+<circle cx="693.8" cy="180.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>18° → 23°: p164</title></circle>
+<circle cx="666.2" cy="216.9" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>15° → 19°: p110</title></circle>
+<circle cx="638.5" cy="263.1" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>12° → 14°: p060</title></circle>
+<circle cx="712.3" cy="180.0" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>20° → 23°: p109</title></circle>
+<circle cx="684.6" cy="170.8" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>17° → 24°: p008</title></circle>
+<circle cx="758.5" cy="143.1" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>25° → 27°: p207</title></circle>
+<circle cx="555.4" cy="364.6" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>3° → 3°: p176</title></circle>
+<circle cx="675.4" cy="226.2" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 18°: p081</title></circle>
+<circle cx="656.9" cy="244.6" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>14° → 16°: p063</title></circle>
+<circle cx="583.1" cy="336.9" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>6° → 6°: p138</title></circle>
+<circle cx="675.4" cy="216.9" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>16° → 19°: p159</title></circle>
+<circle cx="740.0" cy="133.8" r="6.2" fill="#c98f2a" fill-opacity="0.85" stroke="#211e1a" stroke-width="1.5"><title>23° → 28°: p043</title></circle>
+<path d="M684.6 192.5L690.6 198.5L684.6 204.5L678.6 198.5Z" fill="#efe9dc" stroke="#211e1a" stroke-width="1.5"><title>pragyan: 17° → 21°</title></path>
+<line x1="684.6" y1="205.5" x2="698.6" y2="246.5" stroke="#a0988a" stroke-width="1" />
+<text x="690.6" y="258.5" fill="#efe9dc" font-size="13" text-anchor="start" font-weight="400">Pragyan</text>
+<path d="M730.8 137.1L736.8 143.1L730.8 149.1L724.8 143.1Z" fill="#efe9dc" stroke="#211e1a" stroke-width="1.5"><title>p044: 22° → 27°</title></path>
+<line x1="730.8" y1="150.1" x2="744.8" y2="171.1" stroke="#a0988a" stroke-width="1" />
+<text x="736.8" y="183.1" fill="#efe9dc" font-size="13" text-anchor="start" font-weight="400">p044</text>
+<text x="22.0" y="36.0" fill="#bdb5a5" font-size="13" text-anchor="start" font-weight="400">hoje</text>
+<text x="80.0" y="485.0" fill="#a0988a" font-size="13" text-anchor="start" font-weight="400">Linha tracejada: nada mudou. Círculo maior: mais projetos no mesmo ponto. Losango: os dois destacados.</text>
+</svg>

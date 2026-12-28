@@ -60,6 +60,7 @@ struct RoverParams {
 	// Metal contra rocha. Sem fonte; só vale nas pedras e no degrau rígido.
 	float friction = 0.6f;
 	bool differential = true;
+	Grouser grouser; ///< garras das rodas; o padrão é roda lisa
 	// Só o explorador de projeto (tools/explorador) mexe nestes dois. A escala
 	// multiplica as medidas em z de rodas, pivôs e caixas; o desvio sobe (+) ou
 	// desce (−) o centro de massa do chassi sem mudar as caixas de colisão.
@@ -223,7 +224,7 @@ inline void ApplySoil(RoverParts &o, const RoverParams &p, DeformableSoil &soil,
 	for (int i = 0; i < 6; ++i) {
 		JPH::Body &w = *o.Wheel(i);
 		out[i] = soil.Wheel(JPH::Vec3(w.GetCenterOfMassPosition()), w.GetRotation(), w.GetLinearVelocity(),
-				w.GetAngularVelocity(), p.wheel_radius, p.wheel_width, dt, o.rim[i]);
+				w.GetAngularVelocity(), p.wheel_radius, p.wheel_width, dt, o.rim[i], p.grouser);
 		w.AddForce(out[i].force);
 		w.AddTorque(out[i].torque);
 	}
