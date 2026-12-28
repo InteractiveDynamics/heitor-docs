@@ -15,8 +15,8 @@
   "torque": 10.0,
   "rampa_lua": 17.0,
   "rampa_terra": 14.0,
-  "degrau_lua": 9.0,
-  "degrau_terra": 9.0,
+  "degrau_lua": 5.0,
+  "degrau_terra": 5.0,
   "valido": true
  },
  "sensibilidade": {
@@ -86,66 +86,66 @@
   },
   "degrau_lua": {
    "raio": [
-    0.703,
-    0.637,
-    0.77
+    0.744,
+    0.681,
+    0.804
    ],
    "largura": [
-    0.153,
-    0.018,
-    0.268
+    0.158,
+    0.033,
+    0.27
    ],
    "massa": [
-    -0.386,
-    -0.485,
-    -0.274
+    -0.405,
+    -0.498,
+    -0.299
    ],
    "entre_eixos": [
-    0.013,
-    -0.109,
-    0.139
+    -0.017,
+    -0.147,
+    0.1
    ],
    "cm": [
-    -0.082,
-    -0.205,
-    0.04
+    -0.098,
+    -0.219,
+    0.023
    ],
    "torque": [
-    0.745,
-    0.687,
-    0.792
+    0.734,
+    0.679,
+    0.778
    ]
   },
   "degrau_terra": {
    "raio": [
-    0.165,
-    0.011,
-    0.302
+    0.225,
+    0.08,
+    0.356
    ],
    "largura": [
-    0.104,
-    -0.03,
-    0.219
+    0.111,
+    -0.027,
+    0.233
    ],
    "massa": [
-    -0.319,
-    -0.422,
-    -0.189
+    -0.322,
+    -0.423,
+    -0.192
    ],
    "entre_eixos": [
-    0.078,
-    -0.052,
-    0.211
+    0.055,
+    -0.069,
+    0.193
    ],
    "cm": [
-    0.043,
-    -0.103,
-    0.166
+    0.061,
+    -0.072,
+    0.178
    ],
    "torque": [
-    0.859,
-    0.833,
-    0.879
+    0.854,
+    0.829,
+    0.875
    ]
   }
  },
@@ -219,67 +219,67 @@
   "degrau_lua": {
    "n": 138,
    "raio": [
-    0.965,
-    0.949,
-    0.973
+    0.983,
+    0.974,
+    0.986
    ],
    "largura": [
-    0.577,
-    0.437,
-    0.667
+    0.679,
+    0.521,
+    0.741
    ],
    "massa": [
-    -0.44,
-    -0.558,
-    -0.258
+    -0.619,
+    -0.7,
+    -0.45
    ],
    "entre_eixos": [
-    0.145,
-    -0.038,
-    0.306
+    -0.04,
+    -0.203,
+    0.13
    ],
    "cm": [
-    0.018,
-    -0.172,
-    0.207
+    -0.008,
+    -0.2,
+    0.183
    ],
    "torque": [
-    0.1,
-    -0.068,
-    0.285
+    0.157,
+    -0.07,
+    0.352
    ]
   },
   "degrau_terra": {
    "n": 64,
    "raio": [
-    0.933,
-    0.871,
-    0.963
+    0.967,
+    0.935,
+    0.98
    ],
    "largura": [
-    0.64,
-    0.412,
-    0.781
+    0.688,
+    0.449,
+    0.798
    ],
    "massa": [
-    -0.34,
-    -0.611,
-    -0.043
+    -0.444,
+    -0.617,
+    -0.143
    ],
    "entre_eixos": [
-    0.226,
-    -0.13,
-    0.51
+    0.163,
+    -0.202,
+    0.432
    ],
    "cm": [
-    -0.328,
-    -0.56,
-    -0.012
+    -0.305,
+    -0.523,
+    0.049
    ],
    "torque": [
-    -0.107,
-    -0.353,
-    0.243
+    -0.279,
+    -0.499,
+    0.095
    ]
   }
  },
@@ -321,7 +321,7 @@
     "torque": 0.1149,
     "rampa_lua": 16.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 3.0,
+    "degrau_lua": 2.0,
     "degrau_terra": 0.0
    },
    {
@@ -334,7 +334,7 @@
     "torque": 0.1609,
     "rampa_lua": 17.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 4.0,
+    "degrau_lua": 3.0,
     "degrau_terra": 0.0
    },
    {
@@ -347,7 +347,7 @@
     "torque": 0.2052,
     "rampa_lua": 20.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 10.0,
+    "degrau_lua": 7.0,
     "degrau_terra": 0.0
    },
    {
@@ -360,7 +360,7 @@
     "torque": 0.6329,
     "rampa_lua": 21.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 12.0,
+    "degrau_lua": 9.0,
     "degrau_terra": 0.0
    },
    {
@@ -373,8 +373,8 @@
     "torque": 2.627,
     "rampa_lua": 22.0,
     "rampa_terra": 19.0,
-    "degrau_lua": 16.0,
-    "degrau_terra": 13.0
+    "degrau_lua": 12.0,
+    "degrau_terra": 9.0
    },
    {
     "id": "p025",
@@ -386,7 +386,7 @@
     "torque": 1.268,
     "rampa_lua": 22.0,
     "rampa_terra": 2.0,
-    "degrau_lua": 14.0,
+    "degrau_lua": 10.0,
     "degrau_terra": 1.0
    },
    {
@@ -399,7 +399,7 @@
     "torque": 1.215,
     "rampa_lua": 22.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 13.0,
+    "degrau_lua": 10.0,
     "degrau_terra": 0.0
    },
    {
@@ -412,7 +412,7 @@
     "torque": 1.525,
     "rampa_lua": 23.0,
     "rampa_terra": 4.0,
-    "degrau_lua": 12.0,
+    "degrau_lua": 10.0,
     "degrau_terra": 1.0
    },
    {
@@ -425,7 +425,7 @@
     "torque": 1.438,
     "rampa_lua": 23.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 14.0,
+    "degrau_lua": 11.0,
     "degrau_terra": 0.0
    },
    {
@@ -438,8 +438,8 @@
     "torque": 15.2,
     "rampa_lua": 25.0,
     "rampa_terra": 23.0,
-    "degrau_lua": 13.0,
-    "degrau_terra": 8.0
+    "degrau_lua": 10.0,
+    "degrau_terra": 6.0
    }
   ],
   "rampa_terra": [
@@ -453,7 +453,7 @@
     "torque": 0.3957,
     "rampa_lua": 17.0,
     "rampa_terra": 0.0,
-    "degrau_lua": 7.0,
+    "degrau_lua": 4.0,
     "degrau_terra": 0.0
    },
    {
@@ -466,7 +466,7 @@
     "torque": 0.7987,
     "rampa_lua": 20.0,
     "rampa_terra": 5.0,
-    "degrau_lua": 12.0,
+    "degrau_lua": 8.0,
     "degrau_terra": 1.0
    },
    {
@@ -479,7 +479,7 @@
     "torque": 0.6778,
     "rampa_lua": 16.0,
     "rampa_terra": 5.0,
-    "degrau_lua": 6.0,
+    "degrau_lua": 4.0,
     "degrau_terra": 1.0
    },
    {
@@ -492,8 +492,8 @@
     "torque": 0.9353,
     "rampa_lua": 17.0,
     "rampa_terra": 8.0,
-    "degrau_lua": 9.0,
-    "degrau_terra": 2.0
+    "degrau_lua": 5.0,
+    "degrau_terra": 1.0
    },
    {
     "id": "p199",
@@ -505,8 +505,8 @@
     "torque": 1.419,
     "rampa_lua": 16.0,
     "rampa_terra": 11.0,
-    "degrau_lua": 7.0,
-    "degrau_terra": 6.0
+    "degrau_lua": 5.0,
+    "degrau_terra": 4.0
    },
    {
     "id": "p180",
@@ -518,8 +518,8 @@
     "torque": 2.335,
     "rampa_lua": 16.0,
     "rampa_terra": 12.0,
-    "degrau_lua": 8.0,
-    "degrau_terra": 6.0
+    "degrau_lua": 5.0,
+    "degrau_terra": 3.0
    },
    {
     "id": "p000",
@@ -531,8 +531,8 @@
     "torque": 1.38,
     "rampa_lua": 18.0,
     "rampa_terra": 12.0,
-    "degrau_lua": 9.0,
-    "degrau_terra": 4.0
+    "degrau_lua": 6.0,
+    "degrau_terra": 3.0
    },
    {
     "id": "p194",
@@ -544,8 +544,8 @@
     "torque": 16.22,
     "rampa_lua": 18.0,
     "rampa_terra": 13.0,
-    "degrau_lua": 9.0,
-    "degrau_terra": 8.0
+    "degrau_lua": 5.0,
+    "degrau_terra": 4.0
    },
    {
     "id": "p208",
@@ -557,8 +557,8 @@
     "torque": 2.257,
     "rampa_lua": 17.0,
     "rampa_terra": 14.0,
-    "degrau_lua": 10.0,
-    "degrau_terra": 7.0
+    "degrau_lua": 5.0,
+    "degrau_terra": 4.0
    },
    {
     "id": "p156",
@@ -570,8 +570,8 @@
     "torque": 2.161,
     "rampa_lua": 20.0,
     "rampa_terra": 14.0,
-    "degrau_lua": 12.0,
-    "degrau_terra": 6.0
+    "degrau_lua": 8.0,
+    "degrau_terra": 4.0
    },
    {
     "id": "p197",
@@ -583,8 +583,8 @@
     "torque": 2.483,
     "rampa_lua": 19.0,
     "rampa_terra": 15.0,
-    "degrau_lua": 10.0,
-    "degrau_terra": 6.0
+    "degrau_lua": 7.0,
+    "degrau_terra": 4.0
    },
    {
     "id": "p009",
@@ -596,8 +596,8 @@
     "torque": 2.544,
     "rampa_lua": 20.0,
     "rampa_terra": 16.0,
-    "degrau_lua": 12.0,
-    "degrau_terra": 8.0
+    "degrau_lua": 7.0,
+    "degrau_terra": 6.0
    },
    {
     "id": "p044",
@@ -609,8 +609,8 @@
     "torque": 2.627,
     "rampa_lua": 22.0,
     "rampa_terra": 19.0,
-    "degrau_lua": 16.0,
-    "degrau_terra": 13.0
+    "degrau_lua": 12.0,
+    "degrau_terra": 9.0
    },
    {
     "id": "p207",
@@ -622,8 +622,8 @@
     "torque": 15.2,
     "rampa_lua": 25.0,
     "rampa_terra": 23.0,
-    "degrau_lua": 13.0,
-    "degrau_terra": 8.0
+    "degrau_lua": 10.0,
+    "degrau_terra": 6.0
    }
   ],
   "degrau_lua": [
@@ -641,6 +641,19 @@
     "degrau_terra": 0.0
    },
    {
+    "id": "p081",
+    "raio": 0.0607,
+    "largura": 0.1168,
+    "massa": 15.38,
+    "entre_eixos": 0.7116,
+    "cm": 0.08911,
+    "torque": 0.1149,
+    "rampa_lua": 16.0,
+    "rampa_terra": -1.0,
+    "degrau_lua": 2.0,
+    "degrau_terra": 0.0
+   },
+   {
     "id": "p176",
     "raio": 0.1125,
     "largura": 0.05051,
@@ -654,19 +667,6 @@
     "degrau_terra": 0.0
    },
    {
-    "id": "p081",
-    "raio": 0.0607,
-    "largura": 0.1168,
-    "massa": 15.38,
-    "entre_eixos": 0.7116,
-    "cm": 0.08911,
-    "torque": 0.1149,
-    "rampa_lua": 16.0,
-    "rampa_terra": -1.0,
-    "degrau_lua": 3.0,
-    "degrau_terra": 0.0
-   },
-   {
     "id": "p151",
     "raio": 0.06572,
     "largura": 0.1234,
@@ -676,7 +676,7 @@
     "torque": 0.1609,
     "rampa_lua": 17.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 4.0,
+    "degrau_lua": 3.0,
     "degrau_terra": 0.0
    },
    {
@@ -689,7 +689,7 @@
     "torque": 0.1592,
     "rampa_lua": 14.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 4.0,
+    "degrau_lua": 3.0,
     "degrau_terra": 0.0
    },
    {
@@ -702,34 +702,8 @@
     "torque": 0.2052,
     "rampa_lua": 20.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 10.0,
+    "degrau_lua": 7.0,
     "degrau_terra": 0.0
-   },
-   {
-    "id": "p223",
-    "raio": 0.1148,
-    "largura": 0.06912,
-    "massa": 18.03,
-    "entre_eixos": 0.5795,
-    "cm": 0.1855,
-    "torque": 0.3785,
-    "rampa_lua": 19.0,
-    "rampa_terra": -1.0,
-    "degrau_lua": 11.0,
-    "degrau_terra": 0.0
-   },
-   {
-    "id": "p009",
-    "raio": 0.09169,
-    "largura": 0.06756,
-    "massa": 13.66,
-    "entre_eixos": 0.7519,
-    "cm": 0.2277,
-    "torque": 2.544,
-    "rampa_lua": 20.0,
-    "rampa_terra": 16.0,
-    "degrau_lua": 12.0,
-    "degrau_terra": 8.0
    },
    {
     "id": "p182",
@@ -741,7 +715,7 @@
     "torque": 0.7987,
     "rampa_lua": 20.0,
     "rampa_terra": 5.0,
-    "degrau_lua": 12.0,
+    "degrau_lua": 8.0,
     "degrau_terra": 1.0
    },
    {
@@ -754,20 +728,7 @@
     "torque": 0.6329,
     "rampa_lua": 21.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 12.0,
-    "degrau_terra": 0.0
-   },
-   {
-    "id": "p193",
-    "raio": 0.1122,
-    "largura": 0.07912,
-    "massa": 23.62,
-    "entre_eixos": 0.9132,
-    "cm": 0.05298,
-    "torque": 0.8105,
-    "rampa_lua": 20.0,
-    "rampa_terra": -1.0,
-    "degrau_lua": 13.0,
+    "degrau_lua": 9.0,
     "degrau_terra": 0.0
    },
    {
@@ -780,20 +741,33 @@
     "torque": 1.268,
     "rampa_lua": 22.0,
     "rampa_terra": 2.0,
-    "degrau_lua": 14.0,
+    "degrau_lua": 10.0,
     "degrau_terra": 1.0
    },
    {
-    "id": "p005",
-    "raio": 0.1381,
-    "largura": 0.04603,
-    "massa": 32.13,
-    "entre_eixos": 0.8905,
-    "cm": 0.05602,
-    "torque": 1.035,
-    "rampa_lua": 21.0,
+    "id": "p033",
+    "raio": 0.1203,
+    "largura": 0.118,
+    "massa": 34.61,
+    "entre_eixos": 0.6694,
+    "cm": 0.2113,
+    "torque": 1.215,
+    "rampa_lua": 22.0,
     "rampa_terra": -1.0,
-    "degrau_lua": 14.0,
+    "degrau_lua": 10.0,
+    "degrau_terra": 0.0
+   },
+   {
+    "id": "p192",
+    "raio": 0.135,
+    "largura": 0.1248,
+    "massa": 37.22,
+    "entre_eixos": 0.6914,
+    "cm": 0.07588,
+    "torque": 1.438,
+    "rampa_lua": 23.0,
+    "rampa_terra": -1.0,
+    "degrau_lua": 11.0,
     "degrau_terra": 0.0
    },
    {
@@ -806,8 +780,8 @@
     "torque": 2.627,
     "rampa_lua": 22.0,
     "rampa_terra": 19.0,
-    "degrau_lua": 16.0,
-    "degrau_terra": 13.0
+    "degrau_lua": 12.0,
+    "degrau_terra": 9.0
    }
   ],
   "degrau_terra": [
@@ -821,7 +795,7 @@
     "torque": 0.7987,
     "rampa_lua": 20.0,
     "rampa_terra": 5.0,
-    "degrau_lua": 12.0,
+    "degrau_lua": 8.0,
     "degrau_terra": 1.0
    },
    {
@@ -834,21 +808,8 @@
     "torque": 0.6778,
     "rampa_lua": 16.0,
     "rampa_terra": 5.0,
-    "degrau_lua": 6.0,
+    "degrau_lua": 4.0,
     "degrau_terra": 1.0
-   },
-   {
-    "id": "p130",
-    "raio": 0.06777,
-    "largura": 0.1073,
-    "massa": 19.51,
-    "entre_eixos": 0.8988,
-    "cm": 0.2201,
-    "torque": 0.9353,
-    "rampa_lua": 17.0,
-    "rampa_terra": 8.0,
-    "degrau_lua": 9.0,
-    "degrau_terra": 2.0
    },
    {
     "id": "p000",
@@ -860,7 +821,20 @@
     "torque": 1.38,
     "rampa_lua": 18.0,
     "rampa_terra": 12.0,
-    "degrau_lua": 9.0,
+    "degrau_lua": 6.0,
+    "degrau_terra": 3.0
+   },
+   {
+    "id": "p194",
+    "raio": 0.07204,
+    "largura": 0.07484,
+    "massa": 11.8,
+    "entre_eixos": 0.6097,
+    "cm": 0.1176,
+    "torque": 16.22,
+    "rampa_lua": 18.0,
+    "rampa_terra": 13.0,
+    "degrau_lua": 5.0,
     "degrau_terra": 4.0
    },
    {
@@ -873,34 +847,8 @@
     "torque": 1.419,
     "rampa_lua": 16.0,
     "rampa_terra": 11.0,
-    "degrau_lua": 7.0,
-    "degrau_terra": 6.0
-   },
-   {
-    "id": "p208",
-    "raio": 0.07956,
-    "largura": 0.08673,
-    "massa": 21.7,
-    "entre_eixos": 0.7213,
-    "cm": 0.066,
-    "torque": 2.257,
-    "rampa_lua": 17.0,
-    "rampa_terra": 14.0,
-    "degrau_lua": 10.0,
-    "degrau_terra": 7.0
-   },
-   {
-    "id": "p194",
-    "raio": 0.07204,
-    "largura": 0.07484,
-    "massa": 11.8,
-    "entre_eixos": 0.6097,
-    "cm": 0.1176,
-    "torque": 16.22,
-    "rampa_lua": 18.0,
-    "rampa_terra": 13.0,
-    "degrau_lua": 9.0,
-    "degrau_terra": 8.0
+    "degrau_lua": 5.0,
+    "degrau_terra": 4.0
    },
    {
     "id": "p009",
@@ -912,8 +860,8 @@
     "torque": 2.544,
     "rampa_lua": 20.0,
     "rampa_terra": 16.0,
-    "degrau_lua": 12.0,
-    "degrau_terra": 8.0
+    "degrau_lua": 7.0,
+    "degrau_terra": 6.0
    },
    {
     "id": "p044",
@@ -925,8 +873,21 @@
     "torque": 2.627,
     "rampa_lua": 22.0,
     "rampa_terra": 19.0,
-    "degrau_lua": 16.0,
-    "degrau_terra": 13.0
+    "degrau_lua": 12.0,
+    "degrau_terra": 9.0
+   },
+   {
+    "id": "p052",
+    "raio": 0.1333,
+    "largura": 0.1345,
+    "massa": 43.6,
+    "entre_eixos": 0.9528,
+    "cm": 0.08556,
+    "torque": 15.54,
+    "rampa_lua": 22.0,
+    "rampa_terra": 19.0,
+    "degrau_lua": 11.0,
+    "degrau_terra": 10.0
    }
   ]
  },
@@ -955,22 +916,35 @@
    "p207"
   ],
   "degrau_lua": [
-   "p176",
    "p081",
+   "p176",
    "p173",
-   "p009",
-   "p182",
+   "p115",
+   "p025",
    "p044"
   ],
   "degrau_terra": [
    "p000",
-   "p199",
    "p194",
+   "p199",
    "p009",
    "p044"
   ]
  },
  "melhores_que_pragyan": [
+  {
+   "id": "p009",
+   "raio": 0.09169,
+   "largura": 0.06756,
+   "massa": 13.66,
+   "entre_eixos": 0.7519,
+   "cm": 0.2277,
+   "torque": 2.544,
+   "rampa_lua": 20.0,
+   "rampa_terra": 16.0,
+   "degrau_lua": 7.0,
+   "degrau_terra": 6.0
+  },
   {
    "id": "p034",
    "raio": 0.1302,
@@ -981,8 +955,8 @@
    "torque": 7.062,
    "rampa_lua": 22.0,
    "rampa_terra": 18.0,
-   "degrau_lua": 15.0,
-   "degrau_terra": 13.0
+   "degrau_lua": 10.0,
+   "degrau_terra": 8.0
   },
   {
    "id": "p044",
@@ -994,8 +968,8 @@
    "torque": 2.627,
    "rampa_lua": 22.0,
    "rampa_terra": 19.0,
-   "degrau_lua": 16.0,
-   "degrau_terra": 13.0
+   "degrau_lua": 12.0,
+   "degrau_terra": 9.0
   },
   {
    "id": "p092",
@@ -1007,8 +981,21 @@
    "torque": 3.19,
    "rampa_lua": 20.0,
    "rampa_terra": 16.0,
-   "degrau_lua": 11.0,
-   "degrau_terra": 9.0
+   "degrau_lua": 8.0,
+   "degrau_terra": 6.0
+  },
+  {
+   "id": "p236",
+   "raio": 0.08332,
+   "largura": 0.07649,
+   "massa": 14.53,
+   "entre_eixos": 0.8431,
+   "cm": 0.1841,
+   "torque": 4.16,
+   "rampa_lua": 19.0,
+   "rampa_terra": 15.0,
+   "degrau_lua": 6.0,
+   "degrau_terra": 5.0
   }
  ],
  "joelho_torque": 0.9,
@@ -1025,13 +1012,13 @@
   },
   "degrau_lua": {
    "min": 0.0,
-   "mediana": 8.0,
-   "max": 16.0
+   "mediana": 5.0,
+   "max": 12.0
   },
   "degrau_terra": {
    "min": 0.0,
    "mediana": 0.0,
-   "max": 13.0
+   "max": 10.0
   }
  },
  "no_teto_rampa": 0,
@@ -1057,12 +1044,12 @@
  },
  "degrau_em_raios": {
   "lua": {
-   "mediana": 0.97,
-   "max": 1.37
+   "mediana": 0.63,
+   "max": 0.91
   },
   "terra": {
    "mediana": 0.0,
-   "max": 1.23
+   "max": 0.75
   }
  },
  "convergencia": {
@@ -1117,10 +1104,10 @@
    },
    "degrau_lua": {
     "com_capacidade": 12,
-    "min": 0.0,
+    "min": -1.0,
     "max": 0.0,
     "ate_1": 12,
-    "media": 0.0
+    "media": -0.08
    },
    "degrau_terra": {
     "com_capacidade": 4,
@@ -1150,9 +1137,9 @@
    "degrau_lua": {
     "com_capacidade": 12,
     "min": 0.0,
-    "max": 1.0,
+    "max": 0.0,
     "ate_1": 12,
-    "media": 0.08
+    "media": 0.0
    },
    "degrau_terra": {
     "com_capacidade": 4,
@@ -1164,7 +1151,7 @@
   }
  },
  "monotonia": {
-  "casos": 167,
+  "casos": 165,
   "contradizem": 0,
   "quais": []
  },

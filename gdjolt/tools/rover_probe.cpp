@@ -27,6 +27,9 @@
 //                     Com 40 anda no plano e ainda explode no degrau; com 160
 //                     bate com 320. O explorador usa 160.
 //
+//   --edge-radius=R   raio da quina do degrau (m). O padrão do Jolt é 0,05: a
+//                     caixa nasce com a aresta arredondada. 0 = quina viva.
+//
 //   --json            UM caso e um objeto JSON: parado, rampa --faixa=G,G,1
 //                     ou degrau --altura=H. É o que tools/explorador/ chama.
 //
@@ -57,6 +60,7 @@ static bool gDiff = true, gCsv = false;
 static bool gJson = false;
 static int gIter = 0; // 0 = padrão do Jolt
 static float gStepH = -1.0f; // degrau único do modo --json
+static float gEdgeRadius = -1.0f; // < 0 = padrão do Jolt
 static SoilParams gSoil;
 static RoverParams gRover;
 static float gMotor = 0;                   // kg por roda
@@ -122,7 +126,7 @@ struct Sim {
 		p.differential = gDiff;
 		AddTerrainBody(sys, terrain, filter, p.friction);
 		if (step_h > 0.0f) {
-			BodyCreationSettings s(new BoxShape(Vec3(3, 0.5f * step_h, 2)), RVec3(0, 0.5f * step_h, 3.0f),
+			BodyCreationSettings s(new BoxShape(Vec3(3, 0.5f * step_h, 2), gEdgeRadius >= 0 ? gEdgeRadius : cDefaultConvexRadius), RVec3(0, 0.5f * step_h, 3.0f),
 					Quat::sIdentity(), EMotionType::Static, Layers::NON_MOVING);
 			s.mFriction = p.friction;
 			sys.GetBodyInterface().CreateAndAddBody(s, EActivation::DontActivate);
@@ -400,6 +404,7 @@ static int JsonCase(const char *mode) {
 	const RoverParams &p = s.p;
 	const int n = std::max(1, s.frames);
 	printf("{\"modo\":\"%s\",\"rampa_graus\":%d,\"degrau_m\":%.4f,", mode, ramp ? gFrom : 0, step ? gStepH : 0.0f);
+	if (step) printf("\"quina_raio_m\":%.4f,", std::min(gEdgeRadius >= 0 ? gEdgeRadius : cDefaultConvexRadius, 0.5f * gStepH));
 	printf("\"gravidade\":%.4f,\"celula_m\":%.4f,\"subpassos\":%d,\"iteracoes\":%d,\"velocidade\":%.4f,", gG, gCell, gSub, s.sys.GetPhysicsSettings().mNumVelocitySteps, gSpeed);
 	printf("\"roda_raio\":%.5f,\"roda_largura\":%.5f,\"massa\":%.4f,\"massa_roda\":%.4f,\"massa_corpo\":%.4f,", p.wheel_radius,
 			p.wheel_width, p.TotalMass(), p.wheel_mass, p.body_mass);
@@ -447,7 +452,7 @@ int main(int argc, char **argv) {
 		else if (!strcmp(a, "--garra-modelo=arco")) gRover.grouser.model = Grouser::kArc;
 		else if (opt(a, "--garra-altura=", gRover.grouser.height) || opt(a, "--garra-numero=", lugs)) lug_opt = true;
 		else if (opt(a, "--massa-motor=", gMotor) || opt(a, "--carga=", gLoad) || opt(a, "--patinacao=", gSlip)) {}
-		else if (opt(a, "--altura=", gStepH) || opt(a, "--roda-raio=", gRover.wheel_radius) ||
+		else if (opt(a, "--altura=", gStepH) || opt(a, "--edge-radius=", gEdgeRadius) || opt(a, "--roda-raio=", gRover.wheel_radius) ||
 				opt(a, "--roda-largura=", gRover.wheel_width) || opt(a, "--massa=", mass) || opt(a, "--massa-roda=", wheel_mass) ||
 				opt(a, "--entre-eixos=", base) || opt(a, "--cm=", com) || opt(a, "--torque=", gRover.motor_torque) ||
 				opt(a, "--solo-n=", gSoil.n) || opt(a, "--solo-kc=", gSoil.k_c) || opt(a, "--solo-kphi=", gSoil.k_phi) ||
