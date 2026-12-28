@@ -19,8 +19,12 @@
 // age na direção radial da roda, então a parte da frente do contato empurra
 // para trás — a resistência de compactação aparece sozinha, sem termo extra.
 //
-// Fora do modelo: solo empurrado para os lados e para a frente (bulldozing),
-// garras da roda e a dependência das constantes com a gravidade.
+// Garras (Grouser): opcionais e desligadas por padrão. Entram como média no
+// contato, não uma a uma; só mexem no cisalhamento. Fontes e limites em
+// results/garras/README.md.
+//
+// Fora do modelo: solo empurrado para os lados e para a frente (bulldozing) e a
+// dependência das constantes com a gravidade.
 
 #include <Jolt/Jolt.h>
 
@@ -81,6 +85,31 @@ struct Terrain {
 	}
 };
 
+/// Garras retas, da largura da roda. Altura ou número zero é roda lisa.
+struct Grouser {
+	enum Model { kBekker, kArc };
+	float height = 0.0f; // m, além do aro
+	int count = 0;
+	Model model = kBekker;
+
+	bool On() const { return height > 0.0f && count > 0; }
+
+	/// Menor número de garras em que sempre há uma nova entrando no solo antes
+	/// de o aro tocar solo não cortado (Skonieczny et al., IROS 2012).
+	static float MinCount(float r, float h, float z, float slip) {
+		const float hh = h / r, d = 1.0f - z / r;
+		const float gap = std::sqrt((1 + hh) * (1 + hh) - d * d) - std::sqrt(std::max(0.0f, 1 - d * d));
+		return 2.0f * JPH::JPH_PI * (1.0f - slip) / gap;
+	}
+};
+
+/// O que a garra muda no contato de uma roda, num sub-passo.
+struct GrouserEffect {
+	float cohesion = 1.0f, friction = 1.0f; // fatores do limite c + σ·tan φ
+	float shear = 1.0f;                     // fator da tensão inteira
+	float radius = 0.0f;                    // m, onde o cisalhamento age
+};
+
 struct WheelContact {
 	JPH::Vec3 force = JPH::Vec3::sZero();
 	JPH::Vec3 torque = JPH::Vec3::sZero(); // em torno do centro da roda
@@ -126,11 +155,26 @@ public:
 	/// Força do solo sobre uma roda cilíndrica de raio r e largura b.
 	/// O cilindro tem o eixo em Y no referencial de `rot`. Uma vez por sub-passo.
 	WheelContact Wheel(JPH::Vec3Arg center, JPH::QuatArg rot, JPH::Vec3Arg vel,
-			JPH::Vec3Arg omega, float r, float b, float dt, RimShear &rim) {
+			JPH::Vec3Arg omega, float r, float b, float dt, RimShear &rim, const Grouser &grouser = Grouser()) {
+		return grouser.On() ? Contact<true>(center, rot, vel, omega, r, b, dt, rim, grouser)
+							: Contact<false>(center, rot, vel, omega, r, b, dt, rim, grouser);
+	}
+
+private:
+	// A roda lisa é compilada à parte, sem nenhuma conta da garra. Com um `if`
+	// comum o compilador fundia multiplicações e somas (FMA) de outro jeito e a
+	// saída da roda lisa mudava na 11ª casa.
+	template <bool kLugs>
+	WheelContact Contact(JPH::Vec3Arg center, JPH::QuatArg rot, JPH::Vec3Arg vel,
+			JPH::Vec3Arg omega, float r, float b, float dt, RimShear &rim, [[maybe_unused]] const Grouser &grouser) {
 		using namespace JPH;
 		WheelContact out;
 		const Vec3 axis = rot.RotateAxisY(), ex = rot.RotateAxisX(), ez = rot.RotateAxisZ();
-		AdvanceRim(center, axis, ex, ez, vel, omega, r, b, dt, rim);
+		[[maybe_unused]] GrouserEffect ge;
+		if constexpr (kLugs) {
+			ge = Effect(grouser, center, axis, vel, omega, r, b);
+		}
+		AdvanceRim<kLugs>(center, axis, ex, ez, vel, omega, r, b, dt, rim, ge.radius);
 		const float reach = std::sqrt(r * r + 0.25f * b * b);
 		const float org = mTerrain->Origin();
 		const int x0 = (int)std::floor((center.GetX() - reach - org) / mCell);
@@ -192,14 +236,21 @@ public:
 				}
 
 				// Escorregamento da borda sobre o solo, no plano tangente à roda.
-				const Vec3 vt = v - v.Dot(radial) * radial;
+				Vec3 vt = v - v.Dot(radial) * radial;
+				if constexpr (kLugs) {
+					const Vec3 vs = vel + omega.Cross(ge.radius * radial + u * axis);
+					vt = vs - vs.Dot(radial) * radial;
+				}
 				const float ang = std::atan2(radial.Dot(ez), radial.Dot(ex));
 				const Vec3 tangent = axis.Cross(radial);
 				float jt, ja;
 				LookupRim(rim, ang, u / b, jt, ja);
 				const Vec3 j = jt * tangent + ja * axis;
 				const float jl = j.Length();
-				const float tmax = mP.cohesion + sigma * mTan;
+				float tmax = mP.cohesion + sigma * mTan;
+				if constexpr (kLugs) {
+					tmax = mP.cohesion * ge.cohesion + sigma * mTan * ge.friction;
+				}
 				Vec3 tau = -mP.damp_shear * vt;
 				if (jl > 1.0e-7f) {
 					tau -= (tmax * (1.0f - std::exp(-jl / mP.shear_K)) / jl) * j;
@@ -208,12 +259,18 @@ public:
 				if (tl > tmax) {
 					tau *= tmax / tl;
 				}
+				if constexpr (kLugs) {
+					tau *= ge.shear;
+				}
 
 				// Área da célula sobre a superfície da roda.
 				const float dA = w * mCell * mCell / (n.GetY() * cosang);
 				const Vec3 f = dA * (tau - sigma * radial);
 				out.force += f;
 				out.torque += arm.Cross(f);
+				if constexpr (kLugs) {
+					out.torque += dA * ((ge.radius - r) * radial).Cross(tau);
+				}
 				out.normal_load += f.Dot(n);
 				out.sinkage = std::max(out.sinkage, s);
 				++out.cells;
@@ -222,11 +279,40 @@ public:
 		return out;
 	}
 
-private:
+	/// Dois modelos publicados. kBekker: o corte desce para o plano das pontas e
+	/// ganha as faces laterais do bloco de solo preso entre as garras. kArc: a
+	/// correção empírica do RoverDevKit, sem mecanismo.
+	GrouserEffect Effect(const Grouser &g, JPH::Vec3Arg center, JPH::Vec3Arg axis, JPH::Vec3Arg vel,
+			JPH::Vec3Arg omega, float r, float b) const {
+		using namespace JPH;
+		GrouserEffect e;
+		e.radius = r;
+		if (g.model == Grouser::kArc) {
+			e.shear = 1.0f + std::min(g.count * g.height / (2.0f * JPH_PI * r), 0.6f);
+			return e;
+		}
+		float h;
+		Vec3 n;
+		mTerrain->Sample(center.GetX(), center.GetZ(), h, n);
+		const float z = std::clamp(r - (center.GetY() - h) * n.GetY(), 0.0f, r);
+		const float rim = omega.Dot(axis) * r;
+		float slip = 0.0f; // parada ou freada: o pior caso para o espaçamento
+		if (std::abs(rim) >= 0.002f) {
+			slip = std::clamp(1.0f - vel.Dot(axis.Cross(n)) / rim, 0.0f, 0.95f);
+		}
+		// A subida em reta até o número mínimo é suposição; o mínimo é publicado.
+		const float E = std::min(1.0f, g.count / Grouser::MinCount(r, g.height, z, slip));
+		e.cohesion = 1.0f + E * 2.0f * g.height / b;
+		e.friction = 1.0f + E * 0.64f * (g.height / b) * std::atan(b / g.height);
+		e.radius = r + E * 0.5f * g.height; // Lopez-Arreguin 2019, λ = 0,5
+		return e;
+	}
+
 	/// Leva cada ponto da borda um passo adiante: em contato, soma o que
 	/// escorregou; fora dele, zera.
+	template <bool kLugs>
 	void AdvanceRim(JPH::Vec3Arg center, JPH::Vec3Arg axis, JPH::Vec3Arg ex, JPH::Vec3Arg ez,
-			JPH::Vec3Arg vel, JPH::Vec3Arg omega, float r, float b, float dt, RimShear &rim) const {
+			JPH::Vec3Arg vel, JPH::Vec3Arg omega, float r, float b, float dt, RimShear &rim, [[maybe_unused]] float shear_r) const {
 		using namespace JPH;
 		const float org = mTerrain->Origin();
 		for (int a = 0; a < RimShear::kAng; ++a) {
@@ -247,7 +333,10 @@ private:
 					touching = s > 0.0f && s >= 0.8f * SmoothRut((at.GetX() - org) / mCell, (at.GetZ() - org) / mCell);
 				}
 				if (touching) {
-					const Vec3 v = vel + omega.Cross(arm);
+					Vec3 v = vel + omega.Cross(arm);
+					if constexpr (kLugs) {
+						v += omega.Cross((shear_r - r) * radial);
+					}
 					rim.jt[a][l] += dt * v.Dot(tangent);
 					rim.ja[a][l] += dt * v.Dot(axis);
 				} else {

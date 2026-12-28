@@ -1,0 +1,5 @@
+id,falha,massa_total,rampa,degrau,carga_erro,afunda,patina_plano,quebrou_plano,patina_limite,torque_limite,torque_acima,quebrou_acima,invalido
+pragyan,,26,17,9,-0.000132953,0.006869,0.08847,0,0.65234,0.3434,0.4721,0,
+p044,,14.37,22,16,0,0.004817,0.06004,0,0.67633,0.3284,0.4051,0,
+p010,,45.38,-1,0,2.31243e-05,0.008447,0.9986,0,,,0.1129,0,
+p088,,44.58,18,10,-6.50793e-05,0.006281,0.09195,0,0.66138,0.5902,0.7537,0,
