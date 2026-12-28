@@ -53,6 +53,23 @@
 //                  Acima do raio da roda, quem sobe é quem escala a face por
 //                  atrito; este botão mostra o quanto o limite depende dele.
 //
+//   --forces=ARQ   grava as forças em cada eixo, sub-passo a sub-passo (CSV):
+//                  contato na quina e no piso, junta, mola, motor, aceleração
+//                  do centro de massa e o resíduo do balanço. Só com
+//                  --rig=carro ou --rig=buggy.
+//
+//   --edge-radius=R  raio da quina do degrau (m). O padrão do Jolt é 0,05: a
+//                  caixa nasce com a aresta arredondada. 0 = quina viva.
+//
+//   --slop=S       folga de penetração do solver (m); o padrão do Jolt é 0,02.
+//
+//   --no-contact-cache  refaz o contato em todo sub-passo. Por padrão o Jolt o
+//                  reaproveita até a roda girar 2°, com a normal presa à roda:
+//                  ela gira junto e a quina parece mais deitada do que é.
+//
+//   --spring-hz=F  frequência da mola do carro e do buggy, com o alvo deslocado
+//                  para o carro parado ficar na mesma altura.
+//
 // A métrica principal é a INCLINAÇÃO DO CHASSI durante a passagem pelo degrau.
 // É ela que diz se o mecanismo está fazendo o que o rocker-bogie existe para
 // fazer: deixar uma roda subir sem levar o chassi junto.
@@ -84,6 +101,7 @@
 #include "../src/car_rig.h"
 #include "../src/jolt_layers.h"
 #include "../src/rocker_rig.h"
+#include "contact_impulses.h"
 
 #include <algorithm>
 #include <chrono>
@@ -92,6 +110,7 @@
 #include <cstdio>
 #include <cstring>
 #include <iostream>
+#include <memory>
 #include <thread>
 #include <vector>
 
@@ -164,6 +183,12 @@ static float gGravity = 9.81f;
 // é constante, como sempre foi. O lumped não muda: o motor dele é outro.
 static float gMotorTorque = 0.0f;
 static float gMotorFree = 0.0f;
+// --edge-radius, --slop, --spring-hz: -1 = não mexe, fica o padrão.
+static float gEdgeRadius = -1.0f;
+static float gSlop = -1.0f;
+static float gSpringHz = -1.0f;
+static bool gContactCache = true; // --no-contact-cache
+static const char *gForcesPath = nullptr; // --forces
 
 // A manobra padrão.
 static constexpr float kDeltaTime = 1.0f / 60.0f;
@@ -205,6 +230,9 @@ public:
 	/// Patinação média das rodas neste passo (0 = rola, 1 = gira parado);
 	/// -1 = nenhuma roda girando ou a montagem não mede (lumped).
 	virtual float Slip() const { return -1.0f; }
+
+	/// Corpos e juntas do carro, para o --forces. nullptr = montagem sem suporte.
+	virtual const CarParts *Car() const { return nullptr; }
 
 	/// Uma linha de telemetria específica da plataforma (ângulos das juntas,
 	/// comprimento da suspensão...). Vazio é aceitável.
@@ -461,6 +489,7 @@ public:
 	float WheelRadius() const override { return mParams.wheel_radius; }
 	float AxleZ() const override { return mParams.AxleZ(); }
 	float Slip() const override { return CarSlip(mParts, mParams); }
+	const CarParts *Car() const override { return &mParts; }
 
 	RVec3 FrontWheelCenter() const override {
 		// Roda 0 = dianteira do lado 0, como nas outras montagens.
@@ -475,6 +504,14 @@ public:
 		const float wheel_y = (float)origin.GetY() + mParams.AttachY() - mParams.susp_max;
 		const float lift = std::max(0.0f, mParams.wheel_radius - wheel_y);
 		mParts = BuildCar(*w.system, *w.bi, w.group_filter, origin + RVec3(0, Real(lift), 0), mParams);
+		if (gSpringHz > 0.0f) {
+			// Mola mais dura afunda menos e subiria o centro de massa junto. O alvo
+			// desce o que falta: k·(x0 − alvo) = k_padrão·x0, com x0 de sempre.
+			const float sag = CarParams().StaticSag();
+			for (auto &c : mParts.joints) {
+				c->SetTargetPositionCS(Vec3(0, sag - mParams.StaticSag(), 0));
+			}
+		}
 	}
 
 	void Drive(World &w, bool go) override {
@@ -521,9 +558,187 @@ private:
 			p.motor_torque = gMotorTorque;
 		}
 		p.motor_free_speed = gMotorFree;
+		if (gSpringHz > 0.0f) {
+			p.spring_hz = gSpringHz;
+		}
 		p.box_half_length = 0.5f * gCarBoxLength;
 		p.box_half_width = 0.5f * gCarBoxWidth;
 		return p;
+	}
+};
+
+// ---------------------------------------------------------------------------
+// --forces: quem empurra quem, sub-passo a sub-passo
+//
+// Três fontes independentes: o contato sai do cache do Jolt (contact_impulses.h),
+// a junta sai dos lambdas dela, e o movimento sai da velocidade dos corpos antes
+// e depois do Update. Nenhuma é deduzida das outras, então o resíduo de
+// "soma das forças − massa × aceleração" testa a medida de verdade.
+//
+// Eixos: z para a frente, y para cima. Forças em N, somadas nas duas rodas do
+// eixo. A tangencial é positiva no sentido em que a tração leva o carro: para a
+// frente no piso, para cima na face do degrau.
+// ---------------------------------------------------------------------------
+
+class ForceRecorder {
+public:
+	ForceRecorder(const char *path, PhysicsSystem &sys, const CarParts &car, BodyID step)
+			: mSystem(sys), mStep(step) {
+		mBodies[0] = car.chassis;
+		for (int i = 0; i < kCarWheels; ++i) {
+			mBodies[1 + i] = car.wheels[i];
+			mJoints[i] = car.joints[i];
+		}
+		mFile = std::fopen(path, "w");
+		if (mFile == nullptr) {
+			std::fprintf(stderr, "--forces: não consegui abrir %s\n", path);
+			std::exit(2);
+		}
+		std::fprintf(mFile, "t,eixo,quina_n,quina_t,quina_nz,quina_ny,piso_n,piso_t,junta_z,junta_y,mola,batente,torque,"
+							"roda_z,roda_y,roda_az,roda_ay,cm_z,cm_y,arfagem,cm_az,cm_ay,chassi_contato,"
+							"res_roda,res_chassi,res_carro\n");
+	}
+	~ForceRecorder() { std::fclose(mFile); }
+
+	/// Antes do Update: normais e eixos das juntas valem na pose do início.
+	void Before() {
+		for (int b = 0; b < kBodies; ++b) {
+			mVel[b] = mBodies[b]->GetLinearVelocity();
+			mRot[b] = mBodies[b]->GetRotation();
+		}
+	}
+
+	void After(float dt) {
+		mTime += dt;
+		const Vec3 g = mSystem.GetGravity();
+		Vec3 contact[kBodies];
+		for (Vec3 &c : contact) {
+			c = Vec3::sZero();
+		}
+		Axle axle[2];
+		float chassis_contact = 0.0f;
+
+		for (const ContactImpulse &c : mReader.Capture(mSystem)) {
+			// O carro não colide consigo mesmo, então um dos dois é cenário.
+			const int b2 = Find(c.body2), b1 = Find(c.body1);
+			const int b = b2 >= 0 ? b2 : b1;
+			if (b < 0) {
+				continue;
+			}
+			Vec3 normal, n, t;
+			c.Resolve(b2 >= 0 ? mRot[b2] : Quat::sIdentity(), normal, n, t); // o cenário nunca gira
+			const float sign = b2 >= 0 ? 1.0f : -1.0f;
+			normal *= sign;
+			n *= sign / dt;
+			t *= sign / dt;
+			contact[b] += n + t;
+			if (b == 0) {
+				chassis_contact += n.Length();
+				continue;
+			}
+			Axle &a = axle[CarParts::IsFront(b - 1) ? 0 : 1];
+			// Tangente no plano do movimento: a normal girada um quarto de volta.
+			const float along = t.Dot(Vec3(0, -normal.GetZ(), normal.GetY()));
+			if ((b2 >= 0 ? c.body1 : c.body2) == mStep) {
+				a.edge_n += n.Length();
+				a.edge_t += along;
+				a.edge_dir += n;
+			} else {
+				a.floor_n += n.Length();
+				a.floor_t += along;
+			}
+		}
+
+		Vec3 on_chassis = contact[0];
+		Vec3 total = contact[0];
+		float mass = 0.0f, res_wheel = 0.0f;
+		Vec3 cm = Vec3::sZero(), momentum0 = Vec3::sZero(), momentum1 = Vec3::sZero();
+		for (int b = 0; b < kBodies; ++b) {
+			const float m = Mass(b);
+			mass += m;
+			cm += m * Vec3(mBodies[b]->GetCenterOfMassPosition());
+			momentum0 += m * mVel[b];
+			momentum1 += m * mBodies[b]->GetLinearVelocity();
+		}
+		cm /= mass;
+
+		Vec3 drag = Vec3::sZero();
+		for (int i = 0; i < kCarWheels; ++i) {
+			const SixDOFConstraint *j = mJoints[i];
+			// A junta é montada com os eixos do mundo e o chassi nasce sem rotação:
+			// os eixos dela são os do chassi.
+			const Vec3 spring = mRot[0] * j->GetTotalLambdaMotorTranslation() / dt;
+			const Vec3 guide = mRot[0] * j->GetTotalLambdaPosition() / dt;
+			const Vec3 joint = spring + guide;
+			on_chassis -= joint;
+			total += contact[1 + i];
+			drag += Drag(1 + i, g, dt);
+			const Vec3 acc = (mBodies[1 + i]->GetLinearVelocity() - mVel[1 + i]) / dt;
+			const Vec3 rest = contact[1 + i] + joint + Mass(1 + i) * g + Drag(1 + i, g, dt) - Mass(1 + i) * acc;
+			res_wheel = std::max(res_wheel, rest.Length());
+
+			Axle &a = axle[CarParts::IsFront(i) ? 0 : 1];
+			a.joint += joint;
+			a.spring += j->GetTotalLambdaMotorTranslation().GetY() / dt;
+			a.stop += j->GetTotalLambdaPosition().GetY() / dt;
+			a.torque += j->GetTotalLambdaMotorRotation().GetX() / dt;
+			a.center += 0.5f * Vec3(mBodies[1 + i]->GetCenterOfMassPosition());
+			a.acc += 0.5f * acc;
+		}
+		const Vec3 chassis_acc = (mBodies[0]->GetLinearVelocity() - mVel[0]) / dt;
+		const float res_chassis = (on_chassis + Mass(0) * g + Drag(0, g, dt) - Mass(0) * chassis_acc).Length();
+		const float res_car = (total + mass * g + drag + Drag(0, g, dt) - (momentum1 - momentum0) / dt).Length();
+		const Vec3 cm_acc = (momentum1 - momentum0) / (mass * dt);
+		const Vec3 fwd = mBodies[0]->GetRotation().RotateAxisZ();
+		const float pitch = std::atan2(fwd.GetY(), fwd.GetZ());
+
+		for (int e = 0; e < 2; ++e) {
+			const Axle &a = axle[e];
+			const Vec3 dir = a.edge_dir.NormalizedOr(Vec3::sZero());
+			const double v[] = { a.edge_n, a.edge_t, dir.GetZ(), dir.GetY(), a.floor_n, a.floor_t,
+				a.joint.GetZ(), a.joint.GetY(), a.spring, a.stop, a.torque, a.center.GetZ(), a.center.GetY(),
+				a.acc.GetZ(), a.acc.GetY(), cm.GetZ(), cm.GetY(), pitch, cm_acc.GetZ(), cm_acc.GetY(),
+				chassis_contact, res_wheel, res_chassis, res_car };
+			std::fprintf(mFile, "%.6f,%s", mTime, e == 0 ? "diant" : "tras");
+			for (double x : v) {
+				std::fprintf(mFile, ",%.7g", x);
+			}
+			std::fputc('\n', mFile);
+		}
+	}
+
+private:
+	static constexpr int kBodies = 1 + kCarWheels; // 0 = chassi
+
+	struct Axle {
+		float edge_n = 0, edge_t = 0, floor_n = 0, floor_t = 0, spring = 0, stop = 0, torque = 0;
+		Vec3 edge_dir = Vec3::sZero(), joint = Vec3::sZero(), center = Vec3::sZero(), acc = Vec3::sZero();
+	};
+
+	PhysicsSystem &mSystem;
+	BodyID mStep;
+	const Body *mBodies[kBodies] = {};
+	const SixDOFConstraint *mJoints[kCarWheels] = {};
+	Vec3 mVel[kBodies];
+	Quat mRot[kBodies];
+	ContactImpulseReader mReader;
+	FILE *mFile = nullptr;
+	double mTime = 0.0;
+
+	int Find(BodyID id) const {
+		for (int b = 0; b < kBodies; ++b) {
+			if (mBodies[b]->GetID() == id) {
+				return b;
+			}
+		}
+		return -1;
+	}
+	float Mass(int b) const { return 1.0f / mBodies[b]->GetMotionProperties()->GetInverseMass(); }
+	/// O amortecimento linear do Jolt (0,05 1/s por padrão) como força:
+	/// ele multiplica a velocidade, já com a gravidade do passo, por (1 − c·dt).
+	Vec3 Drag(int b, Vec3Arg g, float dt) const {
+		const float c = mBodies[b]->GetMotionProperties()->GetLinearDamping();
+		return -Mass(b) * c * (mVel[b] + g * dt);
 	}
 };
 
@@ -582,6 +797,12 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 	PhysicsSettings settings = physics_system.GetPhysicsSettings();
 	settings.mNumVelocitySteps = vsteps;
 	settings.mNumPositionSteps = psteps;
+	if (gSlop >= 0.0f) {
+		settings.mPenetrationSlop = gSlop;
+	}
+	if (!gContactCache) {
+		settings.mUseBodyPairContactCache = false;
+	}
 	physics_system.SetPhysicsSettings(settings);
 
 	World w;
@@ -589,6 +810,7 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 	w.bi = &physics_system.GetBodyInterface();
 	w.group_filter = MakeRockerGroupFilter(16);
 
+	BodyID step_id;
 	// --- chão ---------------------------------------------------------------
 	{
 		BodyCreationSettings floor(new BoxShape(Vec3(100.0f, 1.0f, 100.0f)),
@@ -603,11 +825,13 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 	const float obstacle_z = 6.0f;
 	if (step_height > 0.0f) {
 		BodyCreationSettings step(
-				new BoxShape(Vec3(20.0f, 0.5f * step_height, 4.0f)),
+				new BoxShape(Vec3(20.0f, 0.5f * step_height, 4.0f),
+						gEdgeRadius >= 0.0f ? gEdgeRadius : cDefaultConvexRadius),
 				RVec3(0.0_r, Real(0.5f * step_height), Real(obstacle_z + 4.0f)),
 				Quat::sIdentity(), EMotionType::Static, Layers::NON_MOVING);
 		step.mFriction = gFriction;
 		Body *b = w.bi->CreateBody(step);
+		step_id = b->GetID();
 		w.bi->AddBody(b->GetID(), EActivation::DontActivate);
 	}
 
@@ -619,6 +843,11 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 	rig.Build(w, RVec3(0.0_r, Real(kSpawnHeight), 0.0_r));
 
 	physics_system.OptimizeBroadPhase();
+
+	std::unique_ptr<ForceRecorder> forces;
+	if (gForcesPath != nullptr) {
+		forces = std::make_unique<ForceRecorder>(gForcesPath, physics_system, *rig.Car(), step_id);
+	}
 
 	TrialResult r;
 	r.start_z = (float)rig.Chassis()->GetPosition().GetZ();
@@ -645,7 +874,13 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 		// Sub-passos: o mesmo quadro dividido em N updates menores. É o botão
 		// principal de fidelidade, e o que aproxima do passo curto do GDChrono.
 		for (int sub = 0; sub < substeps; ++sub) {
+			if (forces) {
+				forces->Before();
+			}
 			physics_system.Update(kDeltaTime / substeps, 1, &temp_allocator, &job_system);
+			if (forces) {
+				forces->After(kDeltaTime / substeps);
+			}
 		}
 		auto t1 = std::chrono::steady_clock::now();
 		timings.push_back(std::chrono::duration<double, std::micro>(t1 - t0).count());
@@ -724,6 +959,17 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 
 // ---------------------------------------------------------------------------
 
+/// Lê o número de "--opcao=X"; texto que não é número ou é negativo encerra.
+static float NonNegative(const char *arg, int prefix) {
+	char *end = nullptr;
+	const float v = std::strtof(arg + prefix, &end);
+	if (end == arg + prefix || *end != '\0' || !(v >= 0.0f)) {
+		std::fprintf(stderr, "valor inválido em %s\n", arg);
+		std::exit(2);
+	}
+	return v;
+}
+
 int main(int argc, char **argv) {
 	const char *rig_name = "both";
 	float step_height = 0.20f;
@@ -796,7 +1042,26 @@ int main(int argc, char **argv) {
 			testers = true;
 		} else if (std::strcmp(argv[i], "--sweep") == 0) {
 			sweep = true;
+		} else if (std::strncmp(argv[i], "--forces=", 9) == 0) {
+			gForcesPath = argv[i] + 9;
+		} else if (std::strncmp(argv[i], "--edge-radius=", 14) == 0) {
+			gEdgeRadius = NonNegative(argv[i], 14);
+		} else if (std::strncmp(argv[i], "--slop=", 7) == 0) {
+			gSlop = NonNegative(argv[i], 7);
+		} else if (std::strcmp(argv[i], "--no-contact-cache") == 0) {
+			gContactCache = false;
+		} else if (std::strncmp(argv[i], "--spring-hz=", 12) == 0) {
+			gSpringHz = NonNegative(argv[i], 12);
+			if (gSpringHz == 0.0f) {
+				std::fprintf(stderr, "--spring-hz precisa ser maior que zero\n");
+				return 2;
+			}
 		}
+	}
+	const bool one_car = std::strcmp(rig_name, "carro") == 0 || std::strcmp(rig_name, "buggy") == 0;
+	if (gForcesPath != nullptr && (!one_car || sweep || testers)) {
+		std::fprintf(stderr, "--forces só vale com --rig=carro ou --rig=buggy, sem --sweep nem --testers\n");
+		return 2;
 	}
 
 	RegisterDefaultAllocator();

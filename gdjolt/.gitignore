@@ -32,3 +32,6 @@ demo/rover/*
 # Tabelas grandes da roda isolada (12 MB); `wheel_probe --sweep` refaz.
 results/roda-degrau/contatos.csv
 results/roda-degrau/tentativas.csv
+
+# Bytecode do Python
+__pycache__/
