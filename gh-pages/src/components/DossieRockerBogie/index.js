@@ -93,6 +93,13 @@ export default function DossieRockerBogie() {
         Com a caixa levantada, o teto real do bogie deu <b>0,50 m</b>.
       </div>
 
+      <div className="callout">
+        <b>Aviso de 29/12, não refeito:</b> os degraus desta página têm a quina
+        arredondada do Jolt, de até 5 cm de raio. Numa medida nova com quina viva,
+        o rocker ainda sobe 0,30 m e o bogie sobe até 0,44 m (8 e 16
+        sub-passos). O teste com a caixa levantada não foi refeito.
+      </div>
+
       <div className="hero-meta">
         <span>
           a montagem que esta entrada estende ·{' '}

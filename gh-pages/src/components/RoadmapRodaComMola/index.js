@@ -300,7 +300,8 @@ export default function RoadmapRodaComMola() {
             </li>
             <li>
               <b>3/nov · a comparação</b> com raio, cilindro, rocker e bogie: no
-              degrau de 0,20 m a roda entra 1,6 cm e pula a 1,2 m/s. Acima do
+              degrau de 0,20 m a roda entra 1,6 cm e pula a 1,2 m/s (corrigido em
+              29/12 para menos de 1 mm e 0,9 m/s, com quina viva). Acima do
               raio, o limite depende do atrito. Entrada publicada:{' '}
               <a href={molaHref}>A roda de verdade, com mola</a>.
             </li>

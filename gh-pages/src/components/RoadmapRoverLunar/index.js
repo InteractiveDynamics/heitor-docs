@@ -56,7 +56,7 @@ export default function RoadmapRoverLunar() {
               <li>Deixar a gravidade configurável no banco e nos nós do Godot, com 1,62 m/s² para a Lua.</li>
               <li>Trocar o motor infinito por um motor DC, com torque que cai com a velocidade.</li>
               <li>Medir a patinação média das rodas.</li>
-              <li>Conferir o banco contra uma conta de papel do degrau. Com atrito baixo, bate a 1 cm.</li>
+              <li>Conferir o banco contra uma conta de papel do degrau. Com atrito baixo, bate a 1 cm (corrigido em 29/12: com quina viva, bate a 1,5 cm em todos os atritos).</li>
             </ol>
             <span className="doit">
               Publicado em <a href={luaHref}>O carro na Lua</a>

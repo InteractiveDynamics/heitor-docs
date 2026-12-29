@@ -112,6 +112,13 @@ export default function DossieRaioCilindro() {
         no mesmo limite real do rocker: sobe 0,30 m, não sobe 0,40 m.
       </div>
 
+      <div className="callout">
+        <b>Aviso de 29/12, não refeito:</b> os degraus desta página têm a quina
+        arredondada do Jolt, de até 5 cm de raio. Numa medida nova com quina viva e 8
+        sub-passos, a penetração do cilindro no degrau de 0,20 m cai para
+        0,3 cm, e a do raio continua em 20 cm.
+      </div>
+
       <div className="hero-meta">
         <span>
           os vídeos que levantaram a questão ·{' '}

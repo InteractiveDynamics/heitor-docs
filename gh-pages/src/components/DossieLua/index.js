@@ -12,73 +12,80 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
  * gdjolt/src/car_rig.h e rocker_rig.h (curva DC e patinação, compartilhadas com
  * o Godot), propriedade `gravity` nos três nós e
  * gdjolt/tools/degrau_quasiestatico.py. Tabelas da saída do banco, 4 e 8
- * sub-passos; comandos em gh-pages/sources/README.md.
+ * sub-passos (16 nos limites); comandos em gh-pages/sources/README.md.
  *
  * Renderiza sob `.dossie .tecnica .mcorpo`, sem CSS próprio.
  */
 
 const NSSDC_URL = 'https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html';
 
-// `--sweep --gravity=G`, atrito 1, motor como sempre. Inclinação máxima no
-// degrau de 0,20 m (4 / 8 sub-passos) e o maior degrau que sobe (igual nos dois).
-// [montagem, Terra incl., Lua incl., limite (Terra = Lua)]
+// Todos os degraus com quina viva (--edge-radius=0), de 1 em 1 cm, medidos em
+// 29/12 por gdjolt/tools/quina_viva.py; comando de cada linha em
+// gdjolt/results/quina-viva/medidas.csv. Limite = maior altura sem falha abaixo
+// dela, 4 / 8 / 16 sub-passos (um número só = os três iguais). * = também sobe
+// alturas isoladas acima.
+
+// `--sweep --gravity=G --edge-radius=0`, atrito 1, motor como sempre.
+// Inclinação máxima no degrau de 0,20 m (4 / 8 sub-passos) e limite.
+// [montagem, Terra incl., Lua incl., Terra limite, Lua limite]
 const GRAV = [
-  ['lumped', '4,48 / 4,45', '6,75 / 6,64', '0,50+ (atravessa)'],
-  ['rocker', '0,10 / 0,24', '3,25 / 1,66', '0,30'],
-  ['bogie', '0,03 / 0,05', '1,45 / 1,09', '0,45 (0,50 é a caixa)'],
-  ['carro-caixa', '5,76 / 5,80', '10,64 / 10,66', '0,50+'],
-  ['buggy', '7,97 / 8,01', '18,59 / 18,98', '0,50+'],
+  ['lumped', '4,48 / 4,45', '6,75 / 6,64', '0,50+ (atravessa)', '0,50+ (atravessa)'],
+  ['rocker', '0,23 / 0,25', '3,02 / 2,62', '0,31 / 0,30 / 0,30', '0,30 / 0,29 / 0,29'],
+  ['bogie', '0,19 / 0,25', '1,93 / 0,46', '0,38* / 0,44 / 0,44', '0,44'],
+  ['carro-caixa', '5,89 / 5,91', '7,75 / 7,78', '0,50+', '0,50+'],
+  ['buggy', '8,16 / 8,13', '18,10 / 19,02', '0,50+', '0,48* / 0,50+ / 0,50+'],
 ];
 
-// O mesmo com `--friction=0.7`: maior degrau que sobe, 4 / 8 sub-passos.
+// O mesmo com `--friction=0.7`: maior degrau que sobe.
 const GRAV07 = [
-  ['rocker', '0,30 / 0,30', '0,30 / 0,25'],
-  ['bogie', '0,35 / 0,30*', '0,30 / 0,30'],
-  ['carro-caixa', '0,30 / 0,30', '0,35 / 0,35'],
-  ['buggy', '0,35 / 0,35', '0,50+ / 0,50+'],
+  ['rocker', '0,30', '0,27* / 0,26* / 0,27'],
+  ['bogie', '0,32 / 0,32 / 0,30*', '0,31 / 0,30 / 0,30'],
+  ['carro-caixa', '0,27 / 0,26* / 0,28', '0,32 / 0,34 / 0,41 (não convergiu)'],
+  ['buggy', '0,33 / 0,32 / 0,32', '0,50+'],
 ];
 
-// `--sweep --motor-torque=T --motor-free=3.0 [--gravity=1.62]`, atrito 1.
-// Maior degrau que sobe, 4 / 8 sub-passos. T em N·m por roda.
+// `--sweep --motor-torque=T --motor-free=3.0 --edge-radius=0 [--gravity=1.62]`,
+// atrito 1. Maior degrau que sobe, 4 / 8 / 16 sub-passos. T em N·m por roda.
 // [motor, rocker, bogie, carro, buggy]
 const MOTOR_TERRA = [
-  ['constante 30 000', '0,30', '0,45', '0,50+', '0,50+'],
-  ['DC 2 200', '0,30', '0,45', '0,50+', '0,50+'],
-  ['DC 1 100', '0,30', '0,45', '0,35', '0,35'],
-  ['DC 550', '0,20', '0,40', '0,25', '0,25'],
+  ['constante 30 000', '0,31 / 0,30 / 0,30', '0,38* / 0,44 / 0,44', '0,50+', '0,50+'],
+  ['DC 2 200', '0,31 / 0,31* / 0,32', '0,46 / 0,45 / 0,45', '0,50+', '0,46 / 0,47 / 0,47'],
+  ['DC 1 100', '0,30', '0,45', '0,28 / 0,29 / 0,30', '0,33 / 0,34 / 0,33'],
+  ['DC 550', '0,20 / 0,19 / 0,18*', '0,28 / 0,27 / 0,26', '0,22', '0,24'],
 ];
 const MOTOR_LUA = [
-  ['DC 550', '0,25–0,35 †', '0,45', '0,50+', '0,50+'],
-  ['DC 183', '0,30', '0,45', '0,35 / 0,50+', '0,40 / 0,50+'],
-  ['DC 92', '0,25 / 0,20', '0,30 / 0,25', '0,25', '0,25'],
+  ['DC 550', '0,30*', '0,30* / 0,32* / 0,29*', '0,50+', '0,50+'],
+  ['DC 183', '0,28* / 0,26 / 0,29', '0,29* / 0,29* / 0,30', '0,31 / 0,50+ / 0,27* (não convergiu)', '0,34* / 0,32* / 0,31*'],
+  ['DC 92', '0,21', '0,27 / 0,26 / 0,25', '0,24 / 0,24 / 0,23', '0,26'],
 ];
 
-// Patinação média (`slip méd` do resumo), atrito 1, motor como sempre.
+// Patinação média (`slip méd` do resumo), atrito 1, motor como sempre, quina viva.
 // [degrau, Terra rocker/bogie/carro/buggy, Lua idem] — 4 sub-passos (8 igual
-// a ±0,02, a maior diferença é o rocker a 0,30 m na Lua: 0,38 / 0,44).
+// a ±0,02, menos o rocker a 0,30 m na Lua: 0,36 / 0,47, e com 8 ele não sobe).
 const SLIP = [
   ['chão plano', '0,01 · 0,01 · 0,01 · 0,01', '0,05 · 0,05 · 0,05 · 0,05'],
-  ['0,20 m', '0,04 · 0,04 · 0,02 · 0,02', '0,18 · 0,18 · 0,11 · 0,10'],
-  ['0,30 m', '0,15 · 0,08 · 0,05 · 0,04', '0,38 · 0,18 · 0,20 · 0,13'],
+  ['0,20 m', '0,05 · 0,04 · 0,03 · 0,02', '0,19 · 0,15 · 0,13 · 0,11'],
+  ['0,30 m', '0,16 · 0,08 · 0,07 · 0,05', '0,36 · 0,21 · 0,22 · 0,14'],
 ];
 
 // Validação: `degrau_quasiestatico.py` contra `--sweep --rig=carro,buggy
-// --speed=0.1 --steps=7200 --sweep-inc=1`, 4 / 8 sub-passos.
-// [mu, carro conta, carro banco, buggy conta, buggy banco]
+// --speed=0.1 --steps=7200 --edge-radius=0`, 4, 8 e 16 sub-passos iguais.
+// "antes" = a quina arredondada do Jolt, 8 sub-passos.
+// [mu, carro conta, carro banco, carro antes, buggy conta, buggy banco, buggy antes]
 const VALIDA = [
-  ['0,4', '0,072', '0,08 / 0,08', '0,078', '0,08 / 0,08'],
-  ['0,6', '0,135', '0,16 / 0,16', '0,143', '0,17 / 0,17'],
-  ['0,8', '0,199', '0,25 / 0,25', '0,208', '0,26 / 0,25'],
-  ['1,0', '0,258', '0,31 / 0,31', '0,269', '0,32 / 0,32'],
+  ['0,4', '0,072', '0,08', '0,08', '0,078', '0,08', '0,08'],
+  ['0,6', '0,135', '0,15', '0,16', '0,143', '0,15', '0,17'],
+  ['0,8', '0,199', '0,21', '0,25', '0,208', '0,22', '0,25'],
+  ['1,0', '0,258', '0,27', '0,31', '0,269', '0,28', '0,32'],
 ];
 
-// μ que a conta precisaria para dar o degrau do banco (bisseção no próprio
-// degrau_quasiestatico.py): [μ configurado, carro, buggy].
+// μ que a conta precisaria para dar o degrau do banco (`mu_da_conta`, em
+// quina_viva.py): [μ configurado, carro, buggy].
 const MU_EFETIVO = [
   ['0,4', '0,43 (+7%)', '0,41 (+2%)'],
-  ['0,6', '0,68 (+13%)', '0,68 (+14%)'],
-  ['0,8', '0,97 (+22%)', '0,93 (+17%)'],
-  ['1,0', '1,09 (+9%)', '1,18 (+18%)'],
+  ['0,6', '0,65 (+8%)', '0,62 (+4%)'],
+  ['0,8', '0,84 (+5%)', '0,84 (+5%)'],
+  ['1,0', '1,05 (+5%)', '1,04 (+4%)'],
 ];
 
 function Tabela({cab, linhas}) {
@@ -151,12 +158,22 @@ export default function DossieLua() {
 
       <div className="callout" style={{marginTop: 22}}>
         <b>O resultado em uma linha:</b> com o motor de sempre, que é forte
-        demais, a Lua não muda quem sobe o quê com μ = 1. Mas o carro
-        inclina quase o dobro e as rodas patinam 4 a 5 vezes mais. Com um
-        motor de verdade, a gravidade passa a decidir: o motor de 550 N·m
-        que na Terra sobe 0,25 m sobe 0,50 m na Lua. E a conta de papel
-        bate com o banco a 1 cm com atrito baixo. Com atrito alto, o banco
-        sobe alguns centímetros a mais, e isso ainda está em aberto.
+        demais, a Lua quase não muda quem sobe o quê com μ = 1. Mas o buggy
+        inclina mais que o dobro, e as rodas patinam 4 a 5 vezes mais no
+        plano e no degrau de 0,20 m. Com um motor de verdade, a gravidade
+        passa a decidir: o motor de 550 N·m que na Terra sobe 0,22 m sobe
+        0,50 m na Lua. E a conta de papel bate com o banco a 1,5 cm, com
+        atrito baixo e com atrito alto.
+      </div>
+
+      <div className="callout">
+        <b>Correção de 29/12:</b> os degraus desta página mudaram. O Jolt
+        arredonda a aresta das caixas com até 5 cm de raio, e o degrau é uma
+        caixa. Refiz tudo com quina viva. Com μ = 0,7 na Terra, o carro foi de
+        0,30 para 0,26–0,28 m e o buggy, de 0,35 para 0,32–0,33 m. Com o motor
+        de 550 N·m na Terra, o carro e o buggy foram de 0,25 para 0,22 e
+        0,24 m, e o bogie, de 0,40 para 0,26–0,28 m. A maior mudança é na conta
+        de papel: antes o banco passava dela em até 5 cm, agora em até 1,5 cm.
       </div>
 
       <div className="hero-meta">
@@ -184,20 +201,28 @@ export default function DossieLua() {
           não erro: na Lua o carro roda mais "alto" na mola.
         </p>
 
-        <h3>Inclinação no degrau de 0,20 m e limite, atrito 1 (4 / 8 sub-passos)</h3>
+        <h3>Inclinação no degrau de 0,20 m (4 / 8 sub-passos) e limite em metros (4 / 8 / 16), atrito 1</h3>
         <Tabela
-          cab={['Montagem', 'Terra · incl. (°)', 'Lua · incl. (°)', 'Maior degrau (Terra = Lua)']}
+          cab={['Montagem', 'Terra · incl. (°)', 'Lua · incl. (°)', 'Terra · maior degrau', 'Lua · maior degrau']}
           linhas={GRAV}
         />
         <p>
-          <b>Os limites não mudam, e a conta explica por quê.</b> Com o motor
+          O limite é a maior altura sem nenhuma falha abaixo dela, de 1 em 1
+          cm. Um número só quer dizer que 4, 8 e 16 sub-passos concordam. O *
+          marca quem também sobe alturas isoladas acima do limite. O "0,50+" é
+          o fim da varredura.
+        </p>
+        <p>
+          <b>Os limites quase não mudam, e a conta explica por quê.</b> Com o motor
           de sempre, quem decide se a roda sobe é o atrito, e na Lua o atrito e
           o peso caem juntos, na mesma proporção. O que muda é o
           comportamento:
         </p>
         <ul>
           <li>
-            <b>Inclina quase o dobro.</b> O buggy vai de 8° para 19°. A minha
+            <b>Inclina mais.</b> O buggy vai de 8° para 18–19°, e o carro-caixa,
+            de 5,9° para 7,8°. Com a quina arredondada o carro-caixa ia a
+            10,6°, então esse número depende muito de como a roda bate. A minha
             explicação, que não testei à parte: o carro chega ao degrau na
             mesma velocidade, mas pesa 6 vezes menos, então o tranco do choque,
             comparado ao peso, fica bem maior e o carro pula.
@@ -209,14 +234,16 @@ export default function DossieLua() {
           </li>
         </ul>
 
-        <h3>Com μ = 0,7, maior degrau que sobe (4 / 8 sub-passos)</h3>
+        <h3>Com μ = 0,7, maior degrau que sobe (m, 4 / 8 / 16 sub-passos)</h3>
         <Tabela cab={['Montagem', 'Terra', 'Lua']} linhas={GRAV07} />
         <p>
           Com atrito menor a Lua ajuda os carros: o buggy passa a subir todos
-          os degraus, porque o pulo leva a roda por cima da quina. No rocker e
-          no bogie ela não ajuda, e às vezes atrapalha. * O bogie na Terra com
-          8 sub-passos para em 0,30 m, mas sobe 0,40 m: perto do limite, o
-          resultado oscila.
+          os degraus, porque o pulo leva a roda por cima da quina. No rocker
+          ela atrapalha um pouco, e no bogie quase não muda. <b>O carro-caixa
+          na Lua não convergiu:</b> o limite sobe de 0,32 para 0,41 m quando
+          aumento os sub-passos, então não dou um número único para ele. Na
+          Terra, ele fica entre 0,26 e 0,28 m, uma mudança de 2 cm entre 8 e
+          16 sub-passos. Perto do limite, o resultado oscila.
         </p>
       </section>
 
@@ -249,30 +276,35 @@ export default function DossieLua() {
           carrega.
         </p>
 
-        <h3>Terra, atrito 1: maior degrau que sobe (4 e 8 sub-passos iguais)</h3>
+        <h3>Terra, atrito 1: maior degrau que sobe (m, 4 / 8 / 16 sub-passos)</h3>
         <Tabela cab={['Motor (N·m por roda)', 'rocker', 'bogie', 'carro', 'buggy']} linhas={MOTOR_TERRA} />
-        <h3>Lua, atrito 1 (4 / 8 sub-passos quando diferem)</h3>
+        <h3>Lua, atrito 1 (m, 4 / 8 / 16 sub-passos)</h3>
         <Tabela cab={['Motor (N·m por roda)', 'rocker', 'bogie', 'carro', 'buggy']} linhas={MOTOR_LUA} />
         <ul>
           <li>
             <b>Com motor de verdade, a gravidade decide.</b> O motor de 550 N·m
-            leva o carro a 0,25 m na Terra e a 0,50 m na Lua.
+            leva o carro a 0,22 m na Terra e a 0,50 m na Lua.
           </li>
           <li>
             <b>O que importa é o torque dividido pelo peso.</b> Na Lua, o motor
-            seis vezes menor (92 N·m) leva o carro e o buggy aos mesmos
-            0,25 m da Terra com 550 N·m. O bogie não segue essa regra tão bem
-            (0,25–0,30 na Lua contra 0,40 na Terra).
+            seis vezes menor (92 N·m) leva cada montagem quase à mesma altura
+            da Terra com 550 N·m: carro 0,23–0,24 contra 0,22 m, buggy 0,26
+            contra 0,24 m, bogie 0,25–0,27 contra 0,26–0,28 m. Com a quina
+            arredondada, o bogie parecia fugir dessa regra.
           </li>
           <li>
-            <b>O bogie é o que mais aguenta motor fraco</b>, mas a comparação
-            não é justa: ele tem 6 motores e os outros têm 4. Com o mesmo
-            torque por roda, ele tem 1,5 vez mais torque no total.
+            <b>O bogie perdeu a vantagem com motor fraco.</b> Com a quina
+            arredondada ele subia 0,40 m na Terra com 550 N·m, bem mais que
+            os outros. Com quina viva sobe 0,26–0,28 m, perto do buggy
+            (0,24 m). E a comparação ainda o favorece: ele tem 6 motores e os
+            outros têm 4, então soma 1,5 vez mais torque.
           </li>
           <li>
-            † O rocker na Lua é caótico: ele sobe degraus isolados acima do
-            limite (0,35, 0,40, 0,45 m), e isso muda com o número de
-            sub-passos. Não publico um limite único para ele na Lua.
+            <b>Na Lua, vários limites não são firmes.</b> Com 550 N·m, o
+            rocker e o bogie sobem alturas isoladas acima do limite (até 0,42 e
+            0,44 m). Com 183 N·m, o carro dá 0,31 m, 0,50 m ou 0,27 m conforme
+            o número de sub-passos. Não publico um limite único para esses
+            casos.
           </li>
         </ul>
       </section>
@@ -295,8 +327,8 @@ export default function DossieLua() {
         <h3>Patinação média, atrito 1 (rocker · bogie · carro · buggy)</h3>
         <Tabela cab={['Degrau', 'Terra', 'Lua']} linhas={SLIP} />
         <p>
-          Na Lua a roda patina <b>4 a 5 vezes mais</b>. Mesmo no chão plano dá
-          5%, que vem do arranque: o motor gira a roda na hora, e o carro só
+          Na Lua a roda patina <b>4 a 5 vezes mais</b> no chão plano e no
+          degrau de 0,20 m, e 2 a 3 vezes mais no de 0,30 m. No plano dá 5%, que vem do arranque: o motor gira a roda na hora, e o carro só
           consegue acelerar a μ·g. No degrau, o rocker é quem mais patina,
           porque é o que mais briga com a face. É o mesmo que o limite dele já
           mostrava.
@@ -318,37 +350,39 @@ export default function DossieLua() {
         </p>
         <p>
           Na primeira comparação, a 1,5 m/s, o banco subia bem mais que a
-          conta (0,30 contra 0,17 m com μ = 0,7). A telemetria mostrou duas
+          conta (0,26–0,28 contra 0,17 m com μ = 0,7). A telemetria mostrou duas
           coisas. Primeiro, quem trava é sempre a <b>roda de trás</b>, com a da
           frente já em cima. Segundo, a conta é parada, e o carro chega com
           embalo. Diminuindo a velocidade, o limite do banco desce e, abaixo
-          de 0,1 m/s, para de mudar. Com μ = 0,4, por exemplo, o carro sobe
+          de 0,1 m/s, quase para de mudar. Com μ = 0,4, por exemplo, o carro sobe
           0,08 m e não sobe 0,09 tanto a 0,1 quanto a 0,05 m/s.
         </p>
-        <h3>Maior degrau: conta × banco a 0,1 m/s (4 / 8 sub-passos)</h3>
-        <Tabela cab={['μ', 'carro · conta', 'carro · banco', 'buggy · conta', 'buggy · banco']} linhas={VALIDA} />
+        <h3>Maior degrau: conta × banco a 0,1 m/s (m; 4, 8 e 16 sub-passos iguais)</h3>
+        <Tabela cab={['μ', 'carro · conta', 'carro · banco', 'carro · quina antiga', 'buggy · conta', 'buggy · banco', 'buggy · quina antiga']} linhas={VALIDA} />
         <p>
-          A resolução do banco é de 1 cm. Com 0,05 m/s os limites são os
-          mesmos (conferi em μ = 0,4, 0,6 e 1,0), então o que sobra não é
+          A resolução do banco é de 1 cm. Com 0,05 m/s os limites mudam no
+          máximo 1 cm (conferi em μ = 0,4, 0,6 e 1,0), então o que sobra não é
           embalo.
         </p>
         <p>
-          <b>Com atrito baixo, a conta e o banco concordam a 1 cm. Com
-          atrito alto, o banco sobe mais</b>, de 2,5 a 5 cm a mais. Uma forma
-          de medir a diferença: que atrito a conta precisaria ter para dar o
-          degrau do banco?
+          <b>A conta e o banco concordam a 1,5 cm, com atrito baixo e com
+          atrito alto.</b> O banco sempre sobe um pouco mais. Na primeira
+          versão desta página, com atrito alto ele subia até 5 cm a mais.
+          Uma forma de medir a diferença: que atrito a conta precisaria ter
+          para dar o degrau do banco?
         </p>
         <Tabela cab={['μ no banco', 'μ que a conta precisaria · carro', 'idem · buggy']} linhas={MU_EFETIVO} />
         <p>
-          O banco se comporta como se tivesse de 2 a 22% mais atrito do que o
-          configurado. Ainda não sei por quê. As duas explicações que eu vejo:
-          a conta simplifica demais (ela é em 2D, sem mola, e com o carro
-          inclinado só pela geometria), ou o Jolt entrega mais atrito na
-          quina do que μ. O Jolt limita o atrito usando a força normal da
-          iteração anterior do solver, e isso pode passar do limite em
-          contatos que mudam rápido. <b>O teste que separa as duas é uma roda
-          sozinha contra o degrau</b>, porque para ela a conta é exata:
-          h = r·(1 − 1/√(1 + μ²)).
+          O banco se comporta como se tivesse de 2 a 8% mais atrito do que o
+          configurado. Antes eram de 2 a 22%, e eu não sabia por quê.{' '}
+          <b>A maior parte era a quina do degrau</b>: a conta a supõe viva, e o
+          Jolt a arredondava. Com μ = 1, isso explica cerca de três quartos do
+          excesso. Também testei as outras duas suspeitas. A{' '}
+          <b>roda sozinha</b> contra o degrau, para a qual a conta é exata
+          (h = r·(1 − 1/√(1 + μ²))), não mostrou sinal de atrito extra na
+          quina. E o <b>empurrão do outro eixo</b>, medido dentro da
+          simulação, bate com o da conta a até 2%. O centímetro que sobra só
+          está em parte explicado.
         </p>
         <p>
           Também errei na primeira versão da conta, e foi a telemetria que
@@ -377,8 +411,9 @@ export default function DossieLua() {
           </li>
           <li>
             <b>A caixa do chassi ainda trava o rocker e o bogie em 0,50 m</b>{' '}
-            (ver <a href={bogieHref}>a correção do bogie</a>), então "0,45" na
-            coluna do bogie é o teto da caixa, não do mecanismo.
+            (ver <a href={bogieHref}>a correção do bogie</a>). O fundo dela fica a
+            0,45 m do chão, então os 0,44 a 0,46 m do bogie estão no teto da
+            caixa e não medem o mecanismo.
           </li>
           <li>
             <b>O lumped não mudou de motor.</b> Ele usa o motor da

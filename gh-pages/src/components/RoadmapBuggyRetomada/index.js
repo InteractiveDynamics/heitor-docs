@@ -45,7 +45,7 @@ export default function RoadmapBuggyRetomada() {
         nem o de 30/nov–8/dez que eu tinha anotado no segundo cérebro: não há
         modelo escolhido, nem buggy no Godot, nem medição. Foram quatro
         semanas paradas. O que já existe continua de pé: a roda entra 1,6 cm
-        no degrau e pula a 1,2 m/s, contra 20 cm e 12 m/s do raio.
+        no degrau (corrigido em 29/12 para menos de 1 mm, com quina viva) e pula a 1,2 m/s, contra 20 cm e 12 m/s do raio.
       </div>
 
       {/* 01 · a regra de corte */}
@@ -190,7 +190,8 @@ export default function RoadmapBuggyRetomada() {
             </li>
             <li>
               O limite de subida depende do <b>atrito</b> (μ = 1 sobe 0,50 m,
-              μ = 0,7 para em 0,30 m). Que valor eu uso? Isso já é ponte para o
+              μ = 0,7 para em 0,30 m, corrigido em 29/12 para 0,26–0,28 m, com
+              quina viva). Que valor eu uso? Isso já é ponte para o
               modelo de solo do Roberto e do Maurício: em que formato ele está,
               e com quem eu falo?
             </li>

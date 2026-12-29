@@ -48,23 +48,26 @@ function Video({id, title, children}) {
   );
 }
 
-// Saída de `vehicle_probe --testers --substeps=8` (o pulo só converge com 8):
-// [degrau, raio, cilindro, rocker, bogie, carro]; cada célula é
+// Todos os degraus com quina viva (--edge-radius=0), medidos em 29/12 por
+// gdjolt/tools/quina_viva.py; comandos em gdjolt/results/quina-viva/medidas.csv.
+
+// Saída de `vehicle_probe --testers --edge-radius=0 --substeps=8` (o pulo só
+// converge com 8): [degrau, raio, cilindro, rocker, bogie, carro]; cada célula é
 // [subiu, penetração m, pulo m/s].
 const LINHAS = [
-  ['0,10', [1, '0,100', '6,1'], [1, '0,022', '1,4'], [1, '0,009', '1,0'], [1, '0,010', '0,9'], [1, '0,010', '1,1']],
-  ['0,20', [1, '0,200', '12,2'], [1, '0,021', '2,0'], [1, '0,011', '1,3'], [1, '0,010', '1,1'], [1, '0,016', '1,2']],
-  ['0,30', [1, '0,299', '18,3'], [1, '0,020', '4,3'], [1, '0,012', '1,5'], [1, '0,011', '1,3'], [1, '0,022', '1,1']],
-  ['0,40', [1, '0,299', '24,4'], [0, '0,021', '4,6'], [0, '0,001', '1,6'], [1, '0,019', '1,4'], [1, '0,022', '1,2']],
-  ['0,50', [1, '0,299', '30,5'], [0, '0,021', '7,2'], [0, '0,000', '0,2'], [0, '0,000', '0,2'], [1, '0,022', '1,3']],
+  ['0,10', [1, '0,100', '6,1'], [1, '0,002', '1,5'], [1, '0,001', '1,0'], [1, '0,001', '0,9'], [1, '0,000', '1,0']],
+  ['0,20', [1, '0,200', '12,2'], [1, '0,003', '2,6'], [1, '0,002', '1,2'], [1, '0,001', '1,1'], [1, '0,000', '0,9']],
+  ['0,30', [1, '0,299', '18,3'], [1, '0,002', '4,3'], [1, '0,003', '1,5'], [1, '0,001', '1,2'], [1, '0,001', '1,1']],
+  ['0,40', [1, '0,299', '24,4'], [0, '0,002', '1,1'], [0, '0,001', '1,6'], [1, '0,001', '1,4'], [1, '0,001', '1,3']],
+  ['0,50', [1, '0,299', '30,5'], [0, '0,002', '1,2'], [0, '0,000', '0,1'], [0, '0,000', '0,3'], [1, '0,001', '1,3']],
 ];
 
-// Saída de `vehicle_probe --sweep --friction=X` com 4 e 8 sub-passos.
-// [degrau, rocker μ1, rocker μ0,7, carro μ1, carro μ0,7]; "s4/s8" quando os
-// dois discordam.
+// Saída de `vehicle_probe --sweep --friction=X --edge-radius=0` com 4, 8 e 16
+// sub-passos, iguais nestas alturas.
+// [degrau, rocker μ1, rocker μ0,7, carro μ1, carro μ0,7].
 const ATRITO = [
   ['0,25', 'sobe', 'sobe', 'sobe', 'sobe'],
-  ['0,30', 'sobe', 'sobe', 'sobe', 'sobe'],
+  ['0,30', 'sobe', 'sobe', 'sobe', 'não'],
   ['0,35', 'não', 'não', 'sobe', 'não'],
   ['0,40', 'não', 'não', 'sobe', 'não'],
   ['0,45', 'não', 'não', 'sobe', 'não'],
@@ -127,11 +130,20 @@ export default function DossieRodaComMola() {
 
       <div className="callout" style={{marginTop: 22}}>
         <b>O resultado em uma linha:</b> no degrau de 0,20 m, a roda do carro
-        entra <b>1,6 cm</b> no degrau e pula a <b>1,2 m/s</b>, contra 20 cm e
-        12,2 m/s do raio e 2,1 cm e 2,0 m/s do cilindro. É o comportamento da
-        roda do rocker, agora com suspensão. Acima do raio da roda, quem
-        decide se o carro sobe é o <b>atrito</b>: com μ = 1 ele sobe até
-        0,50 m, e com μ = 0,7 para em 0,30 m, que é o raio.
+        quase não entra no degrau (<b>menos de 1 mm</b>) e pula a{' '}
+        <b>0,9 m/s</b>, contra 20 cm e 12,2 m/s do raio e 3 mm e 2,6 m/s do
+        cilindro. É o comportamento da roda do rocker, agora com suspensão. Em
+        degraus da altura do raio da roda ou maiores, quem decide se o carro
+        sobe é o <b>atrito</b>: com μ = 1 ele sobe até 0,50 m, e com μ = 0,7
+        para entre 0,26 e 0,28 m, um pouco abaixo do raio.
+      </div>
+
+      <div className="callout">
+        <b>Correção de 29/12:</b> esta página dizia que o carro subia 0,30 m com
+        μ = 0,7 e que a roda entrava 1,6 cm no degrau de 0,20 m. O Jolt
+        arredonda a aresta das caixas com até 5 cm de raio, e o degrau é uma
+        caixa. Refiz as tabelas com quina viva: o carro sobe de 0,26 a 0,28 m, e
+        a roda entra no máximo 1 mm. Os vídeos ainda têm a quina arredondada.
       </div>
 
       <div className="hero-meta">
@@ -244,8 +256,9 @@ export default function DossieRodaComMola() {
           As mesmas duas medidas da entrada anterior, na roda dianteira:{' '}
           <b>penetração</b> (quanto o círculo da roda invade o degrau, de
           perfil) e <b>pulo</b> (a maior velocidade vertical dela). Degrau de
-          0,10 a 0,50 m, 1,5 m/s, atrito 1, <b>8 sub-passos</b>: com 4, o pulo
-          do carro sai até 28% alto. Em cada célula: se a roda traseira passou
+          0,10 a 0,50 m, quina viva (<code>--edge-radius=0</code>), 1,5 m/s,
+          atrito 1, <b>8 sub-passos</b>: com 4, o pulo do carro sai até 25%
+          alto. Em cada célula: se a roda traseira passou
           da face · penetração · pulo.
         </p>
 
@@ -294,24 +307,28 @@ export default function DossieRodaComMola() {
         <p style={{marginTop: 22}}>Três leituras:</p>
         <ul>
           <li>
-            <b>A roda do carro colide como roda.</b> Ela entra 1–2 cm no degrau
-            em qualquer altura, sem crescer com o degrau, e o pulo fica em
-            1,1–1,3 m/s, a faixa do rocker e do bogie. O raio vai de 6 a 30 m/s,
-            e o cilindro de 1,4 a 7,2 m/s.
+            <b>A roda do carro colide como roda.</b> Ela entra no máximo 1 mm no
+            degrau em qualquer altura, e o pulo fica em 0,9–1,3 m/s, a faixa do
+            rocker e do bogie. O raio entra 10 a 30 cm e pula de 6 a 30 m/s. O
+            cilindro também quase não entra (até 3 mm), mas pula até 4,3 m/s e
+            para em 0,40 m.
           </li>
           <li>
-            <b>A diferença de 1 cm para o rocker não é um resultado.</b> O carro
-            fica em ~2 cm e o rocker em ~1 cm, e 2 cm é a ordem da folga que o
-            Jolt aceita entre corpos (<code>mPenetrationSlop</code> e{' '}
-            <code>mSpeculativeContactDistance</code>, os dois 0,02 m). Suspeito
-            que venha daí, mas não testei: o banco não expõe essas folgas.
+            <b>O 1 cm de diferença para o rocker era a quina.</b> Na versão
+            anterior o carro entrava ~2 cm e o rocker ~1 cm, e eu suspeitava da
+            folga que o Jolt aceita entre corpos. Não era isso. O banco mede a
+            penetração contra um canto reto, e no canto arredondado falta até
+            2,1 cm de material. Com quina viva, os dois ficam em poucos
+            milímetros.
           </li>
           <li>
             <b>O chassi inclina o que o degrau manda.</b> Inclinação máxima de
-            2,96° a 12,20° do degrau menor ao maior. Isso fica acima da conta
-            geométrica (altura ÷ entre-eixos): 0,9° a mais em 0,10 m e 1,7–2,1°
-            nos outros, por causa da arfagem e da mola comprimindo. Sem articulação, o carro não tem como segurar o
-            chassi nivelado, como o rocker faz (0,0–1,7°).
+            2,99° a 12,45° do degrau menor ao maior. Isso fica acima da conta
+            geométrica (altura ÷ entre-eixos): 0,9° a mais em 0,10 m e 1,8–2,2°
+            nos outros, por causa da arfagem e da mola comprimindo. Sem
+            articulação, o carro não tem como segurar o chassi nivelado, como o
+            rocker faz (0,1–1,7°, menos em 0,30 m, o limite dele, onde chega a
+            4,8°).
           </li>
         </ul>
       </section>
@@ -320,11 +337,11 @@ export default function DossieRodaComMola() {
       <section>
         <div className="sec-head">
           <span className="sec-num">03</span>
-          <h2>Acima do raio, quem decide é o atrito</h2>
+          <h2>Da altura do raio para cima, quem decide é o atrito</h2>
         </div>
         <p className="sec-intro">
           O carro subir 0,50 m com roda de 0,30 m me pareceu armadilha. A
-          telemetria mostra outra coisa: a roda não atravessa a face (2,2 cm de
+          telemetria mostra outra coisa: a roda não atravessa a face (1 mm de
           penetração) e não salta. Ela <b>escala a parede</b>. As traseiras
           empurram a dianteira contra a face, o atrito da face levanta a roda, e
           o curso da suspensão deixa ela subir sem levar o chassi junto. Para
@@ -368,15 +385,17 @@ export default function DossieRodaComMola() {
         </Video>
 
         <p style={{marginTop: 22}}>
-          Com 4 e com 8 sub-passos, o resultado do carro é o mesmo. Com μ = 0,7
-          ele sobe 0,30 m e não sobe 0,35 m, o mesmo limite do rocker, logo
-          acima do raio da roda. Com μ = 0,5 ele não sobe nem 0,30 m. Só medi
-          0,5, 0,7 e 1,0: o limiar fica entre 0,7 e 1, e não varri esse
-          intervalo. O <b>rocker não muda com o atrito</b>: ele para pela
-          geometria do braço rígido, e o carro para pelo atrito. O torque no
-          eixo (3 × 10⁴ N·m, o mesmo do rocker) não parece ser o limite: numa
-          cópia instrumentada do banco, o revisor baixou o torque e o carro
-          ainda subiu 0,50 m com 2000 N·m (com 1000, não).
+          Com 4, 8 e 16 sub-passos, a tabela é a mesma. De 1 em 1 cm, com
+          μ = 0,7 o carro sobe 0,27 / 0,26 / 0,28 m: o limite muda 2 cm entre 8
+          e 16 sub-passos, então vale como faixa. Ele fica um pouco{' '}
+          <b>abaixo</b> do raio da roda e do limite do rocker (0,30 m). Com
+          μ = 0,5 ele para em 0,23 / 0,21 / 0,21 m. Só medi 0,5, 0,7 e 1,0: a
+          passagem para 0,50 m fica entre 0,7 e 1, e não varri esse intervalo.
+          O <b>rocker quase não muda com o atrito</b> (0,30 a 0,31 m): ele para
+          pela geometria do braço rígido, e o carro para pelo atrito. O torque
+          no eixo (3 × 10⁴ N·m, o mesmo do rocker) não é o limite: com 2000 N·m
+          (<code>--motor-torque=2000</code>) o carro ainda sobe 0,50 m. Com 1000
+          ele para em 0,30 / 0,28 / 0,29 m.
         </p>
 
         <div className="callout coral" style={{marginTop: 22}}>
@@ -385,7 +404,9 @@ export default function DossieRodaComMola() {
           com μ = 1 entre roda e parede, que é atrito de pneu de trilha em rocha
           seca. E a partir de 0,40 m a suspensão chega no batente (0,200 m de
           0,20 m de curso; em 0,30 m ela vai até 0,18 m), então a inclinação e o
-          pulo dos degraus mais altos incluem esse impacto.
+          pulo dos degraus mais altos incluem esse impacto. Os números do
+          batente são de uma cópia instrumentada do banco, com a quina
+          arredondada, e <b>não foram refeitos</b> em 29/12.
         </div>
       </section>
 
@@ -445,6 +466,7 @@ export default function DossieRodaComMola() {
             <p>
               Com 4 sub-passos o pulo do carro em 0,30 m dá 1,34 m/s; com 8,
               1,05; com 16, 1,05. A inclinação e a penetração já batiam com 4.
+              (Refeito com quina viva: 1,41, 1,13 e 1,13.)
             </p>
           </div>
           <div className="cause">
