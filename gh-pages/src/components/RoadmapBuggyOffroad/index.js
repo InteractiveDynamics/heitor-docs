@@ -30,8 +30,8 @@ export default function RoadmapBuggyOffroad() {
         </h1>
         <p className="lede">
           A roda já colide como roda: no <a href={molaHref}>carro com mola</a>{' '}
-          ela entra 1,6 cm no degrau e pula a 1,2 m/s, contra 20 cm e 12 m/s do
-          raio. Isso fecha o item 1 da lista do professor. Esta semana é o item
+          ela entra 1,6 cm no degrau (corrigido em 29/12 para menos de 1 mm, com
+          quina viva) e pula a 1,2 m/s, contra 20 cm e 12 m/s do raio. Isso fecha o item 1 da lista do professor. Esta semana é o item
           2: trocar a caixa por um <b>modelo 3D de veículo off-road</b>, de
           preferência um buggy, com a <b>mesma montagem física</b> por baixo.
         </p>
@@ -195,7 +195,8 @@ export default function RoadmapBuggyOffroad() {
             </li>
             <li>
               O limite de subida depende do <b>atrito</b> (μ = 1 sobe 0,50 m,
-              μ = 0,7 para em 0,30 m). Que valor eu uso? Isso já é ponte para o
+              μ = 0,7 para em 0,30 m, corrigido em 29/12 para 0,26–0,28 m, com
+              quina viva). Que valor eu uso? Isso já é ponte para o
               modelo de solo do Roberto e do Maurício: em que formato ele está,
               e com quem eu falo?
             </li>

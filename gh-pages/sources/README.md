@@ -152,6 +152,18 @@ cd demo && godot --path . --fixed-fps 60 testadores.tscn -- --step=0.20 --cam=3 
 A compressão máxima da seção 03 (batente a partir de 0,40 m) saiu de uma cópia
 temporária do banco que imprime a telemetria em todo passo, não a cada 30.
 
+**Correção de 29/dez, quina viva.** As tabelas de degrau do `DossieRodaComMola`, do
+`DossieBuggy` e do `DossieLua` agora saem de um script só, que roda os comandos
+destas três seções com `--edge-radius=0` e grava o comando de cada linha em
+`gdjolt/results/quina-viva/medidas.csv`. Os comandos como estão nas seções, sem a
+opção, dão os números antigos. Não refeito: a compressão máxima da mola.
+
+```bash
+cd gdjolt
+JOLT_ROOT=build/abi bash tools/build_probe.sh vehicle_probe
+python3 tools/quina_viva.py --tabelas
+```
+
 ## Um buggy de verdade (`DossieBuggy` → `docs/multicorpo/buggy.mdx`)
 
 Sem HTML de origem: escrito direto no componente. Modelo "Buggy_2" by Rzyas

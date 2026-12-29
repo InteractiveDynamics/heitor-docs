@@ -73,10 +73,18 @@ $GODOT --headless --path demo --script verify_car.gd      # o carro com mola
 ./build/tools/vehicle_probe --rig=bogie        # o rocker-bogie de seis rodas
 ./build/tools/vehicle_probe --rig=carro        # o carro com rodas de verdade e mola
 ./build/tools/vehicle_probe --rig=all          # as quatro: lumped, rocker, bogie e carro
-./build/tools/vehicle_probe --sweep --substeps=4   # degrau de 0,10 a 0,50 m nas quatro
-./build/tools/vehicle_probe --sweep --substeps=4 --friction=0.7   # o mesmo, com menos atrito
-./build/tools/vehicle_probe --testers --substeps=4 # raio × esfera × cilindro na VehicleConstraint
+./build/tools/vehicle_probe --sweep --substeps=4 --edge-radius=0   # degrau de 0,10 a 0,50 m nas cinco
+./build/tools/vehicle_probe --sweep --substeps=4 --edge-radius=0 --friction=0.7   # o mesmo, com menos atrito
+./build/tools/vehicle_probe --testers --substeps=8 --edge-radius=0 # raio × esfera × cilindro na VehicleConstraint
+python3 tools/quina_viva.py                    # todos os degraus do carro e do buggy; retoma se parar
 ```
+
+**Use `--edge-radius=0` em todo ensaio de degrau.** Sem a opção, o Jolt arredonda a
+aresta com até 50 mm e as montagens sobem mais do que deveriam: com atrito 0,7, o
+carro sobe 0,30 m em vez de 0,26 a 0,28 m, e o buggy 0,38 em vez de 0,32 a 0,33 m.
+Os números estão em [results/quina-viva](results/quina-viva/README.md). O degrau da
+cena do Godot ainda nasce arredondado. O `--threads=0` acelera a varredura sem mudar
+o resultado, mas não serve para medir µs por quadro.
 
 O `--testers` compara os três testadores de colisão da `VehicleConstraint` com
 as montagens articuladas, medindo quanto a roda dianteira se sobrepõe ao degrau

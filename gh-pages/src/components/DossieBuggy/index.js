@@ -47,57 +47,62 @@ function Video({id, title, children}) {
 
 const MODELO_URL = 'https://sketchfab.com/3d-models/buggy-2-983dc960e4c34a2688456b3c31821cd9';
 
-// Saída de `vehicle_probe --sweep --substeps=4` e `--substeps=8`, atrito 1.
+// Todos os degraus com quina viva (--edge-radius=0), medidos em 29/12 por
+// gdjolt/tools/quina_viva.py; comandos em gdjolt/results/quina-viva/medidas.csv.
+
+// Saída de `vehicle_probe --sweep --edge-radius=0 --substeps=4` e
+// `--substeps=8`, atrito 1.
 // [degrau, carro s4, carro s8, buggy s4, buggy s8, geom. carro, geom. buggy]
 // geom. = asin(h / entre-eixos), a inclinação de um chassi rígido apoiado nas
 // duas rodas com uma em cima do degrau.
 const INCL = [
-  ['0,10', '2,95', '2,96', '4,08', '4,12', '2,05', '2,64'],
-  ['0,20', '5,76', '5,80', '7,97', '8,01', '4,10', '5,28'],
-  ['0,30', '8,14', '8,15', '11,35', '11,38', '6,15', '7,94'],
-  ['0,40', '10,17', '10,15', '13,86', '13,81', '8,21', '10,61'],
-  ['0,50', '12,23', '12,20', '16,44', '16,40', '10,29', '13,31'],
+  ['0,10', '2,96', '2,99', '4,08', '4,12', '2,05', '2,64'],
+  ['0,20', '5,89', '5,91', '8,16', '8,13', '4,10', '5,28'],
+  ['0,30', '8,27', '8,26', '11,51', '11,61', '6,15', '7,94'],
+  ['0,40', '10,39', '10,40', '14,17', '14,18', '8,21', '10,61'],
+  ['0,50', '12,45', '12,45', '16,82', '16,79', '10,29', '13,31'],
 ];
 
-// `--sweep --friction=0.7`, 4 e 8 sub-passos (iguais nas duas colunas).
+// `--sweep --friction=0.7 --edge-radius=0`, 4, 8 e 16 sub-passos (iguais nestas
+// alturas). De 1 em 1 cm: carro 0,27 / 0,26 / 0,28, buggy 0,33 / 0,32 / 0,32.
 const ATRITO = [
   ['0,25', 'sobe', 'sobe'],
-  ['0,30', 'sobe', 'sobe'],
-  ['0,35', 'não', 'sobe'],
+  ['0,30', 'não', 'sobe'],
+  ['0,35', 'não', 'não'],
   ['0,40', 'não', 'não'],
 ];
 
-// `vehicle_probe --testers --substeps=8` (o pulo só converge com 8), roda
+// `vehicle_probe --testers --edge-radius=0 --substeps=8` (o pulo só converge com 8), roda
 // dianteira: [degrau, carro pen., carro pulo, buggy pen., buggy pulo].
 const TESTERS = [
-  ['0,10', '0,010', '1,05', '0,010', '0,73'],
-  ['0,20', '0,016', '1,17', '0,014', '1,14'],
-  ['0,30', '0,022', '1,05', '0,021', '0,99'],
-  ['0,40', '0,022', '1,22', '0,022', '1,19'],
-  ['0,50', '0,022', '1,33', '0,022', '1,26'],
+  ['0,10', '0,000', '1,03', '0,000', '0,90'],
+  ['0,20', '0,000', '0,94', '0,001', '1,09'],
+  ['0,30', '0,001', '1,13', '0,000', '1,22'],
+  ['0,40', '0,001', '1,31', '0,000', '1,19'],
+  ['0,50', '0,001', '1,33', '0,000', '1,26'],
 ];
 
 // Degrau de 0,20 m, atrito 1: o carro-caixa trocando UMA coisa de cada vez
 // pela do buggy. Caixa do colisor fixa em 4,0 × 1,8 m nas linhas de medida.
 // `vehicle_probe --rig=carro --car-box=4.0,1.8 [--car-radius=0.347]
-// [--car-axle=1.086] [--car-track=0.709] --quiet`, 4 e 8 sub-passos.
+// [--car-axle=1.086] [--car-track=0.709] --quiet --edge-radius=0`, 4 e 8 sub-passos.
 // [o que mudou, incl. s4, incl. s8]
 const SEPARA = [
-  ['nada (carro-caixa)', '5,76', '5,80'],
-  ['só o raio (0,30 → 0,347 m)', '5,73', '5,76'],
-  ['só a bitola (1,80 → 1,418 m)', '5,76', '5,80'],
-  ['só o entre-eixos (2,80 → 2,172 m)', '8,15', '8,21'],
-  ['as três medidas', '8,10', '8,15'],
-  ['buggy de verdade (caixa 3,56 × 1,418 m)', '7,97', '8,01'],
+  ['nada (carro-caixa)', '5,89', '5,91'],
+  ['só o raio (0,30 → 0,347 m)', '5,82', '5,82'],
+  ['só a bitola (1,80 → 1,418 m)', '5,92', '5,97'],
+  ['só o entre-eixos (2,80 → 2,172 m)', '8,30', '8,40'],
+  ['as três medidas', '8,21', '8,35'],
+  ['buggy de verdade (caixa 3,56 × 1,418 m)', '8,16', '8,13'],
 ];
 
 // Mesmo degrau, só a caixa do colisor muda (--car-box=C,L), 4 / 8 sub-passos.
 // [caixa, carro s4, carro s8, buggy s4, buggy s8]
 const CAIXA = [
-  ['a própria (carro 4,0 × 1,8 · buggy 3,56 × 1,418)', '5,76', '5,80', '7,97', '8,01'],
-  ['do tamanho do modelo (3,38 × 1,38)', '5,60', '5,62', '7,90', '7,94'],
-  ['a do carro-caixa (4,0 × 1,8)', '5,76', '5,80', '8,10', '8,15'],
-  ['a do buggy (3,56 × 1,418)', '5,66', '5,68', '7,97', '8,01'],
+  ['a própria (carro 4,0 × 1,8 · buggy 3,56 × 1,418)', '5,89', '5,91', '8,16', '8,13'],
+  ['do tamanho do modelo (3,38 × 1,38)', '5,67', '5,75', '8,04', '8,06'],
+  ['a do carro-caixa (4,0 × 1,8)', '5,89', '5,91', '8,21', '8,25'],
+  ['a do buggy (3,56 × 1,418)', '5,79', '5,80', '8,16', '8,13'],
 ];
 
 function Sobe({v}) {
@@ -146,11 +151,21 @@ export default function DossieBuggy() {
 
       <div className="callout" style={{marginTop: 22}}>
         <b>O resultado em uma linha:</b> o buggy sobe tudo o que o carro-caixa
-        sobe e, com μ = 0,7, sobe <b>0,35 m</b>, enquanto o carro-caixa para em
-        0,30 m. É a roda maior (0,347 contra 0,30 m). Em troca, o chassi
-        inclina mais: <b>7,97°</b> contra 5,76° no degrau de 0,20 m. O teste
-        de controle mostrou que essa diferença vem toda do entre-eixos mais
-        curto, e não da caixa do colisor (fim da seção 03).
+        sobe e, com μ = 0,7, sobe <b>0,32 m</b>, enquanto o carro-caixa para
+        entre 0,26 e 0,28 m. É a roda maior (0,347 contra 0,30 m). Em troca, o
+        chassi inclina mais: <b>8,16°</b> contra 5,89° no degrau de 0,20 m. O
+        teste de controle mostrou que essa diferença vem toda do entre-eixos
+        mais curto, e não da caixa do colisor (fim da seção 03).
+      </div>
+
+      <div className="callout">
+        <b>Correção de 29/12:</b> esta página dizia 0,35 m para o buggy e
+        0,30 m para o carro-caixa. O Jolt arredonda a aresta das caixas com até
+        5 cm de raio, e o degrau é uma caixa. Refiz as tabelas com quina viva.
+        Com μ = 0,7, os dois agora param <b>abaixo</b> do raio da roda. As
+        inclinações subiram menos de 0,5°, e as conclusões sobre o entre-eixos
+        são as mesmas. Os vídeos e a cena do Godot ainda têm a quina
+        arredondada.
       </div>
 
       <div className="hero-meta">
@@ -315,7 +330,8 @@ export default function DossieBuggy() {
           <code>verify_buggy.gd</code> confere que as malhas carregam, que a
           roda dianteira cai na posição da física (erro abaixo de 0,01 mm; o script tolera 20 mm) e que o buggy sobe o
           degrau. Ela também imprime a inclinação máxima: na cena sai{' '}
-          <b>7,96°</b>, contra 7,97° no banco.
+          <b>7,96°</b>, contra 7,97° no banco, os dois ainda com a quina
+          arredondada.
         </p>
       </section>
 
@@ -328,7 +344,8 @@ export default function DossieBuggy() {
         <p className="sec-intro">
           A varredura de sempre: degrau de 0,10 a 0,50 m, 1,5 m/s e 12 s de
           manobra. "Sobe" quer dizer que a roda traseira passou da face. Rodei
-          com 4 e 8 sub-passos e as duas rodadas concordam em tudo.
+          com 4 e 8 sub-passos e as duas rodadas concordam em todas as alturas
+          das tabelas. O degrau tem quina viva (<code>--edge-radius=0</code>).
         </p>
 
         <h3>Inclinação máxima do chassi, atrito 1 (graus, 4 / 8 sub-passos)</h3>
@@ -369,15 +386,15 @@ export default function DossieBuggy() {
 
         <Video id={VIDEOS.geral20} title="Buggy no Jolt: degrau de 0,20 m">
           Degrau de 0,20 m, vista geral: o carro-caixa e o buggy lado a lado. O
-          placar fecha em 5,76° e 7,96°. O "passou em" não compara os dois
+          placar fecha em 5,76° e 7,96°, com a quina antiga. O "passou em" não compara os dois
           direto (seção 04).
         </Video>
         <Video id={VIDEOS.lateral30} title="Buggy no Jolt: degrau de 0,30 m, de perfil">
           Degrau de 0,30 m, a câmera seguindo o buggy de lado. Inclinação
-          máxima de 11,33° (no banco, 11,35°).
+          máxima de 11,33° (no banco, 11,35° com a mesma quina arredondada).
         </Video>
 
-        <h3>Até onde sobe com μ = 0,7 (4 e 8 sub-passos iguais)</h3>
+        <h3>Até onde sobe com μ = 0,7 (4, 8 e 16 sub-passos iguais)</h3>
         <div className="tbl-wrap">
           <table className="ctab">
             <thead>
@@ -399,9 +416,15 @@ export default function DossieBuggy() {
           </table>
         </div>
         <p>
+          De 1 em 1 cm, o carro-caixa sobe 0,27 / 0,26 / 0,28 m (4 / 8 / 16
+          sub-passos) e o buggy, 0,33 / 0,32 / 0,32 m. O limite do carro-caixa
+          muda 2 cm entre 8 e 16 sub-passos, então vale como faixa, não como
+          número exato.
+        </p>
+        <p>
           É o mesmo padrão da <a href={molaHref}>entrada anterior</a>: com atrito
-          baixo, o limite fica perto do raio da roda. A roda do buggy é 4,7 cm
-          maior e ele leva mais um degrau.
+          baixo, o limite fica um pouco abaixo do raio da roda. A roda do buggy
+          é 4,7 cm maior e ele sobe de 4 a 6 cm a mais.
         </p>
 
         <h3>A roda continua colidindo como roda (atrito 1, 8 sub-passos)</h3>
@@ -433,9 +456,11 @@ export default function DossieBuggy() {
           As medidas da <a href={molaHref}>entrada anterior</a>, na roda
           dianteira: quanto ela invade o degrau, de perfil, e a maior
           velocidade vertical dela. A roda maior não muda a colisão: a
-          penetração fica entre 1 e 2 cm nos dois, e o pulo do buggy é igual ou
-          um pouco menor. Para comparar, o raio do lumped deixa a roda entrar
-          20 cm e pular a 12 m/s no degrau de 0,20 m.
+          penetração fica em no máximo 1 mm nos dois, e os pulos ficam entre 0,9
+          e 1,3 m/s, sem um vencedor. Na versão anterior a penetração era de 1 a
+          2 cm. Isso era a quina arredondada: faltava material no canto, e o
+          banco mede contra um canto reto. Para comparar, o raio do lumped
+          deixa a roda entrar 20 cm e pular a 12 m/s no degrau de 0,20 m.
         </p>
 
         <h3>De onde vem a inclinação extra (teste de controle, 15/dez)</h3>
@@ -470,8 +495,8 @@ export default function DossieBuggy() {
           </table>
         </div>
         <p>
-          <b>A hipótese caiu.</b> Trocar a caixa muda a inclinação em menos de
-          0,2°, e a diferença entre os dois carros é de 2,2°. Então troquei
+          <b>A hipótese caiu.</b> Trocar a caixa muda a inclinação em no
+          máximo 0,22°, e a diferença entre os dois carros é de 2,2 a 2,3°. Então troquei
           as medidas das rodas do carro-caixa pelas do buggy, uma por vez, com a
           caixa fixa em 4,0 × 1,8 m:
         </p>
@@ -497,8 +522,8 @@ export default function DossieBuggy() {
         </div>
         <p>
           <b>Toda a inclinação extra vem do entre-eixos.</b> Só com o
-          entre-eixos do buggy, o carro-caixa já inclina 8,15°, um pouco mais
-          que o próprio buggy. O raio e a bitola mudam no máximo 0,04°. A sobra
+          entre-eixos do buggy, o carro-caixa já inclina 8,30°, um pouco mais
+          que o próprio buggy. O raio e a bitola mudam no máximo 0,09°. A sobra
           acima da coluna "geometria" também cresce com o entre-eixos mais
           curto, então ela é dinâmica (o chassi balançando na mola), não um
           efeito da caixa. <b>Hipótese, não testada:</b> com a mesma mola, o
@@ -520,7 +545,7 @@ export default function DossieBuggy() {
         <ul>
           <li>
             <b>A inclinação extra não é toda do modelo.</b> Acima da geometria,
-            o carro-caixa passa ~40% (5,76° contra 4,10°) e o buggy ~51% (7,97°
+            o carro-caixa passa ~44% (5,89° contra 4,10°) e o buggy ~55% (8,16°
             contra 5,28°). A geometria explica só cerca de metade da diferença
             entre os dois. <b>Hipótese, ainda não medida:</b> o resto vem da
             inércia de arfagem, que sai da caixa do colisor. Essa caixa herdou
@@ -528,7 +553,7 @@ export default function DossieBuggy() {
             em Hz isola o movimento vertical (mesmo afundamento de 11,0 cm),
             mas não garante a mesma arfagem. O teste de controle é rodar com
             outra caixa. <b>Atualização · 15/dez:</b> testei e a hipótese
-            caiu. A caixa muda menos de 0,2°, e toda a diferença vem do
+            caiu. A caixa muda no máximo 0,22°, e toda a diferença vem do
             entre-eixos (fim da seção 03).
           </li>
           <li>
@@ -536,7 +561,7 @@ export default function DossieBuggy() {
             entre-eixos e raio de cada montagem, então o buggy tem menos chão
             para andar. O andar livre é 5,13 s no carro e 4,96 s no buggy.
             Descontado isso, o buggy passa um pouco mais rápido pela face nos
-            degraus do meio, até 0,2 s (0,35 m: 0,44 contra 0,67 s), e fica
+            degraus do meio, até 0,2 s (0,30 m: 0,44 contra 0,67 s), e fica
             igual a 0,50 m. A resolução da tabela é de 0,1 s.
           </li>
           <li>

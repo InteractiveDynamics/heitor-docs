@@ -63,7 +63,8 @@ testadores de colisão do Jolt contra a roda de verdade. No degrau de 0,20 m, o
 raio deixa a roda entrar 20 cm no degrau; o cilindro reduz para 2,4 cm.
 
 **9 · [A roda de verdade, com mola](/docs/multicorpo/roda-com-mola)** — um carro
-em que cada roda é um corpo preso por mola. A roda entra só 1,6 cm no degrau.
+em que cada roda é um corpo preso por mola. A roda entra menos de
+1 mm no degrau de 0,20 m.
 
 **10 · [Um buggy de verdade](/docs/multicorpo/buggy)** — o mesmo carro vestido com
 um modelo 3D off-road, em escala real, contra o carro-caixa.

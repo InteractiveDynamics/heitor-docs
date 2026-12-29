@@ -66,6 +66,12 @@ export default function DossieRockerArticulado() {
         reler tudo que foi medido com o modelo antigo.
       </div>
 
+      <div className="callout">
+        <b>Aviso de 29/12, não refeito:</b> os degraus desta página têm a quina
+        arredondada do Jolt, de até 5 cm de raio. Numa medida nova com quina viva,
+        o rocker ainda sobe 0,30 m, o raio da roda.
+      </div>
+
       <div className="hero-meta">
         <span>
           a ponte que tornou isto possível ·{' '}

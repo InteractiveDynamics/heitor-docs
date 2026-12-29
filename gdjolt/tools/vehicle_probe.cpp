@@ -67,6 +67,10 @@
 //                  reaproveita até a roda girar 2°, com a normal presa à roda:
 //                  ela gira junto e a quina parece mais deitada do que é.
 //
+//   --threads=N    threads extras do Jolt. 0 = só a principal: o resultado é o
+//                  mesmo e a varredura sai mais rápida. O µs/quadro muda, então
+//                  não use para medir custo.
+//
 //   --spring-hz=F  frequência da mola do carro e do buggy, com o alvo deslocado
 //                  para o carro parado ficar na mesma altura.
 //
@@ -189,6 +193,7 @@ static float gSlop = -1.0f;
 static float gSpringHz = -1.0f;
 static bool gContactCache = true; // --no-contact-cache
 static const char *gForcesPath = nullptr; // --forces
+static int gThreads = -1; // --threads: -1 = todos os núcleos menos um
 
 // A manobra padrão.
 static constexpr float kDeltaTime = 1.0f / 60.0f;
@@ -781,7 +786,7 @@ static TrialResult RunTrial(Rig &rig, float step_height, int total_steps, bool v
 		int vsteps, int psteps, int substeps) {
 	TempAllocatorImpl temp_allocator(16 * 1024 * 1024);
 	JobSystemThreadPool job_system(cMaxPhysicsJobs, cMaxPhysicsBarriers,
-			std::max(1u, std::thread::hardware_concurrency() - 1));
+			gThreads >= 0 ? gThreads : (int)std::max(1u, std::thread::hardware_concurrency() - 1));
 
 	BPLayerInterfaceImpl bpl;
 	ObjectVsBroadPhaseLayerFilterImpl obvbp;
@@ -1044,6 +1049,8 @@ int main(int argc, char **argv) {
 			sweep = true;
 		} else if (std::strncmp(argv[i], "--forces=", 9) == 0) {
 			gForcesPath = argv[i] + 9;
+		} else if (std::strncmp(argv[i], "--threads=", 10) == 0) {
+			gThreads = (int)NonNegative(argv[i], 10);
 		} else if (std::strncmp(argv[i], "--edge-radius=", 14) == 0) {
 			gEdgeRadius = NonNegative(argv[i], 14);
 		} else if (std::strncmp(argv[i], "--slop=", 7) == 0) {
