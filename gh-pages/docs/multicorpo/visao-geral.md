@@ -80,6 +80,11 @@ Na Lua ele sobe 22° chegando do plano e 17° arrancando parado.
 projetos sorteados com a arquitetura do Pragyan. O **raio da roda** é o que mais
 ajuda, desde que o motor aguente, e um rover de 14,4 kg sobe mais que o Pragyan
 nos cinco solos testados.
+
+**14 · [O nosso solo bate com ensaios?](/docs/multicorpo/validacao-solo)** — o
+solo deformável contra **três ensaios publicados** de roda única. Ele não serve
+para prever número: a tração erra de 27 % a 143 % na mediana. A ordem “roda maior
+ajuda mais” resiste aos erros que testei.
 :::
 
 ## Escopo previsto

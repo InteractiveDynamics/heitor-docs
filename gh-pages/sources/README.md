@@ -277,6 +277,21 @@ python3 -m unittest discover tools/explorador/testes
 As tabelas ficam em `gdjolt/tools/explorador/dados/*.csv`. O cache das simulações
 fica em `gdjolt/build/explorador/`, fora do git: sem ele, a varredura recomeça.
 
+## O nosso solo bate com ensaios? (`DossieValidacaoSolo` → `docs/multicorpo/validacao-solo.mdx`)
+
+Sem HTML de origem: escrito direto no componente. Os números e os gráficos saem de
+`resumo.json`, escrito por `gdjolt/tools/validacao_solo/refazer.py`. De `gdjolt/`:
+
+```bash
+JOLT_ROOT=build/abi bash tools/build_probe.sh rover_probe
+python3 tools/validacao_solo/refazer.py
+python3 -m unittest discover -s tools/validacao_solo/testes
+```
+
+Os pontos dos ensaios estão em `dados/ensaios.csv`. Para lê-los de novo das figuras,
+`ler_figuras.py` pede os PDFs, que não entram no repositório (link e sha256 em
+`dados/fontes.json`).
+
 ## Do carro ao rover, na Lua (`RoadmapRoverLunar` → `docs/roadmaps/semana-2026-12-16.mdx`)
 
 Sem roadmap de origem: registro escrito em 23/dez, depois da semana feita.

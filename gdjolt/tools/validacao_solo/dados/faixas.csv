@@ -1,0 +1,17 @@
+fonte,grandeza,de,ate,pontos,erro,erro_pct,razao_min
+yoshida,tracao,0,0.2,3,-4.8913,-62.242,0.28729
+yoshida,tracao,0.2,0.5,6,-5.474,-51.942,0.42611
+yoshida,tracao,0.5,1,9,-4.8935,-41.27,0.54374
+yoshida,afundamento,0.5,1,4,-3.0385,-8.4727,0.6344
+andy2,tracao,0,0.2,2,-7.719,-82.386,0.053436
+andy2,tracao,0.2,0.5,3,-6.4062,-31.793,0.52023
+andy2,tracao,0.5,1,5,-4.7827,-17.814,0.6847
+andy2,afundamento,0,0.2,2,-0.8975,-10.781,0.87414
+andy2,afundamento,0.2,0.5,3,-7.307,-49.775,0.4546
+andy2,afundamento,0.5,1,4,-21.099,-74.084,0.1667
+mer,tracao,0,0.2,4,51.482,496.62,2.8233
+mer,tracao,0.2,0.5,4,41.877,120.67,2.1886
+mer,tracao,0.5,1,2,39.806,106.51,1.9396
+mer,afundamento,0,0.2,4,-3.831,-30.674,0.61915
+mer,afundamento,0.2,0.5,4,-9.119,-50.089,0.38732
+mer,afundamento,0.5,1,2,-21.492,-70.511,0.28521

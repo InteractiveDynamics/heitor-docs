@@ -126,6 +126,7 @@ const SOBRA = R.sensibilidade_motor_de_sobra;
 
 export default function DossieExplorador() {
   const pragyanHref = useBaseUrl('/docs/multicorpo/pragyan');
+  const validacaoHref = useBaseUrl('/docs/multicorpo/validacao-solo');
 
   return (
     <div className="dossie tecnica mcorpo">
@@ -168,6 +169,8 @@ export default function DossieExplorador() {
         de Bekker em rodas com menos de uns 50 cm de diâmetro e uns 45 N de
         carga. Todas as rodas desta página são menores que isso. A página
         compara projetos dentro do mesmo modelo. Ela não prevê um rover real.
+        Em 31/12 comparei o solo com três ensaios publicados, e os erros são
+        grandes: <a href={validacaoHref}>O nosso solo bate com ensaios?</a>
       </div>
 
       <div className="callout">
