@@ -1,0 +1,42 @@
+prova,modelo,ajustado_em,testado_em,pontos_ajuste,pontos_teste,mult_rigidez,mult_K,queda_rigidez,cresce_K,erro_tracao_pct_carga,erro_afunda_pct
+sem ajuste,original,-,yoshida,0,18,1,1,0,0,17.105,
+sem ajuste,original,-,andy2,0,19,1,1,0,0,9.0503,54.577
+sem ajuste,original,-,mer,0,20,1,1,0,0,38.291,41.562
+mesmos pontos,simples,yoshida,yoshida,18,18,9.0024,0.33759,0,0,1.4472,
+uma patinação de fora,simples,yoshida,yoshida,17,18,9.0024,0.33759,0,0,1.615,
+"patinação até 0,4 prevê o resto",simples,yoshida,yoshida,7,11,15.244,0.33966,0,0,2.1499,
+outra carga,simples,yoshida 24.5 N,yoshida 34.3 N,9,9,14.483,0.34004,0,0,1.2349,
+outra carga,simples,yoshida 34.3 N,yoshida 24.5 N,9,9,6.3773,0.34141,0,0,1.3498,
+mesmos pontos,flexivel,yoshida,yoshida,18,18,6.3151,0.43369,-0.052285,-1.2682,1.1267,
+uma patinação de fora,flexivel,yoshida,yoshida,17,18,6.3151,0.43369,-0.052285,-1.2682,1.4153,
+"patinação até 0,4 prevê o resto",flexivel,yoshida,yoshida,7,11,7.607,0.389,-0.78623,-0.61667,2.269,
+outra carga,flexivel,yoshida 24.5 N,yoshida 34.3 N,9,9,6.7863,0.41616,-0.55686,-0.83282,1.3749,
+outra carga,flexivel,yoshida 34.3 N,yoshida 24.5 N,9,9,9.9026,0.41482,1.1244,-1.2686,2.1207,
+mesmos pontos,simples,andy2,andy2,19,19,0.19373,0.72208,0,0,3.1675,38.697
+uma patinação de fora,simples,andy2,andy2,18,19,0.19373,0.72208,0,0,3.3513,43.523
+"patinação até 0,4 prevê o resto",simples,andy2,andy2,10,9,0.44321,0.65081,0,0,4.3901,57.09
+mesmos pontos,flexivel,andy2,andy2,19,19,1.0551,0.60669,3.6642,0.19282,5.3118,6.1812
+uma patinação de fora,flexivel,andy2,andy2,18,19,1.0551,0.60669,3.6642,0.19282,6.043,8.0405
+"patinação até 0,4 prevê o resto",flexivel,andy2,andy2,10,9,0.86364,0.39871,3.0139,1.942,11.89,7.0198
+mesmos pontos,simples,mer,mer,20,20,0.28946,34.659,0,0,8.3608,29.493
+uma patinação de fora,simples,mer,mer,19,20,0.28946,34.659,0,0,9.4993,40.184
+"patinação até 0,4 prevê o resto",simples,mer,mer,16,4,0.39166,28.02,0,0,15.021,48.985
+outra carga,simples,mer 100 N,mer 135 N,10,10,0.30114,31.249,0,0,6.7985,26.867
+outra carga,simples,mer 135 N,mer 100 N,10,10,0.28181,38.783,0,0,9.6022,31.153
+mesmos pontos,flexivel,mer,mer,20,20,0.67777,15.438,2.9061,2.3125,2.7277,6.2617
+uma patinação de fora,flexivel,mer,mer,19,20,0.67777,15.438,2.9061,2.3125,4.6102,5.7894
+"patinação até 0,4 prevê o resto",flexivel,mer,mer,16,4,0.66809,13.954,2.8163,2.8855,7.8677,3.1502
+outra carga,flexivel,mer 100 N,mer 135 N,10,10,0.65978,13.597,2.6952,2.4177,4.4048,7.6828
+outra carga,flexivel,mer 135 N,mer 100 N,10,10,0.68874,17.473,3.046,2.2058,4.9512,8.9686
+outro ensaio,simples,yoshida,andy2,18,19,9.0024,0.33759,0,0,3.9305,87.118
+outro ensaio,flexivel,yoshida,andy2,18,19,6.3151,0.43369,-0.052285,-1.2682,12.855,86.391
+outro ensaio,simples,yoshida,mer,18,20,9.0024,0.33759,0,0,32.036,77.571
+outro ensaio,flexivel,yoshida,mer,18,20,6.3151,0.43369,-0.052285,-1.2682,39.944,79.374
+outro ensaio,simples,andy2,yoshida,19,18,0.19373,0.72208,0,0,27.214,
+outro ensaio,flexivel,andy2,yoshida,19,18,1.0551,0.60669,3.6642,0.19282,28.307,
+outro ensaio,simples,andy2,mer,19,20,0.19373,0.72208,0,0,28.739,46.653
+outro ensaio,flexivel,andy2,mer,19,20,1.0551,0.60669,3.6642,0.19282,34.77,12.75
+outro ensaio,simples,mer,yoshida,20,18,0.28946,34.659,0,0,65.884,
+outro ensaio,flexivel,mer,yoshida,20,18,0.67777,15.438,2.9061,2.3125,68.775,
+outro ensaio,simples,mer,andy2,20,19,0.28946,34.659,0,0,47.084,38.45
+outro ensaio,flexivel,mer,andy2,20,19,0.67777,15.438,2.9061,2.3125,50.039,12.686

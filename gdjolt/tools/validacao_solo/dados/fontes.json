@@ -1,0 +1,41 @@
+{
+  "nota": "Valores como impressos nos artigos. Reece: p = k_sigma (z/b)^n. A conversão para o Bekker do gdjolt é feita em refazer.py.",
+  "fontes": {
+    "yoshida": {
+      "nome": "Yoshida et al., 2003",
+      "referencia": "K. Yoshida, T. Watanabe, N. Mizuno, G. Ishigami. Slip, Traction Control, and Navigation of a Lunar Rover. i-SAIRAS 2003.",
+      "link": "https://astro.mech.tohoku.ac.jp/~yoshida/paperlist/i-SAIRAS03-AS21.pdf",
+      "pdf": "isairas.pdf",
+      "sha256": "51e29e3a872c65e8b4f4f7c4fff04ea8cc28933a94a7d0ab4ad1c3de901ef9e1",
+      "onde": "seção 3, tabela e Figs. 4 a 6 (p. 4 do PDF)",
+      "solo_nome": "areia seca",
+      "raio": 0.09, "largura": 0.1, "cargas": [24.5, 34.3],
+      "garras": "pás de 10 mm, número não informado",
+      "solo": {"forma": "bekker", "n": 1.38, "k_c": 84200, "k_phi": 458000, "c": 0.005, "phi": 27.5, "K": 0.012}
+    },
+    "andy2": {
+      "nome": "Inotsume, 2015",
+      "referencia": "H. Inotsume. Analysis of Angle of Attack for Efficient Slope Ascent by Rovers. Dissertação de mestrado, CMU-RI-TR-15-22, Carnegie Mellon University, 2015.",
+      "link": "https://publications.ri.cmu.edu/storage/publications/pub_files/2016/8/MSThesis_Hiroaki.pdf",
+      "pdf": "hiroaki.pdf",
+      "sha256": "dc7a9d9300de1d72af22398109eee561618b9c77a012256a50bd665b433fe669",
+      "onde": "Tabela 2.2 e Fig. 2.8 (p. 17 a 20; 29 a 32 do PDF)",
+      "solo_nome": "GRC-1 solto",
+      "raio": 0.16, "largura": 0.15, "cargas": [66.2],
+      "garras": "10 mm, número não informado (o raio já inclui a garra)",
+      "solo": {"forma": "reece", "n": 1.23, "k_sigma": 420000, "c": 500, "phi": 33.7, "K": 0.024}
+    },
+    "mer": {
+      "nome": "Zhou et al., 2014",
+      "referencia": "F. Zhou et al. Simulations of Mars Rover Traverses. Journal of Field Robotics 31(1), 2014.",
+      "link": "https://www.kiss.caltech.edu/papers/xterramechanics/papers/simulations.pdf",
+      "pdf": "kiss.pdf",
+      "sha256": "dc62c71771912d2beca6da72df40da896d4e89a0b99683acf6712a3f3ff6a868",
+      "onde": "seção 4.1, Tabela I e Fig. 10 (p. 150 a 153; 11 a 13 do PDF)",
+      "solo_nome": "Mojave Martian Simulant",
+      "raio": 0.131, "largura": 0.16, "cargas": [100, 135],
+      "garras": "31 garras de 6 mm", "garra_altura": 0.006, "garra_numero": 31,
+      "solo": {"forma": "reece_c_gamma", "n": 1.4, "k_c": 677.5, "k_phi": 212.2, "rho": 1550, "c": 600, "phi": 35, "K": 0.0006, "K_autor": 0.0146}
+    }
+  }
+}
